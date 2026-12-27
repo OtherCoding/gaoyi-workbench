@@ -308,6 +308,7 @@
       .replace(/@(frac|f)\{([^{}]*)\}\{([^{}]*)\}/g, '($2)/($3)')
       .replace(/@(sqrt)(?:\[([^\]]*)\])?\{([^{}]*)\}/g, (_, k, d, b) => (d ? d + '√' : '√') + '(' + b + ')')
       .replace(/\\(frac|dfrac|tfrac)\{([^{}]*)\}\{([^{}]*)\}/g, '($2)/($3)')
+      .replace(/@(?=(?:sin|cos|tan|cot|sec|csc|ln|lg|log|max|min)\b)/g, '')   // @sin^2 α → sin^2 α（搜索索引用）
       .replace(/@(vec|bar|text)\{|\\(vec|bar|text|mathrm)\{/g, '{')
       .replace(/[{}]/g, '')
       .trim();

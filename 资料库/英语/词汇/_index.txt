@@ -8,6 +8,7 @@ achieve
 achievement
 active
 actually
+adult
 affect
 afraid
 after all
@@ -18,7 +19,9 @@ alone
 also
 although
 always
+ancestor
 angry
+architecture
 area
 arrive
 art
@@ -36,11 +39,14 @@ because
 become
 bed
 begin
+belief
 believe
 besides
 between
 beyond
 big
+birth
+bless
 body
 book
 boy
@@ -56,17 +62,24 @@ business
 busy
 by
 call
+calligraphy
+campaign
 car
 careful
 careless
 carry out
 case
 celebration
+ceremony
 certainly
 change
+charity
 child
+childhood
 choose
+citizen
 city
+civil
 class
 clear
 come
@@ -84,16 +97,22 @@ consequently
 consider
 continue
 correct
+costume
 country
 cover
 create
 creative
+cuisine
+cultural
+culture
 curious
+custom
 dangerous
 day
 decide
 decision
 deep
+descendant
 describe
 despite
 develop
@@ -104,12 +123,20 @@ difficult
 disagree
 disappear
 dishonest
+diverse
+diversity
+divorce
+donate
+donation
 door
 during
+duty
 early
 easy
 education
 effective
+elderly
+elite
 encourage
 encouragement
 end
@@ -118,8 +145,10 @@ enjoy
 enjoyable
 entirely
 environmental
+equality
 equipment
 especially
+ethnic
 even
 eventually
 exactly
@@ -132,10 +161,13 @@ eye
 face
 fact
 fairly
+faith
 family
 famous
+fashion
 father
 feel
+festival
 few
 field
 finally
@@ -144,6 +176,7 @@ find out
 finish
 first
 floor
+folk
 follow
 food
 for example
@@ -153,9 +186,13 @@ friend
 friendly
 from
 full
+funeral
 furthermore
 game
 garden
+gender
+generation
+generation gap
 get
 get along with
 get down to
@@ -193,9 +230,11 @@ hear
 heavy
 help
 helpful
+heritage
 high
 highly
 hold
+holy
 home
 homeless
 honest
@@ -206,9 +245,11 @@ house
 however
 human
 idea
+identity
 if
 imagination
 immediately
+immigrant
 impatient
 importance
 important
@@ -226,12 +267,14 @@ independence
 independent
 informal
 information
+inherit
 instead
 interested
 international
 invention
 invitation
 it
+junior
 just
 keep
 kind
@@ -242,6 +285,8 @@ late
 lead
 learn
 leave
+legacy
+legend
 let
 level
 library
@@ -272,29 +317,43 @@ make sense
 make up
 make use of
 man
+marriage
 mean
 meanwhile
 meet
+member
+membership
+migrant
+migration
 mind
+minority
 modern
 moment
 money
+monument
+moral
 moreover
 mother
 mountain
 move
+museum
 music
+myth
 name
+native
 natural
 nearly
 necessary
 need
+neighbour
+neighbourhood
 nervous
 never
 nevertheless
 new
 next
 night
+noble
 north
 now
 number
@@ -308,6 +367,7 @@ on the contrary
 on the other hand
 only
 open
+opera
 organization
 otherwise
 over
@@ -316,6 +376,7 @@ parent
 park
 part
 partly
+pass down
 patience
 patient
 pay
@@ -332,8 +393,11 @@ play
 point
 pollution
 popular
+population
 positive
 possible
+poverty
+pray
 prepare
 probably
 problem
@@ -362,28 +426,44 @@ really
 receive
 recent
 reduce
+region
+regional
+relation
+relationship
+relative
+religion
+religious
 remember
+represent
+representative
 research
 responsible
 result
 rich
 right
+ritual
 river
 road
 room
+royal
 run
+rural
+sacred
 safe
 same
 say
 school
 see
 seem
+senior
 serious
 seriously
 service
 set
 set off
 set up
+settle
+settlement
 share
 short
 show
@@ -397,12 +477,17 @@ small
 smart
 so
 social
+society
 something
+soul
 spend
+spirit
 stand
 start
 state
 station
+statue
+status
 still
 stop
 story
@@ -417,6 +502,8 @@ sun
 support
 sure
 surprised
+symbol
+symbolic
 system
 table
 take
@@ -425,10 +512,12 @@ take off
 take on
 take over
 take up
+tale
 talk
 teach
 team
 tell
+temple
 terrible
 than
 that
@@ -442,8 +531,10 @@ through
 thus
 time
 too
+tradition
 traditional
 tree
+tribe
 true
 truly
 try
@@ -459,12 +550,16 @@ unhappy
 unless
 until
 unusual
+urban
 use
 useful
 useless
 valuable
+value
+variety
 various
 very
+virtue
 visit
 voice
 walk
@@ -472,8 +567,12 @@ wall
 want
 water
 way
+wealth
+wealthy
 weather
+wedding
 week
+welfare
 what
 what's more
 when
@@ -495,6 +594,7 @@ work
 work out
 world
 worried
+worship
 write
 wrong
 year

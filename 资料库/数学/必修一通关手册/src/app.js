@@ -23,6 +23,10 @@
     query: '',
   };
 
+  /* 目录显隐：窄屏是抽屉（nav-open），桌面是折叠（nav-closed，存 localStorage） */
+  const isNarrow = () => window.matchMedia('(max-width: 980px)').matches;
+  const syncMenuBtn = () => { const m = $('#menu'); if (m) m.setAttribute('aria-expanded', String(isNarrow() ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-closed'))); };
+
   /* ---------- 文本 → HTML：$...$ 行内公式、**粗体** ---------- */
   function md(text) {
     if (!text) return '';
@@ -318,14 +322,15 @@
       if (g) { $('#modal').classList.remove('show'); go(+g.dataset.n, g.dataset.anchor || ''); return; }
       if (e.target.id === 'modal') $('#modal').classList.remove('show');
     });
+    /* 目录开合只走左上角固定按钮 #menu */
     const toggleNav = () => {
-      if (window.innerWidth <= 980) { document.body.classList.toggle('nav-open'); return; }   // 窄屏：抽屉式目录
+      if (window.innerWidth <= 980) { document.body.classList.toggle('nav-open'); syncMenuBtn(); return; }   // 窄屏：抽屉式目录
       const closed = document.body.classList.toggle('nav-closed');                            // 宽屏：折叠左侧目录
       store.set(K.nav, closed ? 'closed' : 'open');
+      syncMenuBtn();
     };
     $('#menu').addEventListener('click', toggleNav);
-    if ($('#navtab')) $('#navtab').addEventListener('click', toggleNav);
-    $('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
+    $('#scrim').addEventListener('click', () => { document.body.classList.remove('nav-open'); syncMenuBtn(); });
     window.addEventListener('hashchange', render);
     window.addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', window.scrollY > 4), { passive: true });
     window.addEventListener('keydown', (e) => {
@@ -349,6 +354,7 @@
     if (dark) document.documentElement.dataset.theme = 'dark';
     $('#theme').textContent = dark ? '☀ 浅色' : '☾ 深色';
     if (store.get(K.nav, null) === 'closed') document.body.classList.add('nav-closed');
+    syncMenuBtn();
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -23,6 +23,10 @@
     query: '',
   };
 
+  /* 目录显隐：窄屏是抽屉（nav-open），桌面是折叠（nav-closed，存 localStorage） */
+  const isNarrow = () => window.matchMedia('(max-width: 980px)').matches;
+  const syncMenuBtn = () => { const m = $('#menu'); if (m) m.setAttribute('aria-expanded', String(isNarrow() ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-closed'))); };
+
   /* ---------- 文本 → HTML：$...$ 行内公式、**粗体** ---------- */
   function md(text) {
     if (!text) return '';
@@ -330,21 +334,13 @@
       if (g) { $('#modal').classList.remove('show'); go(+g.dataset.n, g.dataset.anchor || ''); return; }
       if (e.target.id === 'modal') $('#modal').classList.remove('show');
     });
-    /* 目录显隐：窄屏是抽屉（nav-open），桌面是折叠（nav-closed，存 localStorage） */
-    const isNarrow = () => window.matchMedia('(max-width: 980px)').matches;
-    const syncMenuBtn = () => { const m = $('#menu'); if (m) m.setAttribute('aria-expanded', String(isNarrow() ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-closed'))); };
+    /* 目录开合只走左上角固定按钮 #menu */
     const toggleNav = () => {
       if (isNarrow()) document.body.classList.toggle('nav-open');
       else { const closed = document.body.classList.toggle('nav-closed'); store.set(K.nav, closed); }
       syncMenuBtn();
     };
-    const openNav = () => {
-      if (isNarrow()) document.body.classList.remove('nav-open');
-      else { document.body.classList.remove('nav-closed'); store.set(K.nav, false); }
-      syncMenuBtn();
-    };
     $('#menu').addEventListener('click', toggleNav);
-    $('#nav-handle').addEventListener('click', openNav);
     $('#scrim').addEventListener('click', () => { document.body.classList.remove('nav-open'); syncMenuBtn(); });
     window.addEventListener('hashchange', render);
     window.addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', window.scrollY > 4), { passive: true });
@@ -370,8 +366,7 @@
     if (dark) document.documentElement.dataset.theme = 'dark';
     $('#theme').textContent = dark ? '☀ 浅色' : '☾ 深色';
     if (store.get(K.nav, false)) document.body.classList.add('nav-closed');   // 恢复上次的目录折叠状态
-    const menu = $('#menu');
-    menu.setAttribute('aria-expanded', String(!document.body.classList.contains('nav-closed')));
+    syncMenuBtn();
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

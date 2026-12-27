@@ -183,7 +183,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 #topbar.scrolled { border-bottom-color: var(--line); }
 #topbar .inner { max-width: 920px; margin: 0 auto; padding: 8px 28px; display: flex; align-items: center; gap: 8px; }
-#topbar .where { font-size: 13px; color: var(--ink-2); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#topbar #where { font-size: 13px; color: var(--ink-2); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tbtn {
   border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); border-radius: 9px; padding: 5px 11px;
   font-size: 13px; cursor: pointer; line-height: 1.5; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
@@ -192,8 +192,17 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .tbtn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
 .tbtn.primary:hover { filter: brightness(1.08); text-decoration: none; }
 [data-theme="dark"] .tbtn.primary { color: #0f1216; }
-#menu { display: none; }
 #scrim { display: none; }
+/* 左上角固定目录按钮：贴内容区左上角、与顶栏按钮同排；折叠后移到窗口左缘，跟随内容区一起平移 */
+#menu {
+  position: fixed; top: 8px; left: calc(var(--sidebar-w) + 14px); z-index: 22;
+  transition: left 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+}
+body.nav-closed #menu { left: 14px; }
+/* 窄一点的桌面宽度下，居中的顶栏内容会顶到左缘，给 #where 留出避开固定按钮的空间 */
+@media (min-width: 981px) and (max-width: 1360px) {
+  #topbar .inner { padding-left: 100px; }
+}
 
 .wrap { max-width: 920px; margin: 0 auto; padding: 26px 28px 90px; }
 .crumbs { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -402,27 +411,17 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 
 .missing { background: rgba(255, 196, 61, 0.14); border-radius: 12px; padding: 14px 18px; color: var(--ink-2); }
 
-/* 宽屏：左侧目录可折叠（顶栏「☰ 目录」，收起后左缘留一个展开把手），状态记在 localStorage */
+/* 宽屏：左侧目录可折叠（左上角固定「☰ 目录」按钮），状态记在 localStorage */
 @media (min-width: 981px) {
-  #menu { display: inline-flex; }
   #sidebar { transition: transform 0.2s ease; }
   #layout { transition: margin-left 0.2s ease; }
   body.nav-closed #sidebar { transform: translateX(-100%); }
-  body.nav-closed #topbar { left: 0; }
   body.nav-closed #layout { margin-left: 0; }
-  #navtab {
-    display: none; position: fixed; left: 0; top: 46%; z-index: 29;
-    writing-mode: vertical-rl; letter-spacing: 0.22em; padding: 16px 5px; font-size: 12px; cursor: pointer;
-    font-family: inherit; color: var(--ink-2); background: var(--panel); border: 1px solid var(--line); border-left: 0;
-    border-radius: 0 10px 10px 0; opacity: 0.6; transition: opacity 0.15s ease, color 0.15s ease;
-  }
-  #navtab:hover { opacity: 1; color: var(--accent); }
-  body.nav-closed #navtab { display: block; }
 }
 
 /* 打印 */
 @media print {
-  #sidebar, #topbar, .pager, .player, .donebox, .tbtn, #modal, #navtab { display: none !important; }
+  #sidebar, #topbar, #menu, .pager, .player, .donebox, .tbtn, #modal { display: none !important; }
   #layout { margin: 0; }
   .wrap { max-width: none; padding: 0; }
   body { background: #fff; font-size: 12pt; }
@@ -435,13 +434,18 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   body.nav-open #sidebar { transform: none; }
   body.nav-open #scrim { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 25; }
   #layout { margin-left: 0; }
-  #menu { display: inline-flex; }
-  #topbar .inner { padding: 8px 14px; }
+  /* 窄屏目录按钮固定在窗口左上角，只留图标；按钮组靠右并可换行，避免与固定按钮重叠 */
+  #menu { left: 14px; }
+  #menu .mt { display: none; }
+  #topbar .inner { padding: 8px 14px 8px 62px; justify-content: flex-end; flex-wrap: wrap; row-gap: 6px; }
   .wrap { padding: 18px 16px 70px; }
   .lhead h1 { font-size: 25px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .fml { font-size: 25px; }
   .tbl td.f { white-space: normal; }
+}
+@media (max-width: 480px) {
+  .tbtn { font-size: 12px; padding: 4px 7px; }
 }
 
 /* 加餐视频 */
