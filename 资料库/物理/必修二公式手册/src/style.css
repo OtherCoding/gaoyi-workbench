@@ -295,6 +295,33 @@ body.nav-closed #menu { left: 14px; }
 .tlink a { color: var(--chc); font-weight: 600; }
 .tlink a::before { content: "▶ "; font-size: 10px; }
 
+/* ---------- 插图：讲义 JSON 里的内联 SVG（tools/figs.py 生成），颜色沿用「颜色 = 物理量」图例 ---------- */
+.fig { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 8px; margin: 10px auto 8px; max-width: 600px; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig-row { display: flex; flex-wrap: wrap; gap: 10px; }            /* 多块面板：宽屏并排，窄屏（放不下两块 240px）自动上下叠放 */
+.fig-panel { flex: 1 1 240px; min-width: 0; }
+.fig figcaption { text-align: center; font-size: 13px; color: var(--ink-2); line-height: 1.55; margin-top: 4px; }
+.fig text { font-family: var(--ui); font-size: 15px; fill: var(--ink); stroke: none; }
+.fig .tm { font-family: var(--math); font-style: italic; font-weight: 500; }   /* 物理量符号：与公式同字体 */
+.fig .sb { font-size: 12px; font-style: normal; padding: 0 0.03em; }            /* 下标：正体（写在 .tm 之后才能盖掉斜体） */
+.fig .t-ink2 { fill: var(--ink-2); }
+.fig .t-dim { fill: var(--ink-3); font-size: 13px; }
+.fig .t-title { fill: var(--ink); font-weight: 600; }
+/* 线型：速度红（合速度加粗）、角度粉、轨迹灰、辅助虚线 */
+.fig .f-v { stroke: var(--c-v); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.fig .f-vh { fill: var(--c-v); stroke: none; }
+.fig .f-vb { stroke: var(--c-v); stroke-width: 3.2; fill: none; stroke-linecap: round; }
+.fig .f-vbh { fill: var(--c-v); stroke: none; }
+.fig .f-th { stroke: var(--c-th); stroke-width: 2; fill: none; stroke-linecap: round; }
+.fig .f-traj { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; }
+.fig .f-dash { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; stroke-linecap: round; }
+.fig .f-rot { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.fig .f-dot { fill: var(--ink); stroke: none; }
+.fig .f-fill { fill: var(--t-v); stroke: none; }
+.fig .t-v { fill: var(--c-v); } .fig .t-a { fill: var(--c-a); } .fig .t-x { fill: var(--c-x); }
+.fig .t-t { fill: var(--c-t); } .fig .t-F { fill: var(--c-F); } .fig .t-m { fill: var(--c-m); }
+.fig .t-k { fill: var(--c-k); } .fig .t-th { fill: var(--c-th); }
+
 /* 苏格拉底提问 */
 .asks { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .asks > .ah { font-size: 13px; font-weight: 700; color: var(--ask); letter-spacing: 0.06em; margin: 2px 0 6px; display: flex; align-items: center; gap: 8px; }
@@ -430,6 +457,7 @@ body.nav-closed #menu { left: 14px; }
   body { background: #fff; font-size: 12pt; }
   .fcard, .method, .pits, .concept, .ex, .ask { break-inside: avoid; box-shadow: none; }
   .fcard .ans { display: block; }
+  .fig { break-inside: avoid; }
 }
 
 @media (max-width: 980px) {

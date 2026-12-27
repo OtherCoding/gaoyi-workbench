@@ -372,7 +372,9 @@
     let timer = 0;
     $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.query = e.target.value; renderNav(); }, 120); });
     $('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; state.query = ''; renderNav(); e.target.blur(); } });
-    $('#main').addEventListener('click', (e) => {
+    // 顶栏、侧栏、弹窗都在 #main 之外：监听整个文档，这些区域的 [data-act] 按钮才会生效
+    document.addEventListener('click', (e) => {
+      if (!(e.target instanceof Element)) return;
       const b = e.target.closest('[data-act]');
       if (b) {
         const act = b.dataset.act;

@@ -550,7 +550,7 @@ body.nav-closed #menu { left: 14px; }
     <span id="where"></span>
     <button class="tbtn" data-act="expand" title="展开或收起本课所有问题的答案">展开全部答案</button>
     <button class="tbtn" data-act="rand" id="rand" title="快捷键 R">🎲 随机一问</button>
-    <button class="tbtn" id="theme" title="切换深浅色">☾ 深色</button>
+    <button class="tbtn" id="theme" data-act="theme" title="切换深浅色">☾ 深色</button>
     <button class="tbtn" data-act="print" title="打印本课（答案会全部展开）">打印</button>
   </div></div>
   <main id="main"></main>
@@ -1255,7 +1255,9 @@ window.COURSE = {"author":"三科提分资料工程","course":"苏教版 必修�
     let timer = 0;
     $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.query = e.target.value; renderNav(); }, 120); });
     $('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; state.query = ''; renderNav(); e.target.blur(); } });
-    $('#main').addEventListener('click', (e) => {
+    // 顶栏、侧栏、弹窗都在 #main 之外：监听整个文档，这些区域的 [data-act] 按钮才会生效
+    document.addEventListener('click', (e) => {
+      if (!(e.target instanceof Element)) return;
       const b = e.target.closest('[data-act]');
       if (b) {
         const act = b.dataset.act;

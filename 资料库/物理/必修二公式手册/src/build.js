@@ -100,6 +100,40 @@ function loadCourse() {
     });
     const fs_ = c.formulas || [];
     if (!Array.isArray(fs_)) errs.push(`${where0}: formulas 必须是数组`);
+    /* 插图：内联 SVG，必须自包含（无脚本 / 事件 / 外链），id 全讲唯一，且恰好放置一处 */
+    const NF = Array.isArray(fs_) ? fs_.length : 0;
+    const FIGIDS = new Set();
+    (c.figures || []).forEach((fg, i) => {
+      const w = `${where0} 插图${i + 1}`;
+      if (!fg || typeof fg !== 'object') { errs.push(`${w}: 必须是对象`); return; }
+      if (!STR(fg.id) || !/^[a-z][a-z0-9-]*$/.test(fg.id)) errs.push(`${w}: id 必须是小写字母开头的 kebab-case → ${fg.id == null ? '' : fg.id}`);
+      else if (FIGIDS.has(fg.id)) errs.push(`${w}: 插图 id 重复 → ${fg.id}`);
+      else FIGIDS.add(fg.id);
+      if (!STR(fg.title)) errs.push(`${w}: 缺少 title（图注文字）`);
+      else checkProse(fg.title, `${w} title`, errs);
+      /* svg = 一整张图；panels = 几块面板各一个 svg，并排显示、窄屏时上下叠放 */
+      const svgs = STR(fg.svg) ? [fg.svg] : Array.isArray(fg.panels) ? fg.panels : null;
+      if (!svgs || !svgs.length || !svgs.every(STR)) errs.push(`${w}: 需要 svg（字符串）或 panels（非空字符串数组）→ ${fg.id == null ? '' : fg.id}`);
+      else svgs.forEach((svg, k) => {
+        const s = svg.trim();
+        if (!/^<svg[\s>]/i.test(s)) errs.push(`${w}: svg 必须以 <svg 开头`);
+        else if (!/<\/svg>$/i.test(s)) errs.push(`${w}: svg 必须以 </svg> 结尾`);
+        if (!/viewBox\s*=/i.test(s)) errs.push(`${w}: svg 必须写 viewBox（图随卡片宽度缩放）`);
+        if (/<script/i.test(s)) errs.push(`${w}: svg 不得含 <script`);
+        if (/\son[a-z]+\s*=/i.test(s)) errs.push(`${w}: svg 不得含 on*= 事件属性`);
+        if (/(xlink:)?href\s*=\s*['"]\s*https?:/i.test(s)) errs.push(`${w}: svg 不得引用外部 http 链接`);
+        if (/javascript\s*:/i.test(s)) errs.push(`${w}: svg 不得含 javascript: 协议`);
+        if (/<(image|iframe|foreignobject|embed|object|use|audio|video)\b/i.test(s)) errs.push(`${w}: svg 不得含 image / iframe / foreignObject / use 等外部或嵌入式元素`);
+        if (/\bid\s*=/i.test(s)) errs.push(`${w}: svg 里不要写 id（会和页面其它元素冲突）`);
+        if (/\b(role|aria-label|aria-hidden)\s*=/i.test(s)) errs.push(`${w}: role / aria-* 由渲染统一注入，svg 里不要写`);
+      });
+      if (fg.where != null && !/^(top|end|concepts(?::\d+)?|formulas:\d+|methods:\d+|examples:\d+)$/.test(fg.where)) errs.push(`${w}: where 只能是 top / end / concepts / concepts:N / formulas:N / methods:N / examples:N → ${fg.where}`);
+      else if (fg.where && /^\w+:\d+$/.test(fg.where)) {
+        const k = fg.where.split(':')[0];
+        const cnt = { concepts: (c.concepts || []).length, formulas: NF, methods: (c.methods || []).length, examples: (c.examples || []).length }[k];
+        if (cnt != null && (+fg.where.split(':')[1] < 1 || +fg.where.split(':')[1] > cnt)) errs.push(`${w}: where 指向的 ${fg.where} 不存在（共 ${cnt} 个）`);
+      }
+    });
     fs_.forEach((f, i) => {
       const w = `${where0} 公式${i + 1}「${f && f.name}」`;
       if (!f || !STR(f.name)) errs.push(`${where0} 公式${i + 1}: 缺少 name`);
@@ -110,7 +144,26 @@ function loadCourse() {
       if (f.ts != null && !(Number.isFinite(f.ts) && f.ts >= 0)) errs.push(`${w}: ts 必须是秒数`);
       if (f.vars && typeof f.vars === 'object') Object.values(f.vars).forEach((v) => { if (!STR(v)) errs.push(`${w}: vars 的值必须是非空字符串`); });
       checkAsk(f.ask, w, errs, warns);
+      if (f.fig != null) {
+        const refs = Array.isArray(f.fig) ? f.fig : [f.fig];
+        if (!refs.length || !refs.every(STR)) errs.push(`${w}: fig 必须是非空字符串或字符串数组`);
+        refs.forEach((id) => { if (!FIGIDS.has(id)) errs.push(`${w}: fig 引用的插图不存在 → ${id}`); });
+      }
     });
+    { /* 每张插图恰好放置一处：要么自带 where，要么被且仅被一条公式的 fig 引用 */
+      const placed = new Map();
+      (c.figures || []).forEach((fg) => { if (fg && fg.where) placed.set(fg.id, `where:${fg.where}`); });
+      (Array.isArray(fs_) ? fs_ : []).forEach((f, i) => {
+        const refs = f && f.fig != null ? (Array.isArray(f.fig) ? f.fig : [f.fig]) : [];
+        refs.forEach((id) => {
+          const prev = placed.get(id);
+          if (prev && /^where:formulas:/.test(prev)) errs.push(`${where0} 公式${i + 1}: 插图 ${id} 已用 where 指向 ${prev.slice(6)}，fig 与 where 不能同时用`);
+          else if (prev) errs.push(`${where0} 公式${i + 1}: 插图 ${id} 已被${prev === 'ref' ? '前面的公式引用' : 'where 占用'}，一张图只能放一处`);
+          else placed.set(id, 'ref');
+        });
+      });
+      (c.figures || []).forEach((fg, i) => { if (fg && fg.id && FIGIDS.has(fg.id) && !placed.has(fg.id)) errs.push(`${where0} 插图${i + 1}「${fg.id}」没有放置位置：写 where，或让某条公式用 fig 引用`); });
+    }
     (c.methods || []).forEach((x, i) => {
       const w = `${where0} 方法${i + 1}`;
       if (!x || !STR(x.name)) errs.push(`${w}: 缺少 name`);
@@ -171,9 +224,9 @@ if (errs.length) { console.error(`\n✗ ${errs.length} 个错误：`); errs.forE
 if (warns.length) { console.warn(`\n⚠ ${warns.length} 个提醒：`); warns.forEach((w) => console.warn('  - ' + w)); }
 const missing = course.lessons.filter((l) => !content[l.n]).map((l) => l.n);
 console.log(`\n课程 ${course.lessons.length} 课，已收录 ${files.length} 课${missing.length ? `，缺：${missing.join(',')}` : ''}`);
-const stats = { formulas: 0, ask: 0 };
-Object.values(content).forEach((c) => { stats.formulas += (c.formulas || []).length; (c.formulas || []).forEach((f) => { stats.ask += (f.ask || []).length; }); (c.concepts || []).forEach((x) => { stats.ask += (x.ask || []).length; }); });
-console.log(`公式 ${stats.formulas} 条，提问 ${stats.ask} 个`);
+const stats = { formulas: 0, ask: 0, figs: 0 };
+Object.values(content).forEach((c) => { stats.formulas += (c.formulas || []).length; (c.formulas || []).forEach((f) => { stats.ask += (f.ask || []).length; }); (c.concepts || []).forEach((x) => { stats.ask += (x.ask || []).length; }); stats.figs += (c.figures || []).length; });
+console.log(`公式 ${stats.formulas} 条，提问 ${stats.ask} 个${stats.figs ? `，插图 ${stats.figs} 张` : ''}`);
 if (errs.length) process.exitCode = 1;
 if (args.includes('--check') || errs.length) { if (args.includes('--check')) process.exit(process.exitCode || 0); }
 
