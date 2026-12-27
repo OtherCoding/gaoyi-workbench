@@ -100,11 +100,11 @@ class Panel:
         return f"<text class='{cls}' x='{f(self.X(x) + dx)}' y='{f(self.Y(y) + dy)}' text-anchor='{anchor}'>{s}</text>"
 
 
-def legend(items):
+def legend(items, y0=14):
     """右上角图例：[(线型, 文字样式, 文字), …]"""
     o = []
     for i, (lc, tc, label) in enumerate(items):
-        y = 14 + i * 19
+        y = y0 + i * 19
         tx = W - 8 - tw(label)
         o.append(f"<text class='{tc}' x='{W - 8}' y='{y + 5}' text-anchor='end'>{label}</text>")
         o.append(f"<line class='{lc}' x1='{f(tx - 30)}' y1='{y}' x2='{f(tx - 10)}' y2='{y}'/>")
@@ -470,7 +470,60 @@ def l21_quadrant_signs():
             'svg': svg(290, ''.join(o), 400, 14)}
 
 
+# ---------------- 第 17 讲：幂函数 ----------------
+
+def _fixed(x0_px, oy, sx, sy):
+    """自定义比例的坐标系：每单位 sx / sy 像素，原点在 (x0_px, oy)"""
+    p = Panel(0, 1, sy, oy)
+    p.sx, p.ox = sx, x0_px
+    return p
+
+
+def l17_power_quadrant():
+    """第一象限里五个幂函数的上下顺序"""
+    p = _fixed(52, 300, 208, 104)
+    p.ytop = 2.85
+    o = [p.axes(bottom=4), p.vline(1, 0, 2.7), p.dot(1, 1),
+         p.curve(lambda x: 1 / x, 0.38, 1.95, 'fs-rot'), p.curve(math.sqrt, 0, 1.95, 'fs-alt-d'),
+         p.curve(lambda x: x, 0, 1.95, 'fs-main'), p.curve(lambda x: x * x, 0, 1.665, 'fs-alt'),
+         p.curve(lambda x: x ** 3, 0, 1.405, 'fs-main-d'),
+         p.xt(1, '1'), p.yt(1, '1'),
+         "<text class='t-dim' x='60' y='122'>0 &lt; x &lt; 1</text>", "<text class='t-main' x='60' y='144'>指数越大越靠下</text>",
+         "<text class='t-dim' x='350' y='194'>x &gt; 1</text>", "<text class='t-main' x='350' y='216'>指数越大越靠上</text>",
+         "<text class='t-main-d' x='333' y='26' text-anchor='end'>y = x³</text>",
+         "<text class='t-alt' x='408' y='26'>y = x²</text>",
+         "<text class='t-main' x='452' y='88' text-anchor='end'>y = x</text>",
+         "<text class='t-alt-d' x='456' y='178' text-anchor='end'>y = √x</text>",
+         "<text class='t-ink2' x='456' y='272' text-anchor='end'>y = 1/x</text>",
+         "<text class='t-ink2' x='268' y='294'>(1, 1)：五个图象的公共点</text>"]
+    return {'id': 'power-quadrant', 'where': 'formulas:2',
+            'title': '五个幂函数的图象都过点 (1, 1)。在 0 < x < 1 这一段，指数越大图象越靠下（从上到下：1/x、√x、x、x²、x³）；在 x > 1 这一段正好反过来，指数越大越靠上（从上到下：x³、x²、x、√x、1/x）',
+            'svg': svg(318, ''.join(o))}
+
+
+def l17_power_symmetry():
+    """整个坐标系里的五个幂函数：看奇偶对称"""
+    p = _fixed(230, 190, 62, 62)
+    p.ytop = 2.95
+    o = [legend([('fs-main', 't-main', 'y = x'), ('fs-alt', 't-alt', 'y = x²'), ('fs-main-d', 't-main-d', 'y = x³'),
+                 ('fs-alt-d', 't-alt-d', 'y = √x'), ('fs-rot', 't-ink2', 'y = 1/x')], y0=262),
+         p.axes(bottom=4),
+         f"<line class='fs-dash' x1='{f(p.X(-1.2))}' y1='{f(p.Y(-1.728))}' x2='{f(p.X(1.2))}' y2='{f(p.Y(1.728))}'/>",
+         p.hline(-1.2, 1.2, 1.44),
+         p.curve(lambda x: 1 / x, -2.7, -0.37, 'fs-rot'), p.curve(lambda x: 1 / x, 0.37, 3.8, 'fs-rot'),
+         p.curve(math.sqrt, 0, 3.8, 'fs-alt-d'), p.curve(lambda x: x * x, -1.73, 1.73, 'fs-alt'),
+         p.curve(lambda x: x, -2.7, 2.95, 'fs-main'), p.curve(lambda x: x ** 3, -1.44, 1.44, 'fs-main-d'),
+         p.dot(1.2, 1.728), p.dot(-1.2, -1.728), p.dot(1.2, 1.44), p.dot(-1.2, 1.44),
+         f"<text class='t-main-d' x='{f(p.X(-1.2) + 8)}' y='{f(p.Y(-1.728) + 19)}'>关于原点对称</text>",
+         f"<text class='t-alt' x='{f(p.X(-1.2) - 8)}' y='{f(p.Y(1.44) - 8)}' text-anchor='end'>关于 y 轴对称</text>",
+         p.xt(-2, '−2'), p.xt(-1, '−1'), p.xt(1, '1'), p.xt(2, '2'), p.yt(-2, '−2'), p.yt(-1, '−1'), p.yt(1, '1'), p.yt(2, '2')]
+    return {'id': 'power-symmetry', 'where': 'formulas:4',
+            'title': '奇偶性看图象：y = x、y = x³、y = 1/x 的图象绕原点转 180° 后与自身重合，是奇函数；y = x² 的图象沿 y 轴翻折后重合，是偶函数；y = √x 只在 y 轴右侧有图象，定义域不关于原点对称，非奇非偶',
+            'svg': svg(358, ''.join(o))}
+
+
 FIGS = {
+    17: [l17_power_quadrant, l17_power_symmetry],
     21: [l21_special_triangles, l21_right_triangle_def, l21_unit_circle_def, l21_quadrant_signs],
     23: [l23_odd_even, l23_five_points, l23_period, l23_sin_monotone, l23_tan_branch, l23_sin_extreme, l23_symmetry],
     24: [l24_shift_vs_scale, l24_amplitude, l24_period_transform, l24_phase_shift, l24_three_params],
