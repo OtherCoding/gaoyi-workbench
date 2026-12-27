@@ -13,7 +13,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
   };
-  const K = { done: 'sx1.done', theme: 'sx1.theme', closed: 'sx1.closed', wrong: 'sx1.wrong' };
+  const K = { done: 'sx1.done', theme: 'sx1.theme', closed: 'sx1.closed', wrong: 'sx1.wrong', nav: 'sx1.nav' };
 
   const state = {
     n: 0, // 0 = 总览
@@ -318,7 +318,13 @@
       if (g) { $('#modal').classList.remove('show'); go(+g.dataset.n, g.dataset.anchor || ''); return; }
       if (e.target.id === 'modal') $('#modal').classList.remove('show');
     });
-    $('#menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+    const toggleNav = () => {
+      if (window.innerWidth <= 980) { document.body.classList.toggle('nav-open'); return; }   // 窄屏：抽屉式目录
+      const closed = document.body.classList.toggle('nav-closed');                            // 宽屏：折叠左侧目录
+      store.set(K.nav, closed ? 'closed' : 'open');
+    };
+    $('#menu').addEventListener('click', toggleNav);
+    if ($('#navtab')) $('#navtab').addEventListener('click', toggleNav);
     $('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
     window.addEventListener('hashchange', render);
     window.addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', window.scrollY > 4), { passive: true });
@@ -342,6 +348,7 @@
     const dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     if (dark) document.documentElement.dataset.theme = 'dark';
     $('#theme').textContent = dark ? '☀ 浅色' : '☾ 深色';
+    if (store.get(K.nav, null) === 'closed') document.body.classList.add('nav-closed');
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

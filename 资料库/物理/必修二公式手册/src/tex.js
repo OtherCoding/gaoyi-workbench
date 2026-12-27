@@ -1,11 +1,12 @@
 /* tex.js — 极简公式排版：把公式串渲染成“按物理量着色”的 HTML。
    语法对 JSON 友好（不必写反斜杠，也兼容 TeX 命令）：
      @frac{a}{b}（或 @f{a}{b}）      分式
-     @sqrt{x}                         根号
+     @sqrt{x}  @sqrt[3]{x}            根号（[n] 为根指数，显示在根号左上角）
      @vec{v}                          矢量箭头
      @bar{v}                          平均值横线
      @text{...}                       正体文字
      v_0  t^2  x_{AB}  F_{合}          下标、上标
+     sin^2 θ  log_a N                 函数名后的角标
      θ μ Δ λ α β ≤ ≥ ≠ ≈ ± ⇒ → √     直接用 Unicode 字符
    同样识别：\frac \sqrt \vec \bar \text \theta \mu \Delta \cdot \times \le \ge \approx \pm
 */
@@ -145,12 +146,16 @@
           return `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`;
         }
         if (kind === 'sqrt') {
+          // @sqrt[n]{x}：方括号里是根指数（n 次方根），要显示在根号左上角
+          let deg = '';
           if (s[i] === '[') {
-            while (s[i] !== ']' && i < s.length) i++;
-            if (s[i] === ']') i++;
+            let j = s.indexOf(']', i + 1);
+            if (j < 0) j = s.length;
+            deg = compile(s.slice(i + 1, j));
+            i = j + 1;
           }
           const a = group();
-          return `<span class="sqrt"><span class="rad">√</span><span class="rq">${a}</span></span>`;
+          return `<span class="sqrt"><span class="rad">${deg ? `<span class="deg">${deg}</span>` : ''}√</span><span class="rq">${a}</span></span>`;
         }
         if (kind === 'vec' || kind === 'bar') {
           const braced = s[i] === '{';
@@ -200,7 +205,20 @@
           // θ、μ 等按希腊字母本身着色
           return symbolBase(plain, color);
         }
-        if (kind) return `<span class="${/[a-z]{2,}/.test(kind) ? 'fn' : 'op'}">${esc(kind)}</span>`;
+        if (kind) {
+          if (/[a-z]{2,}/.test(kind)) {
+            // 函数名命令也可以带角标：@sin^2 θ、@log_a N；此前 ^ 和 _ 会原样显示
+            let sub = '';
+            let sup = '';
+            while (s[i] === '_' || s[i] === '^') {
+              const which = s[i++];
+              const r = compile(rawGroup());
+              if (which === '_') sub = r; else sup = r;
+            }
+            return `<span class="fn">${esc(kind)}${sub ? `<sub>${sub}</sub>` : ''}${sup ? `<sup>${sup}</sup>` : ''}</span>`;
+          }
+          return `<span class="op">${esc(kind)}</span>`;
+        }
         return `<span class="txt">${esc(name)}</span>`;
       }
       if (/[0-9]/.test(c)) {
@@ -219,7 +237,15 @@
         const m = FN.exec(s.slice(i));
         if (m) {
           i += m[1].length;
-          return `<span class="fn">${m[1]}</span>`;
+          // 函数名可以带角标：sin^2 θ（平方）、log_a N（底数）；此前 ^ 和 _ 会原样显示
+          let sub = '';
+          let sup = '';
+          while (s[i] === '_' || s[i] === '^') {
+            const which = s[i++];
+            const r = compile(rawGroup());
+            if (which === '_') sub = r; else sup = r;
+          }
+          return `<span class="fn">${m[1]}${sub ? `<sub>${sub}</sub>` : ''}${sup ? `<sup>${sup}</sup>` : ''}</span>`;
         }
         i++;                                             // 先越过字母，再读角标
         return symbolBase(c, colorOf(c));
@@ -285,7 +311,7 @@
   function plain(src) {
     return String(src)
       .replace(/@(frac|f)\{([^{}]*)\}\{([^{}]*)\}/g, '($2)/($3)')
-      .replace(/@(sqrt)\{([^{}]*)\}/g, '√($2)')
+      .replace(/@(sqrt)(?:\[([^\]]*)\])?\{([^{}]*)\}/g, (_, k, d, b) => (d ? d + '√' : '√') + '(' + b + ')')
       .replace(/\\(frac|dfrac|tfrac)\{([^{}]*)\}\{([^{}]*)\}/g, '($2)/($3)')
       .replace(/@(vec|bar|text)\{|\\(vec|bar|text|mathrm)\{/g, '{')
       .replace(/[{}]/g, '')

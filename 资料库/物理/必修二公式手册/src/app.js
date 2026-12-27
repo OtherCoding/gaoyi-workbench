@@ -13,12 +13,13 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
   };
-  const K = { done: 'wxy1.done', theme: 'wxy1.theme', closed: 'wxy1.closed' };
+  const K = { done: 'wxy1.done', theme: 'wxy1.theme', closed: 'wxy1.closed', nav: 'wxy1.nav', wrong: 'wxy1.wrong' };
 
   const state = {
     n: 0, // 0 = 总览
     done: new Set(store.get(K.done, [])),
     closed: new Set(store.get(K.closed, [])),
+    wrong: new Set(store.get(K.wrong, [])),   // 错题本：'课号-例号'
     query: '',
   };
 
@@ -161,7 +162,7 @@
     return `<div class="method" id="m-${i + 1}"><h3>${esc(x.name)}${x.src ? `<span class="src">${esc(x.src)}</span>` : ''}</h3>${x.when ? `<div class="when">${md(x.when)}</div>` : ''}${x.steps && x.steps.length ? `<ol>${x.steps.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.note ? `<div class="note">${md(x.note)}</div>` : ''}${tsHTML(x.ts, n)}</div>`;
   }
   function exampleHTML(x, i, n) {
-    return `<details class="ex" id="ex-${i + 1}"><summary><span>例 ${i + 1}</span><span class="cv">▶</span></summary>${x.q ? `<div class="q">${md(x.q)}</div>` : ''}${x.keys && x.keys.length ? `<ol class="keys">${x.keys.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.ans ? `<div class="fa"><b>答案</b>${md(x.ans)}</div>` : ''}${tsHTML(x.ts, n)}</details>`;
+    return `<details class="ex" id="ex-${i + 1}"><summary><span>例 ${i + 1}</span><span class="cv">▶</span></summary>${x.q ? `<div class="q">${md(x.q)}</div>` : ''}${x.keys && x.keys.length ? `<ol class="keys">${x.keys.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.ans ? `<div class="fa"><b>答案</b>${md(x.ans)}</div>` : ''}${tsHTML(x.ts, n)}<div class="exf"><button class="tbtn wr${state.wrong.has(n + '-' + i) ? ' on' : ''}" data-act="wrong" data-n="${n}" data-i="${i}">${state.wrong.has(n + '-' + i) ? '★ 已在错题本' : '☆ 加入错题本'}</button><span class="hint">做错或卡住就加进来，周末在总览页重做</span></div></details>`;
   }
 
   /* ---------- 课程页 ---------- */
@@ -206,6 +207,11 @@
   }
 
   /* ---------- 总览页 ---------- */
+  function wrongHTML() {
+    const items = [...state.wrong].map((k) => { const [n, i] = k.split('-').map(Number); return { n, i, x: CONTENT[n] && (CONTENT[n].examples || [])[i] }; }).filter((o) => o.x).sort((a, b) => a.n - b.n || a.i - b.i);
+    if (!items.length) return '';
+    return `<section class="sec" id="wrong"><h2>错题重做<span class="cnt">${items.length} 题 · 周末全部重做一遍，做对了就移除</span></h2><div class="wrlist">${items.map((o) => `<div class="writem"><a href="#L${o.n}/ex-${o.i + 1}">第 ${o.n} 课 · 例 ${o.i + 1}</a><span>${esc(byN[o.n].title)}</span><button class="tbtn" data-act="wrong" data-n="${o.n}" data-i="${o.i}">移除</button></div>`).join('')}</div></section>`;
+  }
   function legendHTML() {
     const rows = [['v', '速度 v', '速度、初速度 v₀'], ['a', '加速度 a、g', '加速度、重力加速度'], ['x', '位移 x、s、h、L', '位移、路程、长度、高度'], ['t', '时间 t', '时间、时刻间隔'], ['F', '力 F、f、N、T、G', '各种力'], ['m', '质量 m', '质量'], ['k', '系数 k、μ', '劲度系数、摩擦因数'], ['th', '角度 θ、λ', '夹角、摩擦角']];
     return `<div class="lg-grid">${rows.map(([k, a, b]) => `<div><span class="sym c-${k}">${k === 'th' ? 'θ' : k === 'k' ? 'k' : k}</span><div>${a}<small>${b}</small></div></div>`).join('')}</div>`;
@@ -229,8 +235,10 @@
         <div class="card"><b>① 先记颜色</b>同一个物理量在所有公式里永远是同一种颜色：速度永远红、加速度永远蓝、位移永远绿…… 看到颜色就知道公式里“有谁、没谁”。</div>
         <div class="card"><b>② 公式 → 提问</b>每条公式下面有两三个问题。先遮住答案自己想，想不出来再看“思路”。答对了，再给这一课打勾。</div>
         <div class="card"><b>③ 随机抽问</b>点右上角“随机一问”，从全部公式里随机抽一条。看公式名，自己默写公式，再回答问题。</div>
-        <div class="card"><b>④ 回到视频</b>每条公式下方有“老师在 mm:ss 讲到这里”，点开直达 B 站对应时间点。</div>
+        <div class="card"><b>④ 例题入本</b>例题先自己做，做错或卡住就点“加入错题本”，周末回本页在“错题重做”队列里过一遍，做对了再移除。</div>
+        <div class="card"><b>⑤ 回到视频</b>每条公式下方有“老师在 mm:ss 讲到这里”，点开直达 B 站对应时间点。</div>
       </div></section>
+      ${wrongHTML()}
       <section class="sec"><h2>颜色图例</h2>${legendHTML()}</section>
       <section class="sec"><h2>四章速览</h2><div class="chcard">${CHAPTERS.map((c, ci) => `<a href="#L${c.from}" style="--chc:var(--ch${ci + 1})"><b>第${'一二三四五六'[ci]}章 ${esc(c.name)}</b><span>第 ${c.from}–${c.to} 课 · 已掌握 ${META.filter((m) => m.n >= c.from && m.n <= c.to && state.done.has(m.n)).length} / ${c.to - c.from + 1}</span></a>`).join('')}</div></section>
       <section class="sec"><h2>公式速查<span class="cnt">点击任意一行跳到对应讲解</span></h2><p class="lead">全手册共 ${countAll('formulas')} 条公式与结论、${countAll('ask')} 个问题。</p></section>
@@ -304,6 +312,7 @@
       const b = e.target.closest('[data-act]');
       if (b) {
         const act = b.dataset.act;
+        if (act === 'wrong') { const key = b.dataset.n + '-' + b.dataset.i; state.wrong.has(key) ? state.wrong.delete(key) : state.wrong.add(key); store.set(K.wrong, [...state.wrong]); if (!state.n) { render(); const w = document.getElementById('wrong'); if (w) requestAnimationFrame(() => w.scrollIntoView({ block: 'start' })); } else { const on = state.wrong.has(key); b.classList.toggle('on', on); b.textContent = on ? '★ 已在错题本' : '☆ 加入错题本'; } return; }
         if (act === 'player') { const p = $('.player'); p.hidden = !p.hidden; b.textContent = p.hidden ? '页内播放' : '收起播放器'; return; }
         if (act === 'rand') { randomAsk(); return; }
         if (act === 'close') { $('#modal').classList.remove('show'); return; }
@@ -321,8 +330,22 @@
       if (g) { $('#modal').classList.remove('show'); go(+g.dataset.n, g.dataset.anchor || ''); return; }
       if (e.target.id === 'modal') $('#modal').classList.remove('show');
     });
-    $('#menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
-    $('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
+    /* 目录显隐：窄屏是抽屉（nav-open），桌面是折叠（nav-closed，存 localStorage） */
+    const isNarrow = () => window.matchMedia('(max-width: 980px)').matches;
+    const syncMenuBtn = () => { const m = $('#menu'); if (m) m.setAttribute('aria-expanded', String(isNarrow() ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-closed'))); };
+    const toggleNav = () => {
+      if (isNarrow()) document.body.classList.toggle('nav-open');
+      else { const closed = document.body.classList.toggle('nav-closed'); store.set(K.nav, closed); }
+      syncMenuBtn();
+    };
+    const openNav = () => {
+      if (isNarrow()) document.body.classList.remove('nav-open');
+      else { document.body.classList.remove('nav-closed'); store.set(K.nav, false); }
+      syncMenuBtn();
+    };
+    $('#menu').addEventListener('click', toggleNav);
+    $('#nav-handle').addEventListener('click', openNav);
+    $('#scrim').addEventListener('click', () => { document.body.classList.remove('nav-open'); syncMenuBtn(); });
     window.addEventListener('hashchange', render);
     window.addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', window.scrollY > 4), { passive: true });
     window.addEventListener('keydown', (e) => {
@@ -332,6 +355,7 @@
       else if (e.key === 'ArrowLeft' && state.n > 1) go(state.n - 1);
       else if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
       else if (e.key === 'r' || e.key === 'R') randomAsk();
+      else if (e.key === 'm' || e.key === 'M') toggleNav();
     });
     let beforePrint = [];
     window.addEventListener('beforeprint', () => { beforePrint = $$('#main details').map((d) => d.open); $$('#main details').forEach((d) => { d.open = true; }); });
@@ -345,6 +369,9 @@
     const dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     if (dark) document.documentElement.dataset.theme = 'dark';
     $('#theme').textContent = dark ? '☀ 浅色' : '☾ 深色';
+    if (store.get(K.nav, false)) document.body.classList.add('nav-closed');   // 恢复上次的目录折叠状态
+    const menu = $('#menu');
+    menu.setAttribute('aria-expanded', String(!document.body.classList.contains('nav-closed')));
     render();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

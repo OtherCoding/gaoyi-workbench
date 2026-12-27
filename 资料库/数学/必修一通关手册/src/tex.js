@@ -26,7 +26,7 @@
     theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', lambda: 'λ', mu: 'μ', pi: 'π', omega: 'ω',
     phi: 'φ', varphi: 'φ', psi: 'ψ', Delta: 'Δ', infty: '∞',
   };
-  const FN = /^(sin|cos|tan|cot|sec|csc|ln|log|max|min)(?![a-zA-Z])/;
+  const FN = /^(sin|cos|tan|cot|sec|csc|ln|lg|log|max|min)(?![a-zA-Z])/;
   const CMD = {
     frac: 'frac', f: 'frac', dfrac: 'frac', tfrac: 'frac',
     sqrt: 'sqrt', vec: 'vec', bar: 'bar', overline: 'bar',
@@ -143,12 +143,16 @@
           return `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`;
         }
         if (kind === 'sqrt') {
+          // @sqrt[n]{x}：方括号里是根指数（n 次方根），要显示在根号左上角
+          let deg = '';
           if (s[i] === '[') {
-            while (s[i] !== ']' && i < s.length) i++;
-            if (s[i] === ']') i++;
+            let j = s.indexOf(']', i + 1);
+            if (j < 0) j = s.length;
+            deg = compile(s.slice(i + 1, j));
+            i = j + 1;
           }
           const a = group();
-          return `<span class="sqrt"><span class="rad">√</span><span class="rq">${a}</span></span>`;
+          return `<span class="sqrt"><span class="rad">${deg ? `<span class="deg">${deg}</span>` : ''}√</span><span class="rq">${a}</span></span>`;
         }
         if (kind === 'vec' || kind === 'bar') {
           const braced = s[i] === '{';
@@ -198,7 +202,18 @@
           // θ、μ 等按希腊字母本身着色
           return symbolBase(plain, color);
         }
-        if (kind) return `<span class="${/[a-z]{2,}/.test(kind) ? 'fn' : 'op'}">${esc(kind)}</span>`;
+        if (kind) {
+          if (!/[a-z]{2,}/.test(kind)) return `<span class="op">${esc(kind)}</span>`;
+          // @sin^2 α、@log_a N：函数名后面直接跟的角标并入函数名，不再把 ^ 和 _ 当普通字符显示
+          let sub = '';
+          let sup = '';
+          while (s[i] === '_' || s[i] === '^') {
+            const which = s[i++];
+            const r = compile(rawGroup());
+            if (which === '_') sub = r; else sup = r;
+          }
+          return `<span class="fn">${kind}${sub ? `<sub>${sub}</sub>` : ''}${sup ? `<sup>${sup}</sup>` : ''}</span>`;
+        }
         return `<span class="txt">${esc(name)}</span>`;
       }
       if (/[0-9]/.test(c)) {
@@ -217,7 +232,15 @@
         const m = FN.exec(s.slice(i));
         if (m) {
           i += m[1].length;
-          return `<span class="fn">${m[1]}</span>`;
+          // 函数名可以带角标：log_a N（底数）、sin^2 α（平方）；此前 ^ 和 _ 会原样显示
+          let sub = '';
+          let sup = '';
+          while (s[i] === '_' || s[i] === '^') {
+            const which = s[i++];
+            const r = compile(rawGroup());
+            if (which === '_') sub = r; else sup = r;
+          }
+          return `<span class="fn">${m[1]}${sub ? `<sub>${sub}</sub>` : ''}${sup ? `<sup>${sup}</sup>` : ''}</span>`;
         }
         i++;                                             // 先越过字母，再读角标
         return symbolBase(c, colorOf(c));
@@ -283,7 +306,7 @@
   function plain(src) {
     return String(src)
       .replace(/@(frac|f)\{([^{}]*)\}\{([^{}]*)\}/g, '($2)/($3)')
-      .replace(/@(sqrt)\{([^{}]*)\}/g, '√($2)')
+      .replace(/@(sqrt)(?:\[([^\]]*)\])?\{([^{}]*)\}/g, (_, k, d, b) => (d ? d + '√' : '√') + '(' + b + ')')
       .replace(/\\(frac|dfrac|tfrac)\{([^{}]*)\}\{([^{}]*)\}/g, '($2)/($3)')
       .replace(/@(vec|bar|text)\{|\\(vec|bar|text|mathrm)\{/g, '{')
       .replace(/[{}]/g, '')
