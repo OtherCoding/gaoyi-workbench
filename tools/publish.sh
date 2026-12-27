@@ -40,7 +40,7 @@ if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
   if ! gh api "repos/$OWNER/$REPO/pages" >/dev/null 2>&1; then
     gh api -X POST "repos/$OWNER/$REPO/pages" -f build_type=legacy -f "source[branch]=main" -f "source[path]=/" >/dev/null
   fi
-  echo "已发布：https://$OWNER.github.io/$REPO/  （Pages 首次开启后约 1–2 分钟生效）"
+  echo "已发布：https://$(echo "$OWNER" | tr '[:upper:]' '[:lower:]').github.io/$REPO/  （Pages 更新约 1 分钟后生效）"
 else
   echo "gh 未登录：已本地提交，跳过推送。登录一次即可：gh auth login"
 fi
