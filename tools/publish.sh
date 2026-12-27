@@ -10,6 +10,10 @@ ROOT="$(pwd)"
 OWNER="OtherCoding"
 REPO="gaoyi-workbench"
 
+# 系统代理：浏览器走它，命令行默认不继承；本机直连 github.com 会 TLS 握手超时，gh 的 API 调用必须走系统代理（SSH 推送不受影响）
+PX="$(scutil --proxy 2>/dev/null | awk '/HTTPSEnable : 1/{f=1} f && /HTTPSProxy :/{h=$3} f && /HTTPSPort :/{p=$3} END{if (h != "" && p != "") print "http://" h ":" p}')"
+if [ -n "$PX" ]; then export https_proxy="$PX" HTTPS_PROXY="$PX" http_proxy="$PX" HTTP_PROXY="$PX"; fi
+
 PANDOC="$(command -v pandoc || echo /Users/format/.zcode/preinstalled-tools/production/bin/pandoc)"
 for f in README 01-英语执行手册 02-数学执行手册 03-物理执行手册 04-资源库; do
   if [ -f "$f.md" ]; then
