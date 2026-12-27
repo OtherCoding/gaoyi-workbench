@@ -14,7 +14,7 @@ PANDOC="$(command -v pandoc || echo /Users/format/.zcode/preinstalled-tools/prod
 for f in README 01-英语执行手册 02-数学执行手册 03-物理执行手册 04-资源库; do
   if [ -f "$f.md" ]; then
     title="${f#*-}"; [ "$f" = "README" ] && title="总说明"
-    "$PANDOC" -f gfm -t html5 -s --metadata title="$title" --metadata lang=zh-CN -c doc.css -o "$f.html" "$f.md"
+    "$PANDOC" -f gfm -t html5 -s --metadata title="$title" --metadata lang=zh-CN -c doc.css -o "$f.html" "$f.md" 2>.cache/pandoc.log
   fi
 done
 
