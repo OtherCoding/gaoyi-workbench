@@ -27,10 +27,12 @@ although
 always
 ambition
 ambitious
+amuse
 analysis
 analyze
 ancestor
 angry
+annoy
 anxious
 apply
 architecture
@@ -55,6 +57,7 @@ balance
 balanced
 bank
 battery
+beam
 beat
 beautiful
 because
@@ -71,6 +74,8 @@ big
 bird
 birth
 bless
+blink
+blush
 body
 book
 bow
@@ -79,6 +84,7 @@ brave
 break down
 break out
 break up
+breathless
 bring
 bring about
 bring up
@@ -90,6 +96,7 @@ by
 calculate
 call
 calligraphy
+calm
 campaign
 capacity
 car
@@ -107,8 +114,10 @@ character
 charge
 charity
 chase
+cheer
 child
 childhood
+choke
 choose
 citizen
 city
@@ -171,12 +180,15 @@ day
 decide
 decision
 deep
+delight
 depend
+depress
 depression
 descendant
 describe
 desert
 design
+despair
 despite
 determination
 determined
@@ -192,6 +204,7 @@ diligence
 diligent
 disagree
 disappear
+disappoint
 disaster
 discover
 discovery
@@ -214,6 +227,7 @@ during
 duty
 early
 earthquake
+ease
 easy
 ecology
 ecosystem
@@ -225,6 +239,7 @@ electric
 electrical
 electronic
 elite
+embarrass
 embrace
 emission
 emotion
@@ -240,6 +255,7 @@ enjoy
 enjoyable
 entirely
 environmental
+envy
 equality
 equipment
 error
@@ -292,12 +308,16 @@ follow
 food
 for example
 forest
+forgive
 fortunately
 fossil
 free
+freeze
 friend
 friendly
+frighten
 from
+frown
 fruit
 fuel
 full
@@ -306,6 +326,7 @@ funeral
 furthermore
 game
 garden
+gasp
 gender
 generation
 generation gap
@@ -325,6 +346,7 @@ give out
 give up
 glad
 global
+glow
 go
 go over
 go through
@@ -337,9 +359,12 @@ gradually
 grass
 great
 greenhouse
+grin
+groan
 group
 grow
 growth
+gulp
 gym
 habit
 hand
@@ -467,6 +492,7 @@ look up to
 lose
 love
 low
+lower
 lucky
 machine
 main
@@ -496,6 +522,7 @@ migration
 mind
 minority
 mistake
+moan
 modern
 modest
 moment
@@ -559,6 +586,8 @@ overweight
 own
 pack
 pain
+pale
+panic
 parent
 park
 part
@@ -580,6 +609,7 @@ personality
 physical
 pick up
 picture
+pity
 place
 plant
 plastic
@@ -641,11 +671,14 @@ recycle
 reduce
 region
 regional
+regret
 relation
 relationship
 relative
 relax
 reliable
+relief
+relieve
 religion
 religious
 remember
@@ -679,6 +712,7 @@ same
 sample
 satellite
 say
+scare
 school
 science
 scientific
@@ -701,11 +735,13 @@ settle
 settlement
 shake
 share
+shiver
 short
 show
 shrug
 sick
 side
+sigh
 signal
 simple
 simply
@@ -721,14 +757,17 @@ smoke
 snack
 snatch
 so
+sob
 social
 society
+soften
 software
 solar
 solution
 something
 soul
 species
+speechless
 spend
 spill
 spirit
@@ -742,6 +781,7 @@ station
 statue
 status
 stick
+stiffen
 still
 stop
 storm
@@ -770,9 +810,11 @@ sure
 surprised
 survival
 survive
+swallow
 swing
 symbol
 symbolic
+sympathy
 system
 table
 take
@@ -793,6 +835,7 @@ tell
 temperature
 temple
 terrible
+terrify
 textbook
 than
 that
@@ -805,6 +848,7 @@ thinking
 this
 though
 thought
+thrill
 through
 thus
 time
@@ -816,6 +860,7 @@ traditional
 trap
 treat
 tree
+tremble
 tribe
 true
 truly
@@ -835,6 +880,7 @@ until
 unusual
 update
 upload
+upset
 urban
 use
 useful
@@ -864,6 +910,7 @@ wealthy
 weather
 wedding
 week
+weep
 weight
 welfare
 what
@@ -876,11 +923,13 @@ who
 whole
 whose
 widely
+widen
 wild
 wildlife
 willpower
 win
 window
+wink
 wipe
 wisdom
 wise
@@ -897,6 +946,7 @@ worship
 wrap
 write
 wrong
+yawn
 year
 yet
 young
