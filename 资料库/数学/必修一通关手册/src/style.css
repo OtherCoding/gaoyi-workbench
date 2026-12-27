@@ -391,6 +391,7 @@ body.nav-closed #menu { left: 14px; }
 .fig .sb { font-size: 12px; }
 .fig .ss { font-size: 10px; }
 .fig .fs-thick { stroke: var(--chc); stroke-width: 5; fill: none; stroke-linecap: round; }
+.fig .fs-axis-hl { stroke: var(--ink-2); stroke-width: 4; fill: none; stroke-linecap: round; }
 .fig .fs-dot-m { fill: var(--chc); stroke: none; }
 .fig .fs-dot-h { fill: var(--panel-2); stroke: var(--chc); stroke-width: 2; }
 

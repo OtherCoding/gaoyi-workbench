@@ -1054,7 +1054,7 @@ def l18_symmetry():
     o = [p.axes(bottom=4),
          p.curve(lambda x: 2 ** x, -2.4, 2.12, 'fs-main'),
          p.curve(lambda x: 0.5 ** x, -2.12, 2.4, 'fs-alt'),
-         f"<line class='fs-thick' x1='{ox}' y1='{top}' x2='{ox}' y2='{f(p.oy)}'/>",
+         f"<line class='fs-axis-hl' x1='{ox}' y1='{top}' x2='{ox}' y2='{f(p.oy)}'/>",
          p.hline(-1, 1, 2), p.dot(1, 2), p.dot(-1, 2),
          p.xt(-1, '−1'), p.xt(1, '1'), p.yt(2, '2'), p.yt(1, '1'),
          "<text class='t-main' x='400' y='46' text-anchor='end'>y = 2^x</text>",
@@ -1067,7 +1067,122 @@ def l18_symmetry():
             'svg': svg(302, ''.join(o))}
 
 
+# ---------------- 第 19 讲：对数函数 ----------------
+
+def _logp():
+    """对数函数通用坐标系：x ∈ [−0.6, 6]，y ∈ [−1.3, 2.6]，x 轴在 y = 196（负值区截短，给下方说明留空间）"""
+    return Panel(-0.6, 6.0, 62, 196, ytop=2.6)
+
+
+def _lg(base_txt, tc):
+    """带下标的 y = log_b x 标签（x、y 由调用处给）"""
+    return lambda x, y, anchor='start': rich(x, y, [('y = log', '', tc), (base_txt, 'sub', tc), ('x', '', tc)], anchor=anchor)
+
+
+def l19_two_shapes():
+    """两类图象：a > 1 上升、0 < a < 1 下降，都过 (1, 0)，y 轴是渐近线"""
+    p = _logp()
+    o = [p.axes(bottom=4),
+         p.curve(lambda x: math.log2(x), 2 ** -1.0, 6.0, 'fs-main'),
+         p.curve(lambda x: math.log(x, 0.5), 2 ** -1.3, 2 ** 1.25, 'fs-alt'),
+         p.dot(1, 0, 4.5), p.xt(1, '1'), p.xt(2, '2'), p.xt(4, '4'), p.yt(1, '1'),
+         _lg('2', 't-main')(440, 60, 'end'),
+         "<text class='t-dim' x='440' y='79' text-anchor='end'>a &gt; 1，上升</text>",
+         _lg('1/2', 't-alt')(118, 44),
+         "<text class='t-dim' x='118' y='63'>0 &lt; a &lt; 1，下降</text>",
+         "<text class='t-ink2' x='146' y='186'>(1, 0)</text>",
+         "<text class='t-dim' x='240' y='318' text-anchor='middle'>图象都在 y 轴右侧；y 轴是渐近线：无限贴近、永不相交</text>"]
+    return {'id': 'log-two-shapes', 'where': 'concepts:2',
+            'title': '对数函数只有两类图象：a > 1（如 y = log₂x）从左到右上升，0 < a < 1（如 y = log₁/₂x）从左到右下降；两类都过定点 (1, 0)、整个在 y 轴右侧，y 轴是渐近线',
+            'svg': svg(330, ''.join(o))}
+
+
+def l19_fixed_point():
+    """无论底数是几，log_a 1 = 0，所有对数函数都过 (1, 0)；x > 1 时底大图低"""
+    p = _logp()
+    t = math.log(2, 3)
+    o = [legend([('fs-main', 't-main', 'y = log₂x'), ('fs-alt', 't-alt', 'y = log₃x'), ('fs-main-d', 't-main-d', 'y = log₁/₂x')], y0=14),
+         p.axes(bottom=4),
+         p.curve(lambda x: math.log2(x), 2 ** -1.0, 4.6, 'fs-main'),
+         p.curve(lambda x: math.log(x, 3), 3 ** -1.0, 5.4, 'fs-alt'),
+         p.curve(lambda x: math.log(x, 0.5), 2 ** -0.9, 2 ** 0.9, 'fs-main-d'),
+         p.vline(2, 0, 1), p.hline(1, 2, 1), p.vline(2, 0, t), p.hline(1, 2, t),
+         p.dot(1, 0, 5.5), p.dot(2, 1), p.dot(2, t),
+         p.xt(1, '1'), p.xt(2, '2'), p.xt(4, '4'), p.yt(1, '1'), p.yt(t, '0.63'),
+         "<text class='t-ink2' x='146' y='186'>(1, 0)</text>",
+         "<text class='t-dim' x='240' y='318' text-anchor='middle'>log_a 1 = 0 ⇒ 恒过 (1, 0)；x &gt; 1 时底大图低：log₂2 = 1 在上、log₃2 ≈ 0.63 在下</text>"]
+    return {'id': 'log-fixed-point', 'where': 'formulas:3',
+            'title': '无论底数是多少，真数为 1 时 log_a 1 = 0，所以所有对数函数的图象都恒过定点 (1, 0)；求 y = log_a g(x) + k 型的定点，就令真数部分 g(x) = 1。x > 1 时「底大图低」：底数越大图象越靠下（x = 2 处 log₂2 = 1 在上、log₃2 ≈ 0.63 在下）',
+            'svg': svg(330, ''.join(o))}
+
+
+def l19_inverse():
+    """y = 2^x 与 y = log₂x 关于直线 y = x 对称（x、y 等比例）"""
+    s, ox, oy = 44, 170, 215
+    def X(x): return ox + x * s
+    def Y(y): return oy - y * s
+    def curve(fn, a, b, cls, ymax):
+        n, segs, cur = 160, [], []
+        for i in range(n + 1):
+            x = a + (b - a) * i / n
+            y = fn(x)
+            if abs(y) > ymax:
+                if len(cur) > 1: segs.append(cur)
+                cur = []; continue
+            cur.append((X(x), Y(y)))
+        if len(cur) > 1: segs.append(cur)
+        return ''.join("<path class='%s' d='M %s'/>" % (cls, ' L '.join('%s %s' % (f(px), f(py)) for px, py in seg)) for seg in segs)
+    ax = (f"<line class='fs-ax' x1='60' y1='{f(oy)}' x2='455' y2='{f(oy)}'/>"
+          f"<polygon class='fs-arr' points='465,{f(oy)} 453,{f(oy - 5.5)} 453,{f(oy + 5.5)}'/>"
+          f"<text class='t-ink2' x='455' y='{f(oy + 19)}'>x</text>"
+          f"<line class='fs-ax' x1='{f(ox)}' y1='{f(oy + 4)}' x2='{f(ox)}' y2='22'/>"
+          f"<polygon class='fs-arr' points='{f(ox)},12 {f(ox - 5.5)},24 {f(ox + 5.5)},24'/>"
+          f"<text class='t-ink2' x='{f(ox + 8)}' y='22'>y</text>"
+          f"<text class='t-ink2' x='{f(ox - 7)}' y='{f(oy + 17)}' text-anchor='end'>O</text>")
+    ticks = ''.join(
+        f"<rect class='fs-mask' x='{f(X(t) - 8)}' y='{f(oy + 6)}' width='16' height='15'/>"
+        f"<text class='t-dim' x='{f(X(t))}' y='{f(oy + 18)}' text-anchor='middle'>{lab}</text>"
+        f"<rect class='fs-mask' x='{f(ox - 26)}' y='{f(Y(t) - 7)}' width='19' height='15'/>"
+        f"<text class='t-dim' x='{f(ox - 8)}' y='{f(Y(t) + 5)}' text-anchor='end'>{lab}</text>"
+        for t, lab in ((1, '1'), (2, '2')))
+    o = [ax, ticks,
+         f"<line class='fs-dash' x1='{f(ox - 2.6 * s)}' y1='{f(oy + 2.6 * s)}' x2='{f(ox + 4.3 * s)}' y2='{f(oy - 4.3 * s)}'/>",
+         "<text class='t-ink2' x='372' y='40'>y = x</text>",
+         curve(lambda x: 2 ** x, -2.6, 2.0, 'fs-main', 4.0),
+         curve(math.log2, 0.2, 4.4, 'fs-alt', 3.4),
+         f"<circle class='fs-dot' cx='{f(X(2))}' cy='{f(Y(4))}' r='4'/>",
+         f"<circle class='fs-dot' cx='{f(X(4))}' cy='{f(Y(2))}' r='4'/>",
+         f"<text class='t-main' x='{f(X(2) + 10)}' y='{f(Y(4) + 4)}'>(2, 4)</text>",
+         f"<text class='t-alt' x='{f(X(4) + 10)}' y='{f(Y(2) - 12)}'>(4, 2)</text>",
+         rich(96, 44, [('y = 2', '', 't-main'), ('x', 'sup', 't-main')], anchor='end'),
+         rich(446, 196, [('y = log', '', 't-alt'), ('2', 'sub', 't-alt'), ('x', '', 't-alt')], anchor='end'),
+         "<text class='t-main' x='240' y='318' text-anchor='middle'>互为反函数：点 (m, n) ↔ (n, m)，图象关于直线 y = x 对称</text>"]
+    return {'id': 'log-inverse', 'where': 'formulas:6',
+            'title': 'y = 2ˣ 与 y = log₂x 互为反函数：y = 2ˣ 上的点 (2, 4) 对应 y = log₂x 上的 (4, 2)（因为 log₂4 = 2），每一对点都关于直线 y = x 对称，所以两条图象整体关于 y = x 对称；升降趋势相同，定义域与值域正好对调',
+            'svg': svg(330, ''.join(o))}
+
+
+def l19_reciprocal_base():
+    """y = log₂x 与 y = log₁/₂x 关于 x 轴对称"""
+    p = _logp()
+    o = [p.axes(bottom=4),
+         p.curve(lambda x: math.log2(x), 2 ** -1.0, 6.0, 'fs-main'),
+         p.curve(lambda x: math.log(x, 0.5), 2 ** -1.3, 2 ** 1.25, 'fs-alt'),
+         f"<line class='fs-axis-hl' x1='{f(p.X(0) + 6)}' y1='{f(p.Y(0))}' x2='{f(p.X(6))}' y2='{f(p.Y(0))}'/>",
+         p.vline(2, -1, 1), p.dot(2, 1), p.dot(2, -1),
+         p.xt(1, '1'), p.xt(2, '2'), p.xt(4, '4'), p.yt(1, '1'), p.yt(-1, '−1'),
+         _lg('2', 't-main')(440, 60, 'end'),
+         _lg('1/2', 't-alt')(440, 82, 'end'),
+         "<text class='t-ink2' x='188' y='118' text-anchor='end'>(2, 1)</text>",
+         "<text class='t-ink2' x='210' y='272'>(2, −1)</text>",
+         "<text class='t-main' x='240' y='318' text-anchor='middle'>log₁/₂x = −log₂x ⇒ 图象关于 x 轴对称：(2, 1) ↔ (2, −1)</text>"]
+    return {'id': 'log-reciprocal-base', 'where': 'formulas:4',
+            'title': '底数互为倒数时，log₁/₂x = −log₂x，所以 y = log₂x 与 y = log₁/₂x 的图象关于 x 轴对称：同一个 x = 2 处，一个取 1、一个取 −1。指数函数 y = 2ˣ 与 y = (1/2)ˣ 是关于 y 轴对称，两者别混',
+            'svg': svg(330, ''.join(o))}
+
+
 FIGS = {
+    19: [l19_two_shapes, l19_fixed_point, l19_inverse, l19_reciprocal_base],
     18: [l18_two_shapes, l18_fixed_point, l18_base_order, l18_symmetry],
     13: [l13_function_machine, l13_function_mapping, l13_interval_lines, l13_domain_lines, l13_composite_order, l13_graph_point],
     12: [l12_log_ladder, l12_exp_log_convert, l12_log_special_values, l12_log_rules, l12_change_base],
