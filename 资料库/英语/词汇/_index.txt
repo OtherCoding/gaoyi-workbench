@@ -1,9 +1,11 @@
 # 高考词汇去重索引（每行一词，小写）——生成器自动重建，勿手改
 # ---- 高频 ----
+ability
 able
 about
 above all
 accept
+accurate
 achieve
 achievement
 active
@@ -25,6 +27,8 @@ although
 always
 ambition
 ambitious
+analysis
+analyze
 ancestor
 angry
 anxious
@@ -38,6 +42,8 @@ as
 as a result
 as well
 ask
+assume
+assumption
 at
 atmosphere
 attempt
@@ -81,6 +87,7 @@ calculate
 call
 calligraphy
 campaign
+capacity
 car
 carbon
 careful
@@ -115,7 +122,11 @@ community
 company
 competition
 complete
+comprehension
 compute
+concept
+conclude
+conclusion
 confident
 connect
 connection
@@ -128,14 +139,18 @@ correct
 costume
 country
 courage
+course
 cover
 create
 creative
+creativity
 creature
+critical
 cuisine
 cultural
 culture
 cure
+curiosity
 curious
 custom
 dangerous
@@ -176,6 +191,7 @@ divorce
 donate
 donation
 door
+doubt
 download
 dream
 drink
@@ -212,10 +228,12 @@ entirely
 environmental
 equality
 equipment
+error
 especially
 ethnic
 even
 eventually
+evidence
 exactly
 excellent
 excited
@@ -361,6 +379,8 @@ incorrect
 indeed
 independence
 independent
+infer
+inference
 informal
 information
 inherit
@@ -368,6 +388,7 @@ injury
 insect
 inspire
 instead
+intellectual
 intelligent
 interested
 international
@@ -376,6 +397,8 @@ invention
 inventor
 invitation
 it
+judge
+judgment
 junior
 junk
 just
@@ -383,6 +406,7 @@ keep
 kind
 kindness
 know
+knowledge
 laboratory
 large
 last
@@ -393,6 +417,7 @@ learn
 leave
 legacy
 legend
+lesson
 let
 level
 library
@@ -405,6 +430,8 @@ litter
 little
 live
 local
+logic
+logical
 long
 look
 look down on
@@ -436,11 +463,15 @@ medicine
 meet
 member
 membership
+memorize
+memory
 mental
+method
 migrant
 migration
 mind
 minority
+mistake
 modern
 modest
 moment
@@ -474,6 +505,7 @@ next
 night
 noble
 north
+note
 now
 number
 nutrient
@@ -535,15 +567,20 @@ possible
 potential
 poverty
 practical
+practice
 pray
+precise
 prepare
 pressure
 prevent
+preview
+principle
 probably
 problem
 produce
 program
 progress
+proof
 protect
 protein
 proud
@@ -568,6 +605,7 @@ read
 ready
 real
 really
+reason
 receive
 recent
 recycle
@@ -592,6 +630,7 @@ responsible
 rest
 result
 reuse
+review
 rich
 right
 ritual
@@ -607,6 +646,7 @@ sacred
 safe
 salt
 same
+sample
 satellite
 say
 school
@@ -637,6 +677,7 @@ simple
 simply
 since
 sit
+skill
 sleep
 slowly
 small
@@ -648,6 +689,7 @@ social
 society
 software
 solar
+solution
 something
 soul
 species
@@ -664,6 +706,7 @@ still
 stop
 storm
 story
+strategy
 street
 strength
 stress
@@ -671,11 +714,13 @@ strict
 strong
 struggle
 student
+subject
 succeed
 successful
 suddenly
 sugar
 suggestion
+summary
 sun
 support
 sure
@@ -704,14 +749,18 @@ tell
 temperature
 temple
 terrible
+textbook
 than
 that
 then
+theory
 therefore
 thing
 think
+thinking
 this
 though
+thought
 through
 thus
 time
@@ -784,6 +833,7 @@ wildlife
 willpower
 win
 window
+wisdom
 wise
 with
 without

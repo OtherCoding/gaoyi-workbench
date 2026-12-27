@@ -106,6 +106,7 @@
       (c.methods || []).forEach((x, i) => INDEX.push({ n: m.n, kind: '方法', title: x.name, text: `${x.name} ${strip(x.when || '')} ${(x.steps || []).map(strip).join(' ')} ${strip(x.note || '')}`, anchor: `m-${i + 1}` }));
       (c.pitfalls || []).forEach((p, i) => INDEX.push({ n: m.n, kind: '易错', title: '易错点', text: strip(p), anchor: `pit-${i}` }));
       (c.examples || []).forEach((x, i) => INDEX.push({ n: m.n, kind: '例题', title: '课堂例题', text: strip(x.q), anchor: `ex-${i}` }));
+      (c.figures || []).forEach((fg) => INDEX.push({ n: m.n, kind: '插图', title: fg.title, text: fg.title + ' ' + String(fg.svg).replace(/<[^>]*>/g, ' '), anchor: `fig-${fg.id}` }));
     });
   }
   function hl(text, q) {
@@ -135,7 +136,13 @@
   function askHTML(a, j, id) {
     return `<details class="ask" id="${id}-q${j + 1}"><summary><span class="qn">问 ${j + 1}</span><span class="qt">${md(a.q)}</span><span class="cv">▶</span></summary><div class="ans"><span class="lb">思路</span>${md(a.a)}</div></details>`;
   }
-  function formulaHTML(f, i, n) {
+  /* ---------- 插图：讲义 JSON 里的内联 SVG，编号按 figures 数组顺序 ---------- */
+  function figureHTML(fg, num) {
+    const label = esc(`图 ${num}　${fg.title}`);
+    const svg = String(fg.svg).replace(/^<svg\b/i, (m) => `${m} role="img" aria-label="${label}"`);
+    return `<figure class="fig" id="fig-${fg.id}">${svg}<figcaption>图 ${num}　${esc(fg.title)}</figcaption></figure>`;
+  }
+  function formulaHTML(f, i, n, figs) {
     const syms = [];
     const lines = (Array.isArray(f.f) ? f.f : [f.f]).map((line) => Tex.compile(String(line).split(/\s*@\s*$/).join(''), syms));
     const body = lines.map((l) => `<span class="line">${l}</span>`).join('');
@@ -143,6 +150,7 @@
     return `<article class="fcard" id="f-${i + 1}">
       <div class="fhead"><span class="fidx">公式 ${i + 1}</span><span class="fname">${esc(f.name)}</span>${f.unit ? `<span class="unit">单位：<b>${esc(f.unit)}</b></span>` : ''}</div>
       <div class="fml">${body}</div>
+      ${figs && figs.length ? figs.map((o) => figureHTML(o.fg, o.num)).join('') : ''}
       ${varsHTML(syms, f.vars)}
       ${f.cond ? `<p class="fcond"><b>适用条件</b>${md(f.cond)}</p>` : ''}
       ${asks ? `<div class="asks"><div class="ah">苏格拉底之问</div>${asks}</div>` : ''}
@@ -179,14 +187,32 @@
       return `<div class="wrap" style="--chc:var(--ch${cI + 1})">${head}<div class="missing">这一讲还在整理中（定时任务每轮补 3 讲），先看配套视频或学相邻讲。</div>${pagerHTML(n)}</div>`;
     }
     const fs = c.formulas || [];
+    /* 插图放置：formulas:N 与公式的 fig 引用都收进对应卡片；concepts:* 收进核心概念节；其余按 where 键放置 */
+    const cardFigs = {};
+    const whereFigs = {};
+    if ((c.figures || []).length) {
+      c.figures.forEach((fg, i) => {
+        const num = i + 1;
+        const mw = /^formulas:(\d+)$/.exec(fg.where || '');
+        if (mw) (cardFigs[+mw[1] - 1] || (cardFigs[+mw[1] - 1] = [])).push({ fg, num });
+        else if (fg.where) { const key = /^concepts/.test(fg.where) ? 'concepts' : fg.where; (whereFigs[key] || (whereFigs[key] = [])).push({ fg, num }); }
+      });
+      fs.forEach((f, i) => {
+        const refs = Array.isArray(f.fig) ? f.fig : (f.fig ? [f.fig] : []);
+        refs.forEach((id) => { const k = c.figures.findIndex((g) => g.id === id); if (k >= 0) (cardFigs[i] || (cardFigs[i] = [])).push({ fg: c.figures[k], num: k + 1 }); });
+      });
+    }
+    const figsOf = (key) => (whereFigs[key] || []).map((o) => figureHTML(o.fg, o.num)).join('');
     return `<div class="wrap" style="--chc:var(--ch${cI + 1})">${head}
-      ${c.concepts && c.concepts.length ? `<section class="sec"><h2>核心概念</h2><div class="concepts">${c.concepts.map((x) => `<div class="concept"><b>${esc(x.term)}</b><span>${md(x.text)}</span></div>`).join('')}</div></section>` : ''}
-      ${fs.length ? `<section class="sec" id="sec-f"><h2>公式与结论<span class="cnt">共 ${fs.length} 条 · 每条配 ${Math.min(...fs.map((f) => (f.ask || []).length))}–${Math.max(...fs.map((f) => (f.ask || []).length))} 个问题</span></h2>${fs.map((f, i) => formulaHTML(f, i, n)).join('')}</section>` : ''}
-      ${c.methods && c.methods.length ? `<section class="sec" id="sec-m"><h2>方法与套路</h2>${c.methods.map((x, i) => methodHTML(x, i, n)).join('')}</section>` : ''}
-      ${c.examples && c.examples.length ? `<section class="sec" id="sec-e"><h2>例题<span class="cnt">先自己做，再展开「思路」与「解答」</span></h2>${c.examples.map((x, i) => exampleHTML(x, i, n)).join('')}</section>` : ''}
+      ${figsOf('top')}
+      ${c.concepts && c.concepts.length ? `<section class="sec"><h2>核心概念</h2><div class="concepts">${c.concepts.map((x) => `<div class="concept"><b>${esc(x.term)}</b><span>${md(x.text)}</span></div>`).join('')}</div>${figsOf('concepts')}</section>` : ''}
+      ${fs.length ? `<section class="sec" id="sec-f"><h2>公式与结论<span class="cnt">共 ${fs.length} 条 · 每条配 ${Math.min(...fs.map((f) => (f.ask || []).length))}–${Math.max(...fs.map((f) => (f.ask || []).length))} 个问题</span></h2>${fs.map((f, i) => formulaHTML(f, i, n, cardFigs[i])).join('')}</section>` : ''}
+      ${c.methods && c.methods.length ? `<section class="sec" id="sec-m"><h2>方法与套路</h2>${c.methods.map((x, i) => methodHTML(x, i, n) + figsOf('methods:' + (i + 1))).join('')}</section>` : ''}
+      ${c.examples && c.examples.length ? `<section class="sec" id="sec-e"><h2>例题<span class="cnt">先自己做，再展开「思路」与「解答」</span></h2>${c.examples.map((x, i) => exampleHTML(x, i, n) + figsOf('examples:' + (i + 1))).join('')}</section>` : ''}
       ${c.pitfalls && c.pitfalls.length ? `<section class="sec" id="sec-p"><h2>易错点</h2><div class="pits"><ul>${c.pitfalls.map((p, i) => `<li id="pit-${i}">${md(p)}</li>`).join('')}</ul></div></section>` : ''}
       ${c.moments && c.moments.length ? `<section class="sec" id="sec-t"><h2>视频关键时间点</h2><div class="moments">${c.moments.map((x) => `<a class="moment" href="${videoURL(m.bvid, x.t)}" target="_blank" rel="noopener"><b>${fmtTime(x.t)}</b>${esc(x.label)}</a>`).join('')}</div></section>` : ''}
       ${c.note ? `<p class="warn">${md(c.note)}</p>` : ''}
+      ${figsOf('end')}
       ${pagerHTML(n)}
     </div>`;
   }

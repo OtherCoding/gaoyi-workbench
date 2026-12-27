@@ -356,6 +356,25 @@ body.nav-closed #menu { left: 14px; }
 .moment:hover { border-color: var(--chc); text-decoration: none; }
 .warn { font-size: 13.5px; color: var(--ink-3); margin-top: 10px; }
 
+/* 插图（讲义 JSON 的内联 SVG）：viewBox 缩放，颜色走主题变量，深浅色都成立 */
+.fig { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 8px; margin: 12px auto 10px; max-width: 480px; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig figcaption { text-align: center; font-size: 13px; color: var(--ink-2); line-height: 1.55; margin-top: 4px; }
+.fig text { font-family: var(--ui); font-size: 15px; fill: var(--ink); stroke: none; }
+.fig .fs-ax { stroke: var(--ink-3); stroke-width: 2; fill: none; stroke-linecap: round; }
+.fig .fs-cir { stroke: var(--ink-3); stroke-width: 2; fill: none; }
+.fig .fs-main { stroke: var(--chc); stroke-width: 2; fill: none; stroke-linecap: round; }
+.fig .fs-alt { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; }
+.fig .fs-dash { stroke: var(--ink-3); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+.fig .fs-rot { stroke: var(--ink-2); stroke-width: 2; fill: none; stroke-linecap: round; }
+.fig .fs-dot { fill: var(--ink); stroke: none; }
+.fig .fs-arr { fill: var(--ink-3); stroke: none; }
+.fig .fs-arr2 { fill: var(--ink-2); stroke: none; }
+.fig .t-ink2 { fill: var(--ink-2); }
+.fig .t-main { fill: var(--chc); font-weight: 600; }
+.fig .t-alt { fill: var(--accent); }
+.fig .t-dim { fill: var(--ink-3); font-size: 13px; }
+
 /* 上下页 */
 .pager { display: flex; gap: 10px; margin-top: 34px; }
 .pager a { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 10px 14px; color: var(--ink); display: flex; flex-direction: column; gap: 1px; box-shadow: var(--shadow); }
@@ -427,6 +446,7 @@ body.nav-closed #menu { left: 14px; }
   body { background: #fff; font-size: 12pt; }
   .fcard, .method, .pits, .concept, .ex, .ask { break-inside: avoid; box-shadow: none; }
   .fcard .ans { display: block; }
+  .fig { break-inside: avoid; max-width: 430px; }
 }
 
 @media (max-width: 980px) {

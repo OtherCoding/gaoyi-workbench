@@ -57,6 +57,9 @@
   "formulas": [
     {
       "name": "公式一：终边相同的角",
+      "fig": [
+        "f1-same"
+      ],
       "f": [
         "@sin(α + 2kπ) = @sin α",
         "@cos(α + 2kπ) = @cos α",
@@ -83,6 +86,11 @@
     },
     {
       "name": "公式二、三、四：π ± α 与 −α",
+      "fig": [
+        "f2-origin",
+        "f3-xaxis",
+        "f4-yaxis"
+      ],
       "f": [
         "@sin(π + α) = −@sin α，@cos(π + α) = −@cos α",
         "@sin(−α) = −@sin α，@cos(−α) = @cos α",
@@ -107,6 +115,10 @@
     },
     {
       "name": "公式五、六：π/2 ± α（函数名改变）",
+      "fig": [
+        "f5-yx",
+        "f6-rot90"
+      ],
       "f": [
         "@sin(@frac{π}{2} − α) = @cos α，@cos(@frac{π}{2} − α) = @sin α",
         "@sin(@frac{π}{2} + α) = @cos α，@cos(@frac{π}{2} + α) = −@sin α"
@@ -216,6 +228,44 @@
     "公式五、六只给正弦、余弦，正切要先化成 $sin/cos$ 再处理。"
   ],
   "note": "诱导公式一句话：奇变偶不变，符号看象限。任何角都按「负化正 → 大化小（2π）→ 化到锐角」三步走，最后代特殊值。",
+  "figures": [
+    {
+      "id": "koujue",
+      "where": "concepts",
+      "title": "符号看象限：把 α 当锐角，看 k·π/2±α 的终边在第几象限——该象限哪个函数为正，结果就取正号（一全正、二正弦、三正切、四余弦）",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><line class='fs-ax' x1='48' y1='150' x2='344' y2='150'/><polygon class='fs-arr' points='355,150 343,144.5 343,155.5'/><polygon class='fs-arr' points='37,150 49,144.5 49,155.5'/><text class='t-ink2' x='360' y='155'>x</text><line class='fs-ax' x1='200' y1='282' x2='200' y2='42'/><polygon class='fs-arr' points='200,31 194.5,43 205.5,43'/><polygon class='fs-arr' points='200,291 194.5,279 205.5,279'/><text class='t-ink2' x='200' y='22' text-anchor='middle'>y</text><text class='t-ink2' x='192' y='164' text-anchor='end'>O</text><text class='t-dim' x='292' y='70' text-anchor='middle'>Ⅰ</text><text class='t-dim' x='108' y='70' text-anchor='middle'>Ⅱ</text><text class='t-dim' x='108' y='240' text-anchor='middle'>Ⅲ</text><text class='t-dim' x='292' y='240' text-anchor='middle'>Ⅳ</text><text class='t-main' x='262' y='100' text-anchor='middle'>全部为正</text><text class='t-main' x='138' y='100' text-anchor='middle'>sin 为正</text><text class='t-main' x='138' y='215' text-anchor='middle'>tan 为正</text><text class='t-main' x='262' y='215' text-anchor='middle'>cos 为正</text></svg>"
+    },
+    {
+      "id": "f1-same",
+      "title": "α+2kπ 与 α 终边相同，点 P 不动：sin(α+2kπ)=sin α，cos(α+2kπ)=cos α，tan(α+2kπ)=tan α（k∈Z）",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><line class='fs-ax' x1='32' y1='152' x2='366' y2='152'/><polygon class='fs-arr' points='376,152 364,146.5 364,157.5'/><text class='t-ink2' x='381' y='157'>x</text><line class='fs-ax' x1='160' y1='278' x2='160' y2='34'/><polygon class='fs-arr' points='160,24 154.5,36 165.5,36'/><text class='t-ink2' x='160' y='17' text-anchor='middle'>y</text><circle class='fs-cir' cx='160' cy='152' r='92'/><circle class='fs-dot' cx='160' cy='152' r='3'/><text class='t-ink2' x='149' y='168' text-anchor='end'>O</text><line class='fs-main' x1='160' y1='152' x2='219.1' y2='81.5'/><circle class='fs-dot' cx='219.1' cy='81.5' r='4'/><text class='t-main' x='230' y='72'>P(x, y)</text><path class='fs-main' d='M 190 152 A 30 30 0 0 0 179.3 129'/><text class='t-main' x='196' y='138'>α</text><path class='fs-dash' d='M 214 58.5 A 108 108 0 1 0 221.9 63.6'/><polygon class='fs-arr' points='216.2,59.6 227,63.3 223.4,68.5'/><text class='t-ink2' x='225' y='42' text-anchor='middle'>α + 2kπ</text></svg>"
+    },
+    {
+      "id": "f2-origin",
+      "title": "π+α（180°+α）的终边与 α 关于原点对称，P′(−x, −y)：sin(π+α)=−sin α，cos(π+α)=−cos α，tan(π+α)=tan α",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><line class='fs-ax' x1='32' y1='152' x2='366' y2='152'/><polygon class='fs-arr' points='376,152 364,146.5 364,157.5'/><text class='t-ink2' x='381' y='157'>x</text><line class='fs-ax' x1='160' y1='278' x2='160' y2='34'/><polygon class='fs-arr' points='160,24 154.5,36 165.5,36'/><text class='t-ink2' x='160' y='17' text-anchor='middle'>y</text><circle class='fs-cir' cx='160' cy='152' r='92'/><circle class='fs-dot' cx='160' cy='152' r='3'/><text class='t-ink2' x='149' y='168' text-anchor='end'>O</text><line class='fs-main' x1='160' y1='152' x2='219.1' y2='81.5'/><circle class='fs-dot' cx='219.1' cy='81.5' r='4'/><text class='t-main' x='230' y='72'>P(x, y)</text><path class='fs-main' d='M 190 152 A 30 30 0 0 0 179.3 129'/><text class='t-main' x='196' y='138'>α</text><line class='fs-alt' x1='160' y1='152' x2='100.9' y2='222.5'/><circle class='fs-dot' cx='100.9' cy='222.5' r='4'/><text class='t-alt' x='88' y='252' text-anchor='middle'>P′(−x, −y)</text><path class='fs-alt' d='M 212 152 A 52 52 0 1 0 126.6 191.8'/><text class='t-alt' x='130' y='95' text-anchor='middle'>180°+α</text><line class='fs-dash' x1='219.1' y1='81.5' x2='219.1' y2='152'/><text class='t-ink2' x='219.1' y='167' text-anchor='middle'>x</text><line class='fs-dash' x1='100.9' y1='222.5' x2='100.9' y2='152'/><text class='t-ink2' x='88' y='168' text-anchor='middle'>−x</text><line class='fs-dash' x1='219.1' y1='81.5' x2='160' y2='81.5'/><text class='t-ink2' x='150' y='86' text-anchor='end'>y</text><line class='fs-dash' x1='100.9' y1='222.5' x2='160' y2='222.5'/><text class='t-ink2' x='150' y='218' text-anchor='end'>−y</text></svg>"
+    },
+    {
+      "id": "f3-xaxis",
+      "title": "−α 的终边与 α 关于 x 轴对称，P′(x, −y)：sin(−α)=−sin α，cos(−α)=cos α，tan(−α)=−tan α",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><line class='fs-ax' x1='32' y1='152' x2='366' y2='152'/><polygon class='fs-arr' points='376,152 364,146.5 364,157.5'/><text class='t-ink2' x='381' y='157'>x</text><line class='fs-ax' x1='160' y1='278' x2='160' y2='34'/><polygon class='fs-arr' points='160,24 154.5,36 165.5,36'/><text class='t-ink2' x='160' y='17' text-anchor='middle'>y</text><circle class='fs-cir' cx='160' cy='152' r='92'/><circle class='fs-dot' cx='160' cy='152' r='3'/><text class='t-ink2' x='149' y='168' text-anchor='end'>O</text><line class='fs-main' x1='160' y1='152' x2='219.1' y2='81.5'/><circle class='fs-dot' cx='219.1' cy='81.5' r='4'/><text class='t-main' x='230' y='72'>P(x, y)</text><path class='fs-main' d='M 190 152 A 30 30 0 0 0 179.3 129'/><text class='t-main' x='196' y='138'>α</text><line class='fs-alt' x1='160' y1='152' x2='219.1' y2='222.5'/><circle class='fs-dot' cx='219.1' cy='222.5' r='4'/><text class='t-alt' x='232' y='230'>P′(x, −y)</text><path class='fs-alt' d='M 212 152 A 52 52 0 0 1 193.4 191.8'/><text class='t-alt' x='185' y='204' text-anchor='end'>−α</text><line class='fs-dash' x1='219.1' y1='81.5' x2='219.1' y2='222.5'/><circle class='fs-dot' cx='219.1' cy='152' r='2.5'/><text class='t-ink2' x='230' y='158'>x</text><line class='fs-dash' x1='219.1' y1='81.5' x2='160' y2='81.5'/><text class='t-ink2' x='150' y='86' text-anchor='end'>y</text><line class='fs-dash' x1='219.1' y1='222.5' x2='160' y2='222.5'/><text class='t-ink2' x='150' y='218' text-anchor='end'>−y</text></svg>"
+    },
+    {
+      "id": "f4-yaxis",
+      "title": "π−α（180°−α）的终边与 α 关于 y 轴对称，P′(−x, y)：sin(π−α)=sin α，cos(π−α)=−cos α，tan(π−α)=−tan α",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><line class='fs-ax' x1='32' y1='152' x2='366' y2='152'/><polygon class='fs-arr' points='376,152 364,146.5 364,157.5'/><text class='t-ink2' x='381' y='157'>x</text><line class='fs-ax' x1='160' y1='278' x2='160' y2='34'/><polygon class='fs-arr' points='160,24 154.5,36 165.5,36'/><text class='t-ink2' x='160' y='17' text-anchor='middle'>y</text><circle class='fs-cir' cx='160' cy='152' r='92'/><circle class='fs-dot' cx='160' cy='152' r='3'/><text class='t-ink2' x='149' y='168' text-anchor='end'>O</text><line class='fs-main' x1='160' y1='152' x2='219.1' y2='81.5'/><circle class='fs-dot' cx='219.1' cy='81.5' r='4'/><text class='t-main' x='230' y='72'>P(x, y)</text><path class='fs-main' d='M 190 152 A 30 30 0 0 0 179.3 129'/><text class='t-main' x='196' y='138'>α</text><line class='fs-alt' x1='160' y1='152' x2='100.9' y2='81.5'/><circle class='fs-dot' cx='100.9' cy='81.5' r='4'/><text class='t-alt' x='124' y='98'>P′(−x, y)</text><path class='fs-alt' d='M 212 152 A 52 52 0 0 0 126.6 112.2'/><text class='t-alt' x='89' y='66' text-anchor='middle'>180°−α</text><line class='fs-dash' x1='219.1' y1='81.5' x2='100.9' y2='81.5'/><circle class='fs-dot' cx='160' cy='81.5' r='2.5'/><text class='t-ink2' x='152' y='76' text-anchor='end'>y</text><line class='fs-dash' x1='219.1' y1='81.5' x2='219.1' y2='152'/><text class='t-ink2' x='219.1' y='168' text-anchor='middle'>x</text><line class='fs-dash' x1='100.9' y1='81.5' x2='100.9' y2='152'/><text class='t-ink2' x='100.9' y='168' text-anchor='middle'>−x</text></svg>"
+    },
+    {
+      "id": "f5-yx",
+      "title": "π/2−α（90°−α）的终边与 α 关于直线 y=x 对称，P′(y, x)：sin(π/2−α)=cos α，cos(π/2−α)=sin α",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><line class='fs-ax' x1='32' y1='152' x2='366' y2='152'/><polygon class='fs-arr' points='376,152 364,146.5 364,157.5'/><text class='t-ink2' x='381' y='157'>x</text><line class='fs-ax' x1='160' y1='278' x2='160' y2='34'/><polygon class='fs-arr' points='160,24 154.5,36 165.5,36'/><text class='t-ink2' x='160' y='17' text-anchor='middle'>y</text><circle class='fs-cir' cx='160' cy='152' r='92'/><circle class='fs-dot' cx='160' cy='152' r='3'/><text class='t-ink2' x='149' y='168' text-anchor='end'>O</text><line class='fs-main' x1='160' y1='152' x2='219.1' y2='81.5'/><circle class='fs-dot' cx='219.1' cy='81.5' r='4'/><text class='t-main' x='230' y='72'>P(x, y)</text><path class='fs-main' d='M 190 152 A 30 30 0 0 0 179.3 129'/><text class='t-main' x='196' y='138'>α</text><line class='fs-dash' x1='44' y1='268' x2='276' y2='36'/><text class='t-ink2' x='270' y='30' text-anchor='end'>y = x</text><line class='fs-alt' x1='160' y1='152' x2='230.5' y2='92.9'/><circle class='fs-dot' cx='230.5' cy='92.9' r='4'/><text class='t-alt' x='246' y='112'>P′(y, x)</text><path class='fs-alt' d='M 212 152 A 52 52 0 0 0 199.8 118.6'/><text class='t-alt' x='200' y='172' text-anchor='middle'>90°−α</text></svg>"
+    },
+    {
+      "id": "f6-rot90",
+      "title": "π/2+α（90°+α）的终边由 α 的终边逆时针旋转 90° 得到，P′(−y, x)：sin(π/2+α)=cos α，cos(π/2+α)=−sin α",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><line class='fs-ax' x1='32' y1='152' x2='366' y2='152'/><polygon class='fs-arr' points='376,152 364,146.5 364,157.5'/><text class='t-ink2' x='381' y='157'>x</text><line class='fs-ax' x1='160' y1='278' x2='160' y2='34'/><polygon class='fs-arr' points='160,24 154.5,36 165.5,36'/><text class='t-ink2' x='160' y='17' text-anchor='middle'>y</text><circle class='fs-cir' cx='160' cy='152' r='92'/><circle class='fs-dot' cx='160' cy='152' r='3'/><text class='t-ink2' x='149' y='168' text-anchor='end'>O</text><line class='fs-main' x1='160' y1='152' x2='219.1' y2='81.5'/><circle class='fs-dot' cx='219.1' cy='81.5' r='4'/><text class='t-main' x='230' y='72'>P(x, y)</text><path class='fs-main' d='M 190 152 A 30 30 0 0 0 179.3 129'/><text class='t-main' x='196' y='138'>α</text><line class='fs-alt' x1='160' y1='152' x2='89.5' y2='92.9'/><circle class='fs-dot' cx='89.5' cy='92.9' r='4'/><text class='t-alt' x='68' y='72' text-anchor='middle'>P′(−y, x)</text><path class='fs-alt' d='M 212 152 A 52 52 0 0 0 120.2 118.6'/><text class='t-alt' x='132' y='95' text-anchor='middle'>90°+α</text><path class='fs-rot' d='M 172.6 134 A 22 22 0 0 0 144.4 136.4'/><polygon class='fs-arr2' points='139.5,141.4 149.6,135.9 145,131.3'/></svg>"
+    }
+  ],
   "moments": [
     {
       "t": 0,
