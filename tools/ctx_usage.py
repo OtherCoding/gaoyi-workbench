@@ -3,7 +3,7 @@
 
 读该会话的模型请求日志，取最近一次请求的 inputTokens（cacheRead 已包含在内，不重复相加）。
 用法：python3 -I tools/ctx_usage.py [窗口大小，默认 500000] [会话 id，默认为本定时任务所在会话]
-退出码：0 = 低于 80%；1 = 已达 80%，本轮只做「压缩轮」（状态落盘后立即结束，让系统压缩上下文）。
+退出码：0 = 低于 80%；1 = 已达 80%，本轮改为「落盘轮」（小步工作，每步完成立即写台账；空等不会触发压缩）。
 """
 import glob
 import json
@@ -35,5 +35,5 @@ if not last:
     sys.exit(0)
 tok = last['inputTokens']
 pct = tok * 100 / WIN
-print(f'上下文 {tok:,} / {WIN:,} tokens = {pct:.1f}%  →  ' + ('已达 80%：本轮做压缩轮' if pct >= 80 else '低于 80%：正常推进'))
+print(f'上下文 {tok:,} / {WIN:,} tokens = {pct:.1f}%  →  ' + ('已达 80%：本轮做落盘轮（小步 + 即时写台账）' if pct >= 80 else '低于 80%：正常推进'))
 sys.exit(1 if pct >= 80 else 0)
