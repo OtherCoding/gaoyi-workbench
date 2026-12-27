@@ -134,6 +134,81 @@ def bracket(px1, px2, py, cls):
     return (f"<path class='{cls}' d='M {f(px1)} {f(py - 5)} V {f(py)} H {f(px2)} V {f(py - 5)}'/>")
 
 
+def qarrow(x1, y1, cx, cy, x2, y2, lc, hc, s=9):
+    """二次贝塞尔箭头：(x1, y1) 出发，经控制点 (cx, cy)，箭头落在 (x2, y2)（像素坐标）"""
+    dx, dy = x2 - cx, y2 - cy
+    L = math.hypot(dx, dy) or 1
+    ux, uy = dx / L, dy / L
+    bx, by = x2 - ux * s, y2 - uy * s
+    px, py = -uy, ux
+    pts = f'{f(x2)},{f(y2)} {f(bx + px * s * 0.6)},{f(by + py * s * 0.6)} {f(bx - px * s * 0.6)},{f(by - py * s * 0.6)}'
+    return f"<path class='{lc}' d='M {f(x1)} {f(y1)} Q {f(cx)} {f(cy)} {f(bx)} {f(by)}'/><polygon class='{hc}' points='{pts}'/>"
+
+
+def darrow(px1, px2, py, lc, hc):
+    """双向水平箭头（像素坐标）"""
+    return (f"<line class='{lc}' x1='{f(px1)}' y1='{f(py)}' x2='{f(px2)}' y2='{f(py)}'/>"
+            f"<polygon class='{hc}' points='{f(px1)},{f(py)} {f(px1 + 11)},{f(py - 5.5)} {f(px1 + 11)},{f(py + 5.5)}'/>"
+            f"<polygon class='{hc}' points='{f(px2)},{f(py)} {f(px2 - 11)},{f(py - 5.5)} {f(px2 - 11)},{f(py + 5.5)}'/>")
+
+
+SUBSZ = 12       # 上下标字号
+
+
+def cw(s_, size):
+    """估算一段文字的宽度（px）：中日韩字符按 1 个字宽，其余按 0.6"""
+    return sum((size if ord(c) > 0x2E80 else 0.6 * size) for c in s_)
+
+
+SIZECLS = {13: 'sz13', 17: 'sz17', 18: 'sz18', 20: 't-big'}   # 字号必须走 CSS 类：font-size 属性会被 .fig text 覆盖
+
+
+def rich(x, y, parts, anchor='middle', size=None):
+    """带上下标与配色的一段文字。parts = [(文本, '' | 'sub' | 'sup' | 'ssub', 颜色类, 前置间距 px), …]，后三项可省略"""
+    head = f"<text x='{f(x)}' y='{f(y)}' text-anchor='{anchor}'" + (f" class='{SIZECLS[size]}'" if size else '') + '>'
+    out, shift = [], 0
+    for part in parts:
+        s_, kind, tc, gap = (list(part) + ['', '', 0])[:4]
+        if kind == 'sub':
+            dy, shift, szc = 4 - shift, 4, 'sb'
+        elif kind == 'sup':
+            dy, shift, szc = -6 - shift, -6, 'sb'
+        elif kind == 'ssub':                 # 上标里的下标（如 a 的 log_a N 次方）
+            dy, shift, szc = -3 - shift, -3, 'ss'
+        else:
+            dy, shift, szc = -shift, 0, ''
+        cls = ' '.join(c for c in (szc, tc) if c)
+        attrs = (f" dy='{dy}'" if dy else '') + (f" class='{cls}'" if cls else '') + (f" dx='{f(gap)}'" if gap else '')
+        out.append(f"<tspan{attrs}>{s_}</tspan>")
+    return head + ''.join(out) + '</text>'
+
+
+def witems(items, size=20):
+    """一行 items 的估算宽度：('gap', px) 或 (文本, 类型[, 颜色类[, 前置间距]])"""
+    w = 0
+    for it in items:
+        if it[0] == 'gap':
+            w += it[1]
+        else:
+            w += cw(it[0], SUBSZ if it[1] else size) + (it[3] if len(it) > 3 else 0)
+    return w
+
+
+def seq(x, y, items, size=20):
+    """从 x 起向右排一行 items：('gap', px) 或 (文本, '' | 'sub' | 'sup' | 'ssub', 颜色类)；返回 (SVG, 各文字的中心 x 列表, 行末 x)"""
+    out, centers, cur = [], [], x
+    for it in items:
+        if it[0] == 'gap':
+            cur += it[1]
+            continue
+        s_, kind, tc = (list(it) + ['', ''])[:3]
+        w = cw(s_, SUBSZ if kind else size)
+        out.append(rich(cur, y, [tuple(it[:4])], anchor='start', size=size))
+        centers.append(cur + w / 2)
+        cur += w
+    return ''.join(out), centers, cur
+
+
 def svg(h, body, w=W, y0=0):
     """y0：viewBox 的上边界（裁掉顶部的空白）"""
     return f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 {y0} {w} {h}'>{body}</svg>"
@@ -666,7 +741,111 @@ def l16_parity_graphs():
             'svg': svg(2 * ph + 44, ''.join(out))}
 
 
+# ---------------- 第 12 讲：对数（指对互化与运算性质） ----------------
+
+def l12_log_ladder():
+    """以 2 为底：真数每乘一个 2，对数每加一个 1"""
+    xs = [116, 180, 244, 308, 372, 436]
+    y1, y2 = 70, 136
+    out = [ptitle('以 2 为底：上面每乘一个 2，下面每加一个 1', 0),
+           at(8, y1 - 5, '真数 N', 't-ink2', 'start'),
+           rich(8, y2 - 5, [('对数', '', 't-main'), ('2', 'sub', 't-main'), ('N', '', 't-main', 4)], anchor='start')]
+    for x, n_, l_ in zip(xs, ['1', '2', '4', '8', '16', '32'], ['0', '1', '2', '3', '4', '5']):
+        out += [at(x, y1, n_, 't-big'), at(x, y2, l_, 't-main t-big'), varrow(x, y1 + 12, y2 - 22, 'fs-main', 'fs-arr4')]
+    for a, b in zip(xs, xs[1:]):
+        out += [at((a + b) / 2, y1 - 14, '×2', 't-dim'), at((a + b) / 2, y2 + 24, '+1', 't-dim')]
+    out.append(rich(240, 192, [('真数相乘 ⇔ 对数相加：4 × 8 = 16，对数 2 + 3 = 5', '', 't-dim')]))
+    return {'id': 'log-ladder', 'where': 'concepts',
+            'title': '以 2 为底的对数回答「2 的几次方等于真数」：上面一排真数每乘一个 2，下面一排对数每加一个 1。所以真数相乘对应对数相加，例如 4 × 8 = 16 对应 2 + 3 = 5',
+            'svg': svg(206, ''.join(out))}
+
+
+def l12_exp_log_convert():
+    """指对互化：三个数各归各位"""
+    out = [at(20, 24, '指数式', 't-ink2', 'start'), at(265, 24, '对数式', 't-ink2', 'start'),
+           "<rect class='fs-box' x='20' y='34' width='195' height='74'/>", "<rect class='fs-box' x='265' y='34' width='195' height='74'/>",
+           darrow(222, 258, 71, 'fs-main', 'fs-arr4')]
+    left = [('a', '', ''), ('x', 'sup', 't-main'), ('gap', 16), ('=', '', ''), ('gap', 16), ('N', '', 't-alt')]
+    right = [('x', '', 't-main'), ('gap', 10), ('=', '', ''), ('gap', 10), ('log', '', ''), ('a', 'sub', ''), ('gap', 7), ('N', '', 't-alt')]
+    out += [seq(117.5 - witems(left) / 2, 86, left)[0], seq(362.5 - witems(right) / 2, 86, right)[0],
+            rich(117.5, 126, [('a', '', 't-dim'), (' 是底数，', '', 't-dim'), ('x', '', 't-main'), (' 是指数，', '', 't-dim'), ('N', '', 't-alt'), (' 是幂', '', 't-dim')], size=13),
+            rich(362.5, 126, [('x', '', 't-main'), (' 是对数，', '', 't-dim'), ('a', '', 't-dim'), (' 是底数，', '', 't-dim'), ('N', '', 't-alt'), (' 是真数', '', 't-dim')], size=13),
+            rich(240, 154, [('底数 a 不动；指数 x 变成对数，跑到最前面；', '', 't-main')]),
+            rich(240, 176, [('幂 N 变成真数，留在最后。', '', 't-main')]),
+            "<rect class='fs-tri' x='20' y='188' width='440' height='34'/>"]
+    ex = [('2', '', ''), ('3', 'sup', 't-main'), ('gap', 14), ('=', '', ''), ('gap', 14), ('8', '', 't-alt'), ('gap', 36), ('⇔', '', 't-ink2', 10), ('gap', 36),
+          ('log', '', ''), ('2', 'sub', ''), ('gap', 7), ('8', '', 't-alt'), ('gap', 12), ('=', '', ''), ('gap', 12), ('3', '', 't-main')]
+    out.append(seq(240 - witems(ex) / 2 - 5, 212, ex)[0])
+    return {'id': 'exp-log-convert', 'where': 'formulas:1',
+            'title': '指对互化时三个数各归各位：底数 a 不动；指数 x 变成对数，写到最前面；幂 N 变成真数，跟在 log 后面。下面的 2³ = 8 与 log₂ 8 = 3 是同一个关系',
+            'svg': svg(232, ''.join(out))}
+
+
+def l12_log_special_values():
+    """三个特殊值都来自定义：真数 → 对数 → 再当指数"""
+    c1, c2, c3 = 60, 235, 405
+    rows = [62, 104, 146]
+    out = [at(c1, 24, '真数 N', 't-ink2'), rich(c2, 24, [('对数 log', '', 't-ink2'), ('a', 'sub', 't-ink2'), ('N', '', 't-ink2', 3)]), at(c3, 24, '再当一次指数', 't-ink2'),
+           "<rect class='fs-tri' x='16' y='124' width='448' height='38'/>",
+           "<line class='fs-ghost' x1='16' y1='80' x2='464' y2='80'/>", "<line class='fs-ghost' x1='16' y1='122' x2='464' y2='122'/>"]
+    cells = [(at(c1, rows[0], '1', 't-big'), rich(c2, rows[0], [('log', '', ''), ('a', 'sub', ''), ('1 = ', '', ''), ('0', '', 't-main')], size=20), rich(c3, rows[0], [('a', '', ''), ('0', 'sup', ''), (' = 1', '', '')], size=20)),
+             (at(c1, rows[1], 'a', 't-big'), rich(c2, rows[1], [('log', '', ''), ('a', 'sub', ''), ('a = ', '', ''), ('1', '', 't-main')], size=20), rich(c3, rows[1], [('a', '', ''), ('1', 'sup', ''), (' = a', '', '')], size=20)),
+             (at(c1, rows[2], 'N', 't-big'), rich(c2, rows[2], [('log', '', ''), ('a', 'sub', ''), ('N', '', '', 5)], size=20),
+              rich(c3, rows[2], [('a', '', ''), ('log', 'sup', ''), ('a', 'ssub', ''), ('N', 'sup', '', 2), (' = N', '', 't-main')], size=20))]
+    for i, y in enumerate(rows):
+        out += list(cells[i]) + [harrow(100, 158, y - 7, 'fs-main', 'fs-arr4'), harrow(300, 344, y - 7, 'fs-main', 'fs-arr4')]
+    out.append(rich(240, 184, [('真数 1 的对数是 0，真数 a 的对数是 1；先求对数再当指数，等于没动', '', 't-main')]))
+    return {'id': 'log-special-values', 'where': 'formulas:2',
+            'title': '三个特殊值都来自定义：真数 1 的对数是 0，真数 a 的对数是 1；一般的真数 N 先求对数、再放回指数位置，得到的还是 N，这就是对数恒等式',
+            'svg': svg(198, ''.join(out))}
+
+
+def l12_log_rules():
+    """运算性质一览：乘变加、除变减、指数提前"""
+    y1, y2, y3 = 60, 106, 152
+    out = ["<line class='fs-ghost' x1='16' y1='78' x2='464' y2='78'/>", "<line class='fs-ghost' x1='16' y1='124' x2='464' y2='124'/>",
+           at(20, y1, '乘变加', 't-main', 'start'), at(20, y2, '除变减', 't-main', 'start'), at(20, y3, '指数提前', 't-main', 'start')]
+    lg = [('log', '', ''), ('a', 'sub', '')]
+    r1 = lg + [(' (M ', '', ''), ('×', '', 't-main'), (' N) = ', '', '')] + lg + [(' M ', '', ''), ('+', '', 't-alt', 3), ('log', '', '', 3), ('a', 'sub', ''), (' N', '', '')]
+    r2 = lg + [(' (M ', '', ''), ('÷', '', 't-main'), (' N) = ', '', '')] + lg + [(' M ', '', ''), ('−', '', 't-alt', 3), ('log', '', '', 3), ('a', 'sub', ''), (' N', '', '')]
+    r3 = lg + [('M', '', ''), ('n', 'sup', 't-main'), ('=', '', '', 12), ('n', '', 't-alt', 12), ('log', '', '', 4), ('a', 'sub', ''), ('M', '', '', 4)]
+    for items, y in ((r1, y1), (r2, y2)):
+        out.append(rich(300 - witems(items, 17) / 2, y, items, anchor='start', size=17))
+    s3, c3, _ = seq(300 - witems(r3, 17) / 2, y3, r3, size=17)
+    out += [s3, qarrow(c3[3], y3 - 15, (c3[3] + c3[5]) / 2, y3 - 28, c3[5], y3 - 15, 'fs-alt', 'fs-arr3', s=8)]
+    out.append(rich(240, 184, [('只能拆乘、除、乘方，不能拆加减：log', '', 't-dim'), ('a', 'sub', 't-dim'), (' (M + N) ≠ log', '', 't-dim'), ('a', 'sub', 't-dim'), (' M + log', '', 't-dim'), ('a', 'sub', 't-dim'), (' N', '', 't-dim')]))
+    return {'id': 'log-rules', 'where': 'formulas:4',
+            'title': '运算性质一览：真数相乘，对数相加；真数相除，对数相减；真数的指数提到前面变成系数。真数的加减不能拆',
+            'svg': svg(198, ''.join(out))}
+
+
+def l12_change_base():
+    """换底公式：真数上、原底下；接龙 a → b → c"""
+    out = [rich(8, 24, [('换底：真数上分子，原底下分母', '', 't-main')], anchor='start'),
+           "<line class='fs-ax' x1='150' y1='63' x2='270' y2='63'/>",
+           rich(210, 54, [('log', '', ''), ('c', 'sub', ''), ('b', '', 't-alt', 5)], size=18),
+           rich(210, 86, [('log', '', ''), ('c', 'sub', ''), ('a', '', '', 5)], size=18),
+           at(125, 68, '=', 't-big'),
+           rich(284, 54, [('分子：真数 b 的对数', '', 't-dim')], anchor='start'),
+           rich(284, 86, [('分母：原底 a 的对数', '', 't-dim')], anchor='start'),
+           "<line class='fs-ax' x1='16' y1='106' x2='464' y2='106'/>",
+           qarrow(80, 178, 240, 140, 400, 178, 'fs-alt', 'fs-arr3', s=10),
+           rich(240, 150, [('以 a 为底 c 的对数', '', 't-alt')]),
+           harrow(100, 218, 198, 'fs-main', 'fs-arr4'), harrow(262, 380, 198, 'fs-main', 'fs-arr4'),
+           rich(159, 186, [('log', '', 't-main'), ('a', 'sub', 't-main'), ('b', '', 't-main', 3)]),
+           rich(321, 186, [('log', '', 't-main'), ('b', 'sub', 't-main'), ('c', '', 't-main', 3)]),
+           at(80, 204, 'a', 't-big'), at(240, 204, 'b', 't-big'), at(400, 204, 'c', 't-big'),
+           rich(240, 226, [('接龙：中间的 b 既是底数又是真数，正好抵消', '', 't-dim')])]
+    # 左边的原式 log_a b：底数 a 标在下方，真数 b 标在上方
+    s0, c0, _ = seq(34, 68, [('log', '', ''), ('a', 'sub', ''), ('gap', 6), ('b', '', 't-alt')])
+    out += [s0, rich(c0[1], 92, [('底数 a', '', 't-dim')], size=13), rich(c0[2], 42, [('真数 b', '', 't-dim')], size=13)]
+    return {'id': 'change-base', 'where': 'formulas:5',
+            'title': '换底公式：换成新底 c 时，真数 b 的对数放在分子，原底 a 的对数放在分母。下图是接龙：以 a 为底 b 的对数乘以以 b 为底 c 的对数，等于以 a 为底 c 的对数，中间的 b 既是底数又是真数，正好抵消',
+            'svg': svg(238, ''.join(out))}
+
+
 FIGS = {
+    12: [l12_log_ladder, l12_exp_log_convert, l12_log_special_values, l12_log_rules, l12_change_base],
     15: [l15_monotone_def, l15_parabola_monotone, l15_reciprocal_branches, l15_hook_function, l15_composite_monotone],
     16: [l16_parity_graphs, l16_parity_monotone],
     17: [l17_power_quadrant, l17_power_symmetry],

@@ -385,6 +385,11 @@ body.nav-closed #menu { left: 14px; }
 .fig .t-alt-d { fill: var(--accent); }
 .fig .fs-box { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
 .fig .t-big { font-size: 20px; }
+.fig .sz18 { font-size: 18px; }
+.fig .sz17 { font-size: 17px; }
+.fig .sz13 { font-size: 13px; }
+.fig .sb { font-size: 12px; }
+.fig .ss { font-size: 10px; }
 
 /* 上下页 */
 .pager { display: flex; gap: 10px; margin-top: 34px; }
