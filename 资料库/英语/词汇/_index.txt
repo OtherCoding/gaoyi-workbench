@@ -55,6 +55,7 @@ balance
 balanced
 bank
 battery
+beat
 beautiful
 because
 become
@@ -62,6 +63,7 @@ bed
 begin
 belief
 believe
+bend
 besides
 between
 beyond
@@ -71,6 +73,7 @@ birth
 bless
 body
 book
+bow
 boy
 brave
 break down
@@ -80,6 +83,7 @@ bring
 bring about
 bring up
 build
+bury
 business
 busy
 by
@@ -102,6 +106,7 @@ change
 character
 charge
 charity
+chase
 child
 childhood
 choose
@@ -110,8 +115,12 @@ city
 civil
 class
 clear
+clench
 click
 climate
+climb
+clutch
+collapse
 come
 come across
 come out
@@ -141,10 +150,12 @@ country
 courage
 course
 cover
+crawl
 create
 creative
 creativity
 creature
+creep
 critical
 cuisine
 cultural
@@ -154,6 +165,7 @@ curiosity
 curious
 custom
 dangerous
+dash
 data
 day
 decide
@@ -193,6 +205,7 @@ donation
 door
 doubt
 download
+drag
 dream
 drink
 drought
@@ -212,6 +225,7 @@ electric
 electrical
 electronic
 elite
+embrace
 emission
 emotion
 encourage
@@ -229,6 +243,7 @@ environmental
 equality
 equipment
 error
+escape
 especially
 ethnic
 even
@@ -269,6 +284,7 @@ first
 fit
 fitness
 flaw
+flee
 flood
 floor
 folk
@@ -316,6 +332,7 @@ go wrong
 goal
 good
 government
+grab
 gradually
 grass
 great
@@ -342,6 +359,8 @@ heavy
 help
 helpful
 heritage
+hesitate
+hide
 high
 highly
 hold
@@ -355,6 +374,7 @@ hopeless
 hospital
 house
 however
+hug
 human
 humble
 idea
@@ -405,6 +425,8 @@ just
 keep
 kind
 kindness
+kneel
+knock
 know
 knowledge
 laboratory
@@ -413,6 +435,8 @@ last
 late
 lazy
 lead
+lean
+leap
 learn
 leave
 legacy
@@ -504,6 +528,7 @@ new
 next
 night
 noble
+nod
 north
 note
 now
@@ -532,14 +557,17 @@ over
 overcome
 overweight
 own
+pack
 pain
 parent
 park
 part
 partly
 pass down
+pat
 patience
 patient
+pause
 pay
 people
 perfect
@@ -565,6 +593,7 @@ population
 positive
 possible
 potential
+pour
 poverty
 practical
 practice
@@ -642,6 +671,7 @@ royal
 rubbish
 run
 rural
+rush
 sacred
 safe
 salt
@@ -655,7 +685,9 @@ scientific
 scientist
 screen
 see
+seek
 seem
+seize
 self-discipline
 selfish
 senior
@@ -667,9 +699,11 @@ set off
 set up
 settle
 settlement
+shake
 share
 short
 show
+shrug
 sick
 side
 signal
@@ -679,11 +713,13 @@ since
 sit
 skill
 sleep
+slip
 slowly
 small
 smart
 smoke
 snack
+snatch
 so
 social
 society
@@ -694,14 +730,18 @@ something
 soul
 species
 spend
+spill
 spirit
 sport
+spring
+squeeze
 stand
 start
 state
 station
 statue
 status
+stick
 still
 stop
 storm
@@ -710,10 +750,13 @@ strategy
 street
 strength
 stress
+stretch
 strict
+strike
 strong
 struggle
 student
+stumble
 subject
 succeed
 successful
@@ -727,6 +770,7 @@ sure
 surprised
 survival
 survive
+swing
 symbol
 symbolic
 system
@@ -766,8 +810,10 @@ thus
 time
 tired
 too
+toss
 tradition
 traditional
+trap
 treat
 tree
 tribe
@@ -805,10 +851,12 @@ vitamin
 voice
 walk
 wall
+wander
 want
 warming
 waste
 water
+wave
 way
 weakness
 wealth
@@ -833,6 +881,7 @@ wildlife
 willpower
 win
 window
+wipe
 wisdom
 wise
 with
@@ -845,6 +894,7 @@ workout
 world
 worried
 worship
+wrap
 write
 wrong
 year
