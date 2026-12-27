@@ -3,114 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <title>高一提分工作台</title>
 <meta name="description" content="高一三科提分工作台：今日任务打卡、三科进度、资料入口（物理公式手册、数学通关手册、英语词表）与工具（错题本、周计划、成绩追踪）。">
 <style>
-:root{--bg:#f5f6f8;--panel:#fff;--ink:#1f2933;--ink2:#52606d;--ink3:#9aa5b1;--line:#e4e8ee;--en:#c96a0c;--ma:#1d6fd8;--ph:#0e8f86;--ok:#1a9a4a;--r:14px;--sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}
+/* ===== 令牌（Apple 语义名，light） ===== */
+:root{color-scheme:light dark;--bg-grouped:#f2f2f7;--bg-cell:#ffffff;--bg-2:#f2f2f7;--label:#1d1d1f;--label-2:rgba(60,60,67,.73);--label-3:rgba(60,60,67,.3);--label-4:rgba(60,60,67,.18);--separator:rgba(60,60,67,.29);--fill:rgba(120,120,128,.2);--fill-2:rgba(120,120,128,.12);--accent:#007aff;--accent-fill:#0071ec;--en:#a05200;--en-fill:#a85800;--en-tint:rgba(168,88,0,.12);--ma:#1a63c4;--ma-fill:#1d6fd8;--ma-tint:rgba(29,111,216,.12);--ph:#0a6f68;--ph-fill:#0b7a72;--ph-tint:rgba(11,122,114,.12);--tk:#6a4bdb;--tk-fill:#6a4bdb;--tk-tint:rgba(106,75,219,.12);--ease:cubic-bezier(.32,.72,0,1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--shadow-card:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);--shadow-card-hover:0 2px 4px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.08);--card-border:transparent}
+/* ===== 深色（跟随系统） ===== */
+@media (prefers-color-scheme: dark){:root{--bg-grouped:#000000;--bg-cell:#1c1c1e;--bg-2:#1c1c1e;--label:#ffffff;--label-2:rgba(235,235,245,.6);--label-3:rgba(235,235,245,.3);--label-4:rgba(235,235,245,.16);--separator:rgba(84,84,88,.6);--fill:rgba(120,120,128,.36);--fill-2:rgba(120,120,128,.24);--accent:#0a84ff;--accent-fill:#0974df;--en:#ffb340;--ma:#6fb1ff;--ph:#4fd1c7;--tk:#b9a6ff;--en-tint:rgba(255,179,64,.2);--ma-tint:rgba(111,177,255,.2);--ph-tint:rgba(79,209,199,.2);--tk-tint:rgba(185,166,255,.2);--shadow-card:0 1px 3px rgba(0,0,0,.5);--shadow-card-hover:0 3px 8px rgba(0,0,0,.6);--card-border:var(--separator)}}
+/* ===== 提高对比度 ===== */
+@media (prefers-contrast: more){:root{--label-2:rgba(60,60,67,.8);--label-3:rgba(60,60,67,.7);--separator:rgba(60,60,67,.7)}}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark){:root{--label-2:rgba(235,235,245,.8);--label-3:rgba(235,235,245,.7);--separator:rgba(235,235,245,.5)}}
+/* ===== 学科组（沿用旧变量名，指向新令牌） ===== */
+.g-en{--gc:var(--en);--g1:var(--en-fill);--g2:var(--en-fill);--gt:var(--en-tint)}
+.g-ma{--gc:var(--ma);--g1:var(--ma-fill);--g2:var(--ma-fill);--gt:var(--ma-tint)}
+.g-ph{--gc:var(--ph);--g1:var(--ph-fill);--g2:var(--ph-fill);--gt:var(--ph-tint)}
+.g-tk{--gc:var(--tk);--g1:var(--tk-fill);--g2:var(--tk-fill);--gt:var(--tk-tint)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+body{margin:0;background:var(--bg-grouped);color:var(--label);font-family:var(--font);font-size:1.0625rem;line-height:1.375rem;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px 60px}
-header.top{padding:30px 0 18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-.kicker{font-size:12px;letter-spacing:.14em;color:var(--ink3);font-weight:600}
-h1{margin:4px 0 6px;font-size:30px;line-height:1.2}
-.lead{color:var(--ink2);margin:0;max-width:62ch}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink2)}
-.badge b{color:var(--ink);font-size:16px}
-h2{font-size:17px;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
-h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--ink)}
-h2 .cnt{font-size:13px;color:var(--ink3);font-weight:500}
-.grid{display:grid;gap:14px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 32px}
+@media (min-width:640px){.wrap{padding:0 20px 32px}}
+header.top{padding:32px 0 24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.kicker{font-size:.75rem;line-height:1rem;letter-spacing:.01em;color:var(--label-2);font-weight:600}
+h1{margin:4px 0 8px;font-size:2.125rem;line-height:2.5625rem;font-weight:700;letter-spacing:-.02em}
+.lead{color:var(--label-2);margin:0;max-width:62ch}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:980px;background:var(--bg-cell);box-shadow:var(--shadow-card);font-size:.8125rem;line-height:1.125rem;color:var(--label-2)}
+.badge b{color:var(--label);font-size:1.0625rem;line-height:1.375rem;font-weight:700;font-variant-numeric:tabular-nums}
+h2{margin:32px 0 12px;font-size:1.25rem;line-height:1.5625rem;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px}
+h2 .cnt{font-size:.8125rem;line-height:1.125rem;font-weight:400;color:var(--label-2)}
+.grid{display:grid;gap:16px}
 .g2{grid-template-columns:1.15fr .85fr}
 .g3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.g2,.g3{grid-template-columns:1fr}}
 @media (min-width:640px) and (max-width:900px){.g3{grid-template-columns:1fr 1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px}
-.card h3{margin:0 0 6px;font-size:17px}
-.card p{margin:0 0 10px;color:var(--ink2)}
-/* 今日任务 */
-.today{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.card,.grp{background:var(--bg-cell);border:.5px solid var(--card-border);border-radius:22px;box-shadow:var(--shadow-card);padding:20px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card:hover,.grp:hover{transform:translateY(-2px);box-shadow:var(--shadow-card-hover)}
+.card h3{margin:0 0 8px;font-size:1.0625rem;line-height:1.375rem;font-weight:600}
+.card p{margin:0 0 12px;color:var(--label-2)}
+/* 今日任务：iOS 分组列表 */
+.today{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .today .date{font-weight:600}
-.bar{height:8px;border-radius:4px;background:#edf0f4;overflow:hidden;flex:1;min-width:120px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ma),var(--ph));transition:width .3s}
-.task{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
-.task:first-of-type{border-top:0;padding-top:4px}
-.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--ok);flex:none;cursor:pointer}
+.bar{height:4px;border-radius:980px;background:var(--fill);overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;width:0;border-radius:980px;background:var(--accent-fill);transition:width .3s var(--ease)}
+#score{font-size:1.375rem;line-height:1.75rem;font-weight:700;font-variant-numeric:tabular-nums}
+.task{position:relative;display:flex;gap:12px;align-items:center;min-height:44px;padding:10px 0;cursor:pointer}
+.task:not(:first-child)::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--separator)}
+.task input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border-radius:50%;border:2px solid var(--label-3);background-color:transparent;flex:none;cursor:pointer;transition:background-color .15s,border-color .15s}
+.task input:checked{background-color:var(--accent-fill);border-color:var(--accent-fill);background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.5 6 10.5 11 4' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:12px 12px;background-position:center;background-repeat:no-repeat}
 .task .t{flex:1;min-width:0}
 .task .t b{font-weight:600}
-.task .t small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}
-.task.done .t b{text-decoration:line-through;color:var(--ink3)}
-.task .go{flex:none;font-size:13px;font-weight:600;color:var(--ma);padding:5px 10px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
-.task.en .go{color:var(--en)}.task.ph .go{color:var(--ph)}
-.streak{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.streak b{color:var(--en)}
-/* 今日一讲 */
-.lesson{display:flex;gap:14px;align-items:center}
-.lesson .num{font-size:34px;font-weight:700;color:var(--ma);line-height:1;min-width:56px}
-.lesson .num small{display:block;font-size:11px;color:var(--ink3);font-weight:600;letter-spacing:.1em;margin-bottom:2px}
-.lesson .t{flex:1}
-.lesson .t b{display:block;font-size:16px}
-.lesson .t span{color:var(--ink3);font-size:13px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.btn.pri{background:var(--ma);border-color:var(--ma);color:#fff}
-.btn.pri.ph{background:var(--ph);border-color:var(--ph)}
-.btn.pri.en{background:var(--en);border-color:var(--en)}
-.steps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--ink2)}
-.steps li{padding-left:22px;position:relative}
-.steps li::before{content:attr(data-n);position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#e8eefc;color:var(--ma);font-size:11px;font-weight:700;display:grid;place-items:center;line-height:16px;margin-top:3px}
-/* 三科 */
-.subj{border-top:4px solid var(--line)}
-.subj.en{border-top-color:var(--en)}.subj.ma{border-top-color:var(--ma)}.subj.ph{border-top-color:var(--ph)}
-.subj .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.subj .goal{font-size:13px;color:var(--ink3)}
-.metric{display:flex;gap:14px;margin:8px 0 12px;flex-wrap:wrap}
-.metric div{background:#f7f8fa;border-radius:10px;padding:8px 12px;min-width:96px}
-.metric b{display:block;font-size:20px;line-height:1.2}
-.metric span{font-size:12px;color:var(--ink3)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.links a{font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:#f1f3f6;color:var(--ink2)}
-.links a.hot{background:#e8eefc;color:var(--ma)}
-.links a.hotp{background:#e3f4f3;color:var(--ph)}
-.links a.hote{background:#fbeee0;color:var(--en)}
-/* 资料入口：按学科分组，每组一种颜色，图标颜色跟随色底 */
-.g-en{--gc:#c96a0c;--g1:#f6a04a;--g2:#d96d0a;--gt:#fdf0e2}
-.g-ma{--gc:#1d6fd8;--g1:#4f9af5;--g2:#1657c0;--gt:#e8eefc}
-.g-ph{--gc:#0e8f86;--g1:#2db8ad;--g2:#0a7a72;--gt:#e3f4f3}
-.g-tk{--gc:#6a4bdb;--g1:#9a7cf0;--g2:#5a3bc8;--gt:#efeafb}
-.sic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.task .t small{display:block;color:var(--label-2);font-size:.8125rem;line-height:1.125rem;margin-top:2px}
+.task.done .t b{text-decoration:line-through;color:var(--label-2)}
+.task .go{flex:none;display:inline-flex;align-items:center;min-height:32px;font-size:.8125rem;line-height:1.125rem;font-weight:600;color:var(--label);background:var(--fill-2);padding:4px 12px;border-radius:980px;white-space:nowrap;transition:transform .15s,opacity .15s}
+.task .go:active{transform:scale(.97);opacity:.85}
+.streak{margin-top:12px;padding-top:12px;border-top:.5px solid var(--separator);color:var(--label-2);font-size:.8125rem;line-height:1.125rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.streak b{color:var(--label);font-weight:700;font-variant-numeric:tabular-nums}
+/* 今日一讲：全页唯一的重点，大课号用 Large Title 中性色 */
+.lesson{display:flex;gap:16px;align-items:center;margin:4px 0 12px}
+.lesson .num{font-size:2.125rem;line-height:2.5625rem;font-weight:700;letter-spacing:-.02em;color:var(--label);min-width:64px;font-variant-numeric:tabular-nums}
+.lesson .num small{display:block;font-size:.75rem;line-height:1rem;color:var(--label-2);font-weight:600;letter-spacing:.01em;margin-bottom:2px}
+.lesson .t{flex:1;min-width:0}
+.lesson .t b{display:block;font-size:1.0625rem;line-height:1.375rem;font-weight:600}
+.lesson .t span{color:var(--label-2);font-size:.8125rem;line-height:1.125rem}
+.steps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--label)}
+.steps li{padding-left:28px;position:relative}
+.steps li::before{content:attr(data-n);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--fill-2);color:var(--label);font-size:.75rem;font-weight:700;display:grid;place-items:center}
+/* 小图标砖：浅色底 + 单色图标 */
+.sic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;color:var(--gc);background:var(--gt)}
 .sic svg{width:20px;height:20px}
-h3.with-ic,.subj h3{display:flex;align-items:center;gap:9px}
-.res{display:grid;gap:22px}
-.grp-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.gi{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 4px 10px -3px var(--g2)}
+h3.with-ic,.subj h3{display:flex;align-items:center;gap:8px}
+/* 三科进度 */
+.subj .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.subj .goal{font-size:.8125rem;line-height:1.125rem;color:var(--label-2)}
+.subj>p{color:var(--label)}
+.metric{display:flex;gap:12px;margin:12px 0;flex-wrap:wrap}
+.metric div{background:var(--bg-2);border-radius:14px;padding:8px 12px;min-width:96px}
+.metric b{display:block;font-size:1.375rem;line-height:1.75rem;font-weight:700;font-variant-numeric:tabular-nums}
+.metric span{font-size:.75rem;line-height:1rem;color:var(--label-2)}
+/* 按钮：主=学科 fill+白字，次=tinted，纯链接=学科色常规字重 */
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.links a{display:inline-flex;align-items:center;min-height:32px;font-size:.9375rem;line-height:1.25rem;font-weight:600;padding:4px 14px;border-radius:14px;background:var(--fill-2);color:var(--gc);white-space:nowrap;transition:transform .15s,opacity .15s}
+.links a:active{transform:scale(.97);opacity:.85}
+.links a.pri,.subj .links a.hot,.links a#lgo{background:var(--g1);color:#fff}
+.subj .links a:not(.hot){background:transparent;font-weight:400;padding-left:8px;padding-right:8px}
+@media (max-width:900px){.links a,.task .go{min-height:44px}}
+/* 资料入口 */
+.res{display:grid;gap:24px}
+.grp-h{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.gi{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:var(--gc);background:var(--gt)}
 .gi svg{width:22px;height:22px}
-.grp-h h3{margin:0;font-size:17px}
-.grp-h .hint{color:var(--ink3);font-size:13px}
-.grp-h .n{margin-left:auto;font-size:12px;font-weight:600;color:var(--gc);background:var(--gt);border-radius:999px;padding:2px 10px}
+.grp-h h3{margin:0;font-size:1.0625rem;line-height:1.375rem;font-weight:600}
+.grp-h .hint{color:var(--label-2);font-size:.8125rem;line-height:1.125rem}
+.grp-h .n{margin-left:auto;font-size:.75rem;line-height:1rem;font-weight:600;letter-spacing:.01em;color:var(--gc);background:var(--gt);border-radius:980px;padding:3px 10px}
 .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.res-card{display:flex;gap:13px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s,border-color .18s}
-.res-card:hover{transform:translateY(-3px);border-color:var(--gc);box-shadow:0 12px 26px -10px var(--g2)}
-.ic{flex:none;position:relative;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -6px var(--g2)}
-.ic::before{content:"";position:absolute;left:6px;top:5px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5)}
-.ic svg{position:relative;width:34px;height:34px}
+.res-card{display:flex;gap:12px;padding:16px;background:var(--bg-2);border-radius:14px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.res-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-card-hover)}
+.ic{flex:none;width:54px;height:54px;border-radius:12px;display:grid;place-items:center;color:var(--gc);background:var(--gt)}
+.ic svg{width:34px;height:34px}
 .res-card .bd{flex:1;min-width:0}
 .res-card .tt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.res-card .tt b{font-size:15.5px}
-.res-card .tag{font-size:11.5px;font-weight:700;line-height:1.6;color:var(--gc);background:var(--gt);border-radius:999px;padding:1px 8px}
-.res-card p{margin:4px 0 0;font-size:13px;line-height:1.55;color:var(--ink2)}
-.res-card .links{margin-top:10px}
-.res-card .links a.pri{background:var(--gc);color:#fff;border:1px solid transparent}
-.res-card .links a.pri:hover{filter:brightness(1.08)}
-.res-card .links a.sec{background:var(--panel);border:1px solid var(--line);color:var(--ink2)}
-.res-card .links a.sec:hover{border-color:var(--gc);color:var(--gc)}
-@media (max-width:480px){.res-card{gap:11px;padding:12px}.ic{width:46px;height:46px;border-radius:12px}.ic svg{width:29px;height:29px}}
-.rules{display:grid;gap:10px}
+.res-card .tt b{font-size:1.0625rem;line-height:1.375rem;font-weight:600}
+.res-card .tag{font-size:.75rem;line-height:1rem;font-weight:600;letter-spacing:.01em;color:var(--gc);background:var(--gt);border-radius:980px;padding:2px 8px}
+.res-card p{margin:4px 0 0;font-size:.8125rem;line-height:1.125rem;color:var(--label-2)}
+.res-card .links{margin-top:12px}
+@media (max-width:480px){.res-card{gap:12px;padding:12px}.ic{width:46px;height:46px;border-radius:10px}.ic svg{width:29px;height:29px}}
+/* 怎么用才提分 */
+.rules{display:grid;gap:12px}
 .rule{display:flex;gap:12px;align-items:flex-start}
-.rule i{flex:none;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:13px}
-.rule b{display:block}
-.rule span{color:var(--ink2);font-size:14px}
-footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.rule i{flex:none;width:26px;height:26px;border-radius:8px;background:var(--fill);color:var(--label);font-style:normal;font-weight:700;display:grid;place-items:center;font-size:.8125rem}
+.rule b{display:block;font-weight:600}
+.rule span{color:var(--label-2);font-size:.9375rem;line-height:1.25rem}
+footer{margin-top:32px;padding-top:16px;border-top:.5px solid var(--separator);color:var(--label-2);font-size:.8125rem;line-height:1.125rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* 进场动效：0.4s 上浮 8px，40ms 错开 */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.card,.grp,.res-card{animation:rise .4s var(--ease) backwards}
+.grid>.card:nth-child(2),.res>.grp:nth-child(2),.res-grid>.res-card:nth-child(2){animation-delay:40ms}
+.grid>.card:nth-child(3),.res>.grp:nth-child(3),.res-grid>.res-card:nth-child(3){animation-delay:80ms}
+.res>.grp:nth-child(4),.res-grid>.res-card:nth-child(4){animation-delay:120ms}
+.res-grid>.res-card:nth-child(5){animation-delay:160ms}
+/* 焦点环收进列表行 */
+.task :focus-visible{outline-offset:-3px}
+/* 深色下卡内嵌块用填充色以保持可见 */
+@media (prefers-color-scheme: dark){.metric div,.res-card{background:var(--fill-2)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -126,19 +145,19 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
 
 <div class="grid g2">
   <section class="card">
-    <div class="today"><span class="date" id="today">今日任务</span><span class="bar"><i id="bar"></i></span><b id="score" style="font-size:14px">0/0</b></div>
+    <div class="today"><span class="date" id="today">今日任务</span><span class="bar"><i id="bar"></i></span><b id="score">0/0</b></div>
     <div id="tasks"></div>
     <div class="streak"><span>连续全部完成：<b id="streak">0</b> 天</span><span id="tip">勾选会自动保存在本浏览器，每天零点重置</span></div>
   </section>
-  <section class="card">
-    <h3 class="with-ic" style="color:var(--ma)"><span class="sic g-ma" data-ic="compass"></span>数学 · 今日一讲</h3>
+  <section class="card g-ma">
+    <h3 class="with-ic"><span class="sic g-ma" data-ic="compass"></span>数学 · 今日一讲</h3>
     <div class="lesson"><div class="num"><small>第</small><span id="ln">—</span></div><div class="t"><b id="lt">加载中</b><span id="lm"></span></div></div>
     <ol class="steps">
       <li data-n="1">看一数的配套视频（暂停跟算，不要只看不动笔）</li>
       <li data-n="2">回到手册：遮住答案回答公式下面的问题</li>
       <li data-n="3">例题先自己做，再展开思路；卡住的点「加入错题本」</li>
     </ol>
-    <div class="links" style="margin-top:12px"><a class="hot" id="lgo" href="#">打开今日这一讲 →</a><a class="hot" id="lhome" href="#">手册总览</a></div>
+    <div class="links"><a class="hot" id="lgo" href="#">打开今日这一讲 →</a><a class="hot" id="lhome" href="#">手册总览</a></div>
   </section>
 </div>
 
@@ -156,7 +175,7 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:v
   <div class="rule"><i>4</i><div><b>家长只盯三样</b><span>今天的任务有没有打勾 · 错题本今天有没有新增 · 周日的 30 分钟复盘有没有做。三样都在，进度自然到。</span></div></div>
 </div></div>
 
-<footer><span id="gen">进度数据由定时任务自动更新</span><span>英语 <span style="color:var(--en)">55→90</span> · 数学 <span style="color:var(--ma)">75→110</span> · 物理 <span style="color:var(--ph)">→90</span>（学期末目标）</span></footer>
+<footer><span id="gen">进度数据由定时任务自动更新</span><span>英语 55→90 · 数学 75→110 · 物理 →90（学期末目标）</span></footer>
 </div>
 
 <script>
@@ -165,7 +184,7 @@ const PLAN = [{"n":20,"title":"7.1 任意角与弧度制","dur":1197,"ready":tru
 const MA_HREF = "资料库/数学/必修一通关手册/必修一通关手册.html";
 /*PLAN-END*/
 /*PROGRESS-START*/
-const PROGRESS = {"generated":"12-27 22:24","subjects":[{"k":"en","name":"英语","goal":"期末 70 · 学期末 90","status":"高考高频词已整理 19 天（950 词，目标 30 天）。从 Day 1 开始按顺序背，Anki 复习每天清零；精听与阅读按执行手册的步骤做。","metrics":[["950","已整理词"],["19/30","词表天数"]],"links":[["词表","资料库/英语/词汇/高频/高考高频词1500-词表.md"],["执行手册","01-英语执行手册.html"]]},{"k":"ma","name":"数学","goal":"期末 90 · 学期末 110","status":"必修一通关手册（苏教版 × 一数）：15/28 讲讲义就绪，70 条公式、275 个提问。未就绪的讲先看视频和加餐，例题出来再回来做。必修二知识导图（数学 × 物理）已上线，预习必修二前先看导图。","metrics":[["15/28","讲义就绪"],["275","个提问"]],"links":[["通关手册","资料库/数学/必修一通关手册/必修一通关手册.html"],["预习手册（必修二）","资料库/数学/必修二通关手册/必修二通关手册.html"],["必修二知识导图","资料库/数学/必修二知识导图/必修二知识导图.html"],["执行手册","02-数学执行手册.html"]]},{"k":"ph","name":"物理","goal":"期末 70 · 学期末 90","status":"必修二公式手册：24/62 讲完成，103 条公式、351 个提问。每天 1 个模型 3 题 + 当章公式默写；用「随机一问」自测。","metrics":[["24/62","讲已完成"],["103","条公式"]],"links":[["公式手册","资料库/物理/必修二公式手册/必修二公式手册.html"],["执行手册","03-物理执行手册.html"]]}]};
+const PROGRESS = {"generated":"12-27 23:06","subjects":[{"k":"en","name":"英语","goal":"期末 70 · 学期末 90","status":"高考高频词已整理 19 天（950 词，目标 30 天）。从 Day 1 开始按顺序背，Anki 复习每天清零；精听与阅读按执行手册的步骤做。","metrics":[["950","已整理词"],["19/30","词表天数"]],"links":[["词表","资料库/英语/词汇/高频/高考高频词1500-词表.md"],["执行手册","01-英语执行手册.html"]]},{"k":"ma","name":"数学","goal":"期末 90 · 学期末 110","status":"必修一通关手册（苏教版 × 一数）：15/28 讲讲义就绪，70 条公式、275 个提问。未就绪的讲先看视频和加餐，例题出来再回来做。必修二知识导图（数学 × 物理）已上线，预习必修二前先看导图。","metrics":[["15/28","讲义就绪"],["275","个提问"]],"links":[["通关手册","资料库/数学/必修一通关手册/必修一通关手册.html"],["预习手册（必修二）","资料库/数学/必修二通关手册/必修二通关手册.html"],["必修二知识导图","资料库/数学/必修二知识导图/必修二知识导图.html"],["执行手册","02-数学执行手册.html"]]},{"k":"ph","name":"物理","goal":"期末 70 · 学期末 90","status":"必修二公式手册：24/62 讲完成，103 条公式、351 个提问。每天 1 个模型 3 题 + 当章公式默写；用「随机一问」自测。","metrics":[["24/62","讲已完成"],["103","条公式"]],"links":[["公式手册","资料库/物理/必修二公式手册/必修二公式手册.html"],["执行手册","03-物理执行手册.html"]]}]};
 /*PROGRESS-END*/
 
 const $ = (s) => document.querySelector(s);
