@@ -212,11 +212,31 @@ a.tbtn { text-decoration: none; }
 .sec > h2 .cnt { font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
 .sec > .lead { color: var(--ink-2); font-size: 14.5px; margin: 0 0 10px; }
 
-/* 概念 */
-.concepts { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
-.concept { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; box-shadow: var(--shadow); }
-.concept > b { display: block; font-size: 15.5px; margin-bottom: 2px; }   /* 只让标题独占一行；正文里的行内加粗不能被拆成块 */
-.concept span { font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+/* 核心概念：一张面板里几条「序号 + 术语 | 要点」行，行间细线分隔；要点一行一个，首条是主句（实心点、墨色），
+   其余是展开（空心点、次级色）；**关键词** 用章节色底纹高亮，→ 表示因果；概念自带的提问折叠成「想」 */
+.concepts { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+.concept { display: grid; grid-template-columns: 250px 1fr; gap: 4px 20px; padding: 14px 18px 14px 16px; }
+.concept + .concept { border-top: 1px solid var(--line); }
+.concept .ct { display: flex; align-items: flex-start; gap: 9px; }
+.concept .ct .no { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: color-mix(in srgb, var(--chc) 14%, transparent); color: var(--chc); font-family: var(--math); font-size: 12.5px; font-weight: 700; line-height: 22px; text-align: center; }
+.concept .ct b { font-size: 15.5px; line-height: 1.5; }
+.concept .pts { list-style: none; margin: 0; padding: 0; }
+.concept .pts li { position: relative; padding-left: 16px; font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+.concept .pts li + li { margin-top: 4px; }
+.concept .pts li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--chc) 55%, transparent); }
+.concept .pts li.lead { font-size: 15px; font-weight: 500; color: var(--ink); }
+.concept .pts li.lead::before { top: 12px; background: var(--chc); border-color: var(--chc); }
+.concept .pts b { font-weight: 650; color: var(--ink); background: color-mix(in srgb, var(--chc) 13%, transparent); padding: 0 4px; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.concept .pts .ar { color: var(--chc); font-weight: 700; padding: 0 1px; }
+.concept .ask { margin: 8px 0 0; background: var(--panel-2); border-radius: 8px; }
+.concept .ask > summary { font-size: 13.5px; padding: 6px 10px 6px 8px; gap: 8px; }
+.concept .ask .qn { color: var(--chc); background: transparent; border: 1px solid color-mix(in srgb, var(--chc) 40%, transparent); padding: 0 6px; line-height: 1.75; }
+.concept .ask .ans { font-size: 14px; padding: 2px 12px 10px 36px; }
+@keyframes cflash { 0%, 40% { background: color-mix(in srgb, var(--chc) 14%, transparent); } 100% { background: transparent; } }
+.concept.flash { animation-name: cflash; }
+@media (max-width: 720px) {
+  .concept { grid-template-columns: 1fr; padding: 12px 14px; }
+}
 
 /* 公式卡片 */
 .fcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 22px 14px; margin: 14px 0; box-shadow: var(--shadow); scroll-margin-top: 76px; }
@@ -402,7 +422,7 @@ a.tbtn { text-decoration: none; }
   #layout { margin: 0; }
   .wrap { max-width: none; padding: 0; }
   body { background: #fff; font-size: 12pt; }
-  .fcard, .method, .pits, .concept, .ex, .ask { break-inside: avoid; box-shadow: none; }
+  .fcard, .method, .pits, .concepts, .ex, .ask { break-inside: avoid; box-shadow: none; }
   .fcard .ans { display: block; }
 }
 

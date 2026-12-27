@@ -28,9 +28,9 @@
   const syncMenuBtn = () => { const m = $('#menu'); if (m) m.setAttribute('aria-expanded', String(isNarrow() ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-closed'))); };
 
   /* ---------- 文本 → HTML：$...$ 行内公式、**粗体** ---------- */
-  function md(text) {
+  function md(text, tf) {
     if (!text) return '';
-    return String(text).split(/\$([^$]+)\$/g).map((part, i) => (i % 2 ? `<span class="im">${Tex.compile(part)}</span>` : esc(part))).join('').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    return String(text).split(/\$([^$]+)\$/g).map((part, i) => (i % 2 ? `<span class="im">${Tex.compile(part)}</span>` : (tf ? tf(esc(part)) : esc(part)))).join('').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   }
 
   /* ---------- 变量含义表 ---------- */
@@ -97,7 +97,10 @@
       const c = CONTENT[m.n];
       if (!c) return;
       INDEX.push({ n: m.n, kind: '课题', title: m.title, text: `${m.title} ${m.sub || ''} ${(c.tags || []).join(' ')} ${strip(c.brief)}`, anchor: '' });
-      (c.concepts || []).forEach((x) => INDEX.push({ n: m.n, kind: '概念', title: x.term, text: x.term + ' ' + strip(x.text), anchor: '' }));
+      (c.concepts || []).forEach((x, i) => {
+        INDEX.push({ n: m.n, kind: '概念', title: x.term, text: x.term + ' ' + strip(x.text).replace(/\s*\n\s*/g, ' '), anchor: `c-${i + 1}` });
+        (x.ask || []).forEach((a, j) => INDEX.push({ n: m.n, kind: '提问', title: strip(a.q), text: strip(a.q) + ' ' + strip(a.a), anchor: `c-${i + 1}-q${j + 1}` }));
+      });
       (c.formulas || []).forEach((f, i) => {
         const lines = Array.isArray(f.f) ? f.f : [f.f];
         INDEX.push({ n: m.n, kind: '公式', title: f.name, text: `${f.name} ${lines.map(Tex.plain).join(' ')} ${strip(f.cond || '')} ${strip(f.pit || '')}`, anchor: `f-${i + 1}` });
@@ -135,6 +138,18 @@
   /* ---------- 课内各段 ---------- */
   function askHTML(a, j, id) {
     return `<details class="ask" id="${id}-q${j + 1}"><summary><span class="qn">问 ${j + 1}</span><span class="qt">${md(a.q)}</span><span class="cv">▶</span></summary><div class="ans"><span class="lb">思路</span>${md(a.a)}</div></details>`;
+  }
+  /* ---------- 核心概念卡：术语在左、要点在右；要点一行一个，首条是主句，**关键词**高亮，→ 标出因果 ----------
+     text 里的 \n 是手写的分行；没有 \n 的旧内容按句号 / 分号拆成一行一个要点（句末标点去掉，列表不句号） */
+  function pointsOf(text) {
+    const t = String(text || '');
+    const parts = /\n/.test(t) ? t.split('\n') : (t.match(/[^。；]+[。；]?/g) || []);
+    return parts.map((s) => s.trim().replace(/[。；]$/, '')).filter(Boolean);
+  }
+  function conceptHTML(x, i) {
+    const pts = pointsOf(x.text).map((p, j) => `<li${j ? '' : ' class="lead"'}>${md(p, (s) => s.replace(/→/g, '<span class="ar">→</span>'))}</li>`).join('');
+    const asks = (x.ask || []).map((a, j) => `<details class="ask cask" id="c-${i + 1}-q${j + 1}"><summary><span class="qn">想</span><span class="qt">${md(a.q)}</span><span class="cv">▶</span></summary><div class="ans"><span class="lb">答</span>${md(a.a)}</div></details>`).join('');
+    return `<div class="concept" id="c-${i + 1}"><div class="ct"><span class="no">${i + 1}</span><b>${esc(x.term)}</b></div><div class="cb"><ul class="pts">${pts}</ul>${asks}</div></div>`;
   }
   /* ---------- 插图：讲义 JSON 里的内联 SVG，编号按 figures 数组顺序 ---------- */
   function figureHTML(fg, num) {
@@ -251,7 +266,7 @@
     const figsOf = (key) => (whereFigs[key] || []).map((o) => figureHTML(o.fg, o.num)).join('');
     return `<div class="wrap" style="--chc:var(--ch${cI + 1})">${head}
       ${figsOf('top')}
-      ${c.concepts && c.concepts.length ? `<section class="sec"><h2>核心概念</h2><div class="concepts">${c.concepts.map((x) => `<div class="concept"><b>${esc(x.term)}</b><span>${md(x.text)}</span></div>`).join('')}</div>${figsOf('concepts')}</section>` : ''}
+      ${c.concepts && c.concepts.length ? `<section class="sec"><h2>核心概念<span class="cnt">共 ${c.concepts.length} 条</span></h2><div class="concepts">${c.concepts.map(conceptHTML).join('')}</div>${figsOf('concepts')}</section>` : ''}
       ${fs.length ? `<section class="sec" id="sec-f"><h2>公式与结论<span class="cnt">共 ${fs.length} 条 · 每条配 ${Math.min(...fs.map((f) => (f.ask || []).length))}–${Math.max(...fs.map((f) => (f.ask || []).length))} 个问题</span></h2>${fs.map((f, i) => formulaHTML(f, i, n, cardFigs[i])).join('')}</section>` : ''}
       ${c.methods && c.methods.length ? `<section class="sec" id="sec-m"><h2>方法与套路</h2>${c.methods.map((x, i) => methodHTML(x, i, n) + figsOf('methods:' + (i + 1))).join('')}</section>` : ''}
       ${c.examples && c.examples.length ? `<section class="sec" id="sec-e"><h2>例题<span class="cnt">先自己做，再展开「思路」与「解答」</span></h2>${c.examples.map((x, i) => exampleHTML(x, i, n) + figsOf('examples:' + (i + 1))).join('')}</section>` : ''}
