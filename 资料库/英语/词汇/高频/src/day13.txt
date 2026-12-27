@@ -1,0 +1,51 @@
+# Day 13 · 阅读主题词：科技与发明 Top 50
+technology|n.|科技；技术|information technology / science and technology|techn（技艺）+ ology（学科）
+technique|n.|技术；技巧|a new technique / teaching techniques|techn（技艺）+ ique；与 technology 同根
+technical|adj.|技术的；专业的|technical problems / technical skills|techn + ical（形容词后缀）
+science|n.|科学|modern science / science and technology|sci（知道）+ ence
+scientist|n.|科学家|a famous scientist|science + ist（表示人）
+scientific|adj.|科学的|scientific research / scientific method|science + ific（形容词后缀）
+invent|v.|发明；编造|invent a machine / be invented by|in + vent（来）→ 想出来
+inventor|n.|发明者；发明家|the inventor of the telephone|invent + or（表示人）
+discover|v.|发现；发觉|discover a new planet|dis（去掉）+ cover（盖）→ 揭开盖子
+discovery|n.|发现|a great discovery / make a discovery|discover + y（名词后缀）
+design|n. / v.|设计；图案|design a program / product design|de + sign（记号）→ 画出记号
+device|n.|装置；设备|an electronic device / a mobile device|de + vis（看）+ e → 设计出来的东西
+machine|n.|机器|washing machine / machine learning|整体记；machinery 机器（总称）
+engine|n.|发动机；引擎|a car engine / start the engine|整体记；engineer 工程师
+electric|adj.|电动的；用电的|electric cars / electric power|electr（电）+ ic；electricity 电
+electrical|adj.|与电有关的|electrical engineer / electrical equipment|electric + al（形容词后缀）
+electronic|adj.|电子的|electronic products|electron（电子）+ ic（形容词后缀）
+battery|n.|电池|charge the battery / a dead battery|batter（连续打）+ y → 一组连在一起的东西
+charge|n. / v.|电荷；充电；收费|charge my phone / free of charge|整体记；in charge of 负责
+digital|adj.|数字的；数码的|the digital age / a digital camera|digit（数字）+ al（形容词后缀）
+intelligent|adj.|聪明的；智能的|artificial intelligence / an intelligent robot|intel + lig（选）+ ent → 会分辨的
+artificial|adj.|人造的；人工的|artificial intelligence (AI)|arti（技艺）+ fic（做）
+software|n.|软件|software developer|soft（软）+ ware（器物）
+hardware|n.|硬件；五金器具|computer hardware|hard（硬）+ ware（器物）
+screen|n.|屏幕；银幕|touch screen / on the screen|整体记
+click|n. / v.|点击|click on the link / click the button|拟声词
+download|n. / v.|下载|download an app|down + load（装载）
+upload|n. / v.|上传|upload a video|up + load（装载）
+network|n.|网络；网状系统|a social network / a rail network|net（网）+ work
+online|adj. / adv.|在线的；在网上|online shopping / shop online|on + line（线）
+connect|v.|连接；联系|connect to the Internet|con（共同）+ nect（绑）
+connection|n.|连接；关联|Internet connection / in connection with|connect + ion（名词后缀）
+signal|n.|信号；标志|send out a signal / a weak signal|sign（记号）+ al
+data|n.|数据；资料|personal data / collect data|datum 的复数；dat（给）
+compute|v.|计算|compute the result|com + put（想；计算）；computer 计算机
+calculate|v.|计算；估计|calculate the cost|calcul（小石子）→ 古人用石子计数
+satellite|n.|卫星；人造卫星|launch a satellite|satell（随从）+ ite → 绕着行星转
+rocket|n.|火箭|launch a rocket|意大利语 rocchetta（小纺锤），因形状得名
+explore|v.|探索；探究|explore space / explore the island|ex + plor（寻找）；explorer 探险者
+experiment|n.|实验；试验|do an experiment|ex + peri（尝试）+ ment
+laboratory|n.|实验室|a science laboratory|labor（工作）+ atory（场所）
+progress|n. / v.|进步；进展|make progress / progress in|pro（向前）+ gress（走）
+advance|n. / v.|前进；进步|advance in technology|ad + vanc（前）
+advanced|adj.|先进的；高级的|advanced technology|advance + d
+update|n. / v.|更新；升级|update the software|up + date（日期）
+operate|v.|操作；运转；做手术|operate a machine|oper（工作）+ ate
+function|n. / v.|功能；起作用|function well|func（执行）+ tion
+practical|adj.|实际的；实用的|practical skills|practic（做）+ al（形容词后缀）
+convenient|adj.|便利的；方便的|a convenient tool|con + ven（来）+ ient → 送到手边的
+apply|v.|应用；申请|apply the theory to practice|ap + ply（折叠；贴上）；application 应用

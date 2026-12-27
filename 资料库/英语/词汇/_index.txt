@@ -9,6 +9,8 @@ achievement
 active
 actually
 adult
+advance
+advanced
 affect
 afraid
 after all
@@ -21,19 +23,24 @@ although
 always
 ancestor
 angry
+apply
 architecture
 area
 arrive
 art
+artificial
 as
 as a result
 as well
 ask
 at
+atmosphere
 attractive
 avoid
 bad
+balance
 bank
+battery
 beautiful
 because
 become
@@ -45,6 +52,7 @@ besides
 between
 beyond
 big
+bird
 birth
 bless
 body
@@ -61,10 +69,12 @@ build
 business
 busy
 by
+calculate
 call
 calligraphy
 campaign
 car
+carbon
 careful
 careless
 carry out
@@ -73,6 +83,7 @@ celebration
 ceremony
 certainly
 change
+charge
 charity
 child
 childhood
@@ -82,6 +93,8 @@ city
 civil
 class
 clear
+click
+climate
 come
 come across
 come out
@@ -92,36 +105,50 @@ community
 company
 competition
 complete
+compute
 confident
+connect
+connection
 consequently
+conservation
 consider
 continue
+convenient
 correct
 costume
 country
 cover
 create
 creative
+creature
 cuisine
 cultural
 culture
 curious
 custom
 dangerous
+data
 day
 decide
 decision
 deep
 descendant
 describe
+desert
+design
 despite
 develop
 development
+device
 difference
 different
 difficult
+digital
 disagree
 disappear
+disaster
+discover
+discovery
 dishonest
 diverse
 diversity
@@ -129,18 +156,30 @@ divorce
 donate
 donation
 door
+download
+drought
 during
 duty
 early
+earthquake
 easy
+ecology
+ecosystem
 education
 effective
 elderly
+electric
+electrical
+electronic
 elite
+emission
 encourage
 encouragement
 end
 end up
+endanger
+energy
+engine
 enjoy
 enjoyable
 entirely
@@ -155,7 +194,11 @@ exactly
 excellent
 excited
 expect
+experiment
 explain
+explore
+extinct
+extinction
 extremely
 eye
 face
@@ -175,17 +218,22 @@ find
 find out
 finish
 first
+flood
 floor
 folk
 follow
 food
 for example
+forest
 fortunately
+fossil
 free
 friend
 friendly
 from
+fuel
 full
+function
 funeral
 furthermore
 game
@@ -214,7 +262,9 @@ go wrong
 good
 government
 gradually
+grass
 great
+greenhouse
 group
 grow
 hand
@@ -223,6 +273,7 @@ happily
 happy
 hard
 hardly
+hardware
 harmful
 head
 health
@@ -268,10 +319,14 @@ independent
 informal
 information
 inherit
+insect
 instead
+intelligent
 interested
 international
+invent
 invention
+inventor
 invitation
 it
 junior
@@ -279,6 +334,7 @@ just
 keep
 kind
 know
+laboratory
 large
 last
 late
@@ -294,6 +350,7 @@ life
 light
 like
 line
+litter
 little
 live
 local
@@ -309,6 +366,7 @@ lose
 love
 low
 lucky
+machine
 main
 mainly
 major
@@ -316,6 +374,7 @@ make
 make sense
 make up
 make use of
+mammal
 man
 marriage
 mean
@@ -342,12 +401,14 @@ myth
 name
 native
 natural
+nature
 nearly
 necessary
 need
 neighbour
 neighbourhood
 nervous
+network
 never
 nevertheless
 new
@@ -358,6 +419,7 @@ north
 now
 number
 obviously
+ocean
 offer
 office
 often
@@ -365,9 +427,11 @@ old
 on
 on the contrary
 on the other hand
+online
 only
 open
 opera
+operate
 organization
 otherwise
 over
@@ -389,20 +453,26 @@ physical
 pick up
 picture
 place
+plant
+plastic
 play
 point
+pollutant
+pollute
 pollution
 popular
 population
 positive
 possible
 poverty
+practical
 pray
 prepare
 probably
 problem
 produce
 program
+progress
 protect
 proud
 provide
@@ -416,6 +486,8 @@ put up with
 question
 quiet
 quite
+rainfall
+rainforest
 raise
 rather
 reach
@@ -425,6 +497,7 @@ real
 really
 receive
 recent
+recycle
 reduce
 region
 regional
@@ -437,22 +510,32 @@ remember
 represent
 representative
 research
+reserve
+resource
 responsible
 result
+reuse
 rich
 right
 ritual
 river
 road
+rocket
 room
 royal
+rubbish
 run
 rural
 sacred
 safe
 same
+satellite
 say
 school
+science
+scientific
+scientist
+screen
 see
 seem
 senior
@@ -468,6 +551,7 @@ share
 short
 show
 side
+signal
 simple
 simply
 since
@@ -478,8 +562,11 @@ smart
 so
 social
 society
+software
+solar
 something
 soul
+species
 spend
 spirit
 stand
@@ -490,6 +577,7 @@ statue
 status
 still
 stop
+storm
 story
 street
 strict
@@ -502,6 +590,8 @@ sun
 support
 sure
 surprised
+survival
+survive
 symbol
 symbolic
 system
@@ -516,7 +606,11 @@ tale
 talk
 teach
 team
+technical
+technique
+technology
 tell
+temperature
 temple
 terrible
 than
@@ -550,6 +644,8 @@ unhappy
 unless
 until
 unusual
+update
+upload
 urban
 use
 useful
@@ -565,6 +661,8 @@ voice
 walk
 wall
 want
+warming
+waste
 water
 way
 wealth
@@ -583,6 +681,8 @@ who
 whole
 whose
 widely
+wild
+wildlife
 win
 window
 wise
