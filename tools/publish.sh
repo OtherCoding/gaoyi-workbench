@@ -41,8 +41,9 @@ git add -A
 git commit -q -m "更新 $(date '+%m-%d %H:%M')" || echo "没有变化，无需提交"
 
 if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
-  if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; then
-    gh repo create "$REPO" --public --description "高一三科提分工作台：物理公式手册、数学通关手册、英语词表、错题本" >/dev/null
+  # gh 查询偶发超时（12-28 04:02 一次）：重试一次；仓库已存在时 create 报「already exists」不算失败
+  if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1 && { sleep 2; ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; }; then
+    gh repo create "$REPO" --public --description "高一三科提分工作台：物理公式手册、数学通关手册、英语词表、错题本" >/dev/null || gh repo view "$OWNER/$REPO" >/dev/null
   fi
   git pull --rebase -q origin main 2>/dev/null || true
   git push -q -u origin main
