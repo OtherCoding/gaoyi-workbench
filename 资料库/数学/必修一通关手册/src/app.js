@@ -106,7 +106,7 @@
       (c.methods || []).forEach((x, i) => INDEX.push({ n: m.n, kind: '方法', title: x.name, text: `${x.name} ${strip(x.when || '')} ${(x.steps || []).map(strip).join(' ')} ${strip(x.note || '')}`, anchor: `m-${i + 1}` }));
       (c.pitfalls || []).forEach((p, i) => INDEX.push({ n: m.n, kind: '易错', title: '易错点', text: strip(p), anchor: `pit-${i}` }));
       (c.examples || []).forEach((x, i) => INDEX.push({ n: m.n, kind: '例题', title: '课堂例题', text: strip(x.q), anchor: `ex-${i}` }));
-      (c.figures || []).forEach((fg) => INDEX.push({ n: m.n, kind: '插图', title: fg.title, text: fg.title + ' ' + String(fg.svg).replace(/<[^>]*>/g, ' '), anchor: `fig-${fg.id}` }));
+      (c.figures || []).forEach((fg) => INDEX.push({ n: m.n, kind: '插图', title: fg.title, text: fg.title + ' ' + String(fg.svg).replace(/<(path|line|polyline|polygon|circle|rect)\b[^>]*\/>/g, ' ').replace(/<[^>]*>/g, ' '), anchor: `fig-${fg.id}` }));
     });
   }
   function hl(text, q) {

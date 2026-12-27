@@ -374,6 +374,11 @@ body.nav-closed #menu { left: 14px; }
 .fig .t-main { fill: var(--chc); font-weight: 600; }
 .fig .t-alt { fill: var(--accent); }
 .fig .t-dim { fill: var(--ink-3); font-size: 13px; }
+.fig .fs-ghost { stroke: var(--ink-3); stroke-width: 1.6; stroke-dasharray: 3 3; fill: none; stroke-linecap: round; }
+.fig .fs-arr3 { fill: var(--accent); stroke: none; }
+.fig .fs-arr4 { fill: var(--chc); stroke: none; }
+.fig .fs-mask { fill: var(--panel-2); stroke: none; }
+.fig .fs-tri { fill: var(--chc); opacity: 0.09; stroke: none; }
 
 /* 上下页 */
 .pager { display: flex; gap: 10px; margin-top: 34px; }

@@ -1,0 +1,504 @@
+#!/usr/bin/env python3
+"""讲义插图生成器（三角函数图象类）
+
+用法：python3 -I tools/figs.py 23 24
+- 所有坐标由本脚本计算，输出内联 SVG，写进 src/data/lessons/NN.json 的 figures 字段；
+- 讲义的其它内容原样保留；公式卡片不再单独写 fig，统一用 where: formulas:N 放置。
+"""
+import json
+import math
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PI = math.pi
+W = 480          # viewBox 宽度（.fig 最大宽度 480px，1:1 显示）
+LEFT = 40        # x 轴起点留白
+
+
+def f(v):
+    s = f'{v:.1f}'
+    return s[:-2] if s.endswith('.0') else s
+
+
+def tw(label):
+    """估算文本宽度（px）：中日韩字符 15，其余 7.7"""
+    return sum(15 if ord(c) > 0x2E80 else 7.7 for c in label)
+
+
+class Panel:
+    """一个坐标系：x 以弧度为单位，y 以函数值为单位"""
+
+    def __init__(self, x0, x1, sy, oy, ytop=1.25, top=0):
+        self.x0, self.x1, self.sy, self.oy, self.ytop, self.top = x0, x1, sy, oy, ytop, top
+        self.sx = (W - LEFT - 50) / (x1 - x0)
+        self.ox = LEFT - x0 * self.sx
+
+    def X(self, x):
+        return self.ox + x * self.sx
+
+    def Y(self, y):
+        return self.oy - y * self.sy
+
+    def curve(self, fn, a, b, cls='fs-main', ymax=None):
+        n = max(24, int((b - a) * 20))
+        segs, cur = [], []
+        for i in range(n + 1):
+            x = a + (b - a) * i / n
+            y = fn(x)
+            if ymax is not None and abs(y) > ymax:
+                if len(cur) > 1:
+                    segs.append(cur)
+                cur = []
+                continue
+            cur.append((self.X(x), self.Y(y)))
+        if len(cur) > 1:
+            segs.append(cur)
+        return ''.join("<path class='%s' d='M %s'/>" % (cls, ' L '.join('%s %s' % (f(px), f(py)) for px, py in seg)) for seg in segs)
+
+    def axes(self, bottom=6, xlab=True, olab=True, opos='bl'):
+        o = []
+        L, R = self.X(self.x0), W - 12
+        o.append(f"<line class='fs-ax' x1='{f(L)}' y1='{f(self.oy)}' x2='{f(R)}' y2='{f(self.oy)}'/>")
+        o.append(f"<polygon class='fs-arr' points='{f(R + 10)},{f(self.oy)} {f(R - 2)},{f(self.oy - 5.5)} {f(R - 2)},{f(self.oy + 5.5)}'/>")
+        if xlab:
+            o.append(f"<text class='t-ink2' x='{f(R)}' y='{f(self.oy + 19)}'>x</text>")
+        t = self.oy - self.sy * self.ytop
+        o.append(f"<line class='fs-ax' x1='{f(self.ox)}' y1='{f(self.oy + bottom)}' x2='{f(self.ox)}' y2='{f(t)}'/>")
+        o.append(f"<polygon class='fs-arr' points='{f(self.ox)},{f(t - 10)} {f(self.ox - 5.5)},{f(t + 2)} {f(self.ox + 5.5)},{f(t + 2)}'/>")
+        o.append(f"<text class='t-ink2' x='{f(self.ox + 8)}' y='{f(t - 1)}'>y</text>")
+        if olab:
+            o.append(f"<text class='t-ink2' x='{f(self.ox - 7)}' y='{f(self.oy + (17 if opos == 'bl' else -8))}' text-anchor='end'>O</text>")
+        return ''.join(o)
+
+    def xt(self, x, lab, dy=18):            # x 轴刻度（垫底色，曲线穿过也能看清）
+        w = tw(lab) * 13 / 15 + 6
+        return (f"<rect class='fs-mask' x='{f(self.X(x) - w / 2)}' y='{f(self.oy + dy - 12)}' width='{f(w)}' height='15'/>"
+                f"<text class='t-dim' x='{f(self.X(x))}' y='{f(self.oy + dy)}' text-anchor='middle'>{lab}</text>")
+
+    def yt(self, y, lab, dy=0):             # y 轴刻度（垫底色）
+        w = tw(lab) * 13 / 15 + 4
+        return (f"<rect class='fs-mask' x='{f(self.ox - 7 - w)}' y='{f(self.Y(y) + dy - 7)}' width='{f(w)}' height='15'/>"
+                f"<text class='t-dim' x='{f(self.ox - 7)}' y='{f(self.Y(y) + 5 + dy)}' text-anchor='end'>{lab}</text>")
+
+    def drop(self, x, y, cls='fs-dash'):   # 从点 (x, y) 到 x 轴的虚线（点在轴下方时给刻度文字留空）
+        if y >= 0:
+            return f"<line class='{cls}' x1='{f(self.X(x))}' y1='{f(self.Y(y))}' x2='{f(self.X(x))}' y2='{f(self.oy)}'/>"
+        return (f"<line class='{cls}' x1='{f(self.X(x))}' y1='{f(self.Y(y))}' x2='{f(self.X(x))}' y2='{f(self.oy + 27)}'/>"
+                f"<line class='{cls}' x1='{f(self.X(x))}' y1='{f(self.oy + 7)}' x2='{f(self.X(x))}' y2='{f(self.oy)}'/>")
+
+    def vline(self, x, y1, y2, cls='fs-dash'):
+        return f"<line class='{cls}' x1='{f(self.X(x))}' y1='{f(self.Y(y1))}' x2='{f(self.X(x))}' y2='{f(self.Y(y2))}'/>"
+
+    def hline(self, x1, x2, y, cls='fs-dash'):
+        return f"<line class='{cls}' x1='{f(self.X(x1))}' y1='{f(self.Y(y))}' x2='{f(self.X(x2))}' y2='{f(self.Y(y))}'/>"
+
+    def dot(self, x, y, r=4):
+        return f"<circle class='fs-dot' cx='{f(self.X(x))}' cy='{f(self.Y(y))}' r='{r}'/>"
+
+    def txt(self, x, y, s, cls='t-main', anchor='middle', dx=0, dy=0):
+        return f"<text class='{cls}' x='{f(self.X(x) + dx)}' y='{f(self.Y(y) + dy)}' text-anchor='{anchor}'>{s}</text>"
+
+
+def legend(items):
+    """右上角图例：[(线型, 文字样式, 文字), …]"""
+    o = []
+    for i, (lc, tc, label) in enumerate(items):
+        y = 14 + i * 19
+        tx = W - 8 - tw(label)
+        o.append(f"<text class='{tc}' x='{W - 8}' y='{y + 5}' text-anchor='end'>{label}</text>")
+        o.append(f"<line class='{lc}' x1='{f(tx - 30)}' y1='{y}' x2='{f(tx - 10)}' y2='{y}'/>")
+    return ''.join(o)
+
+
+def harrow(px1, px2, py, lc, hc):
+    """水平箭头：从 px1 指向 px2（像素坐标）"""
+    if px2 < px1:
+        pts = f'{f(px2)},{f(py)} {f(px2 + 11)},{f(py - 5.5)} {f(px2 + 11)},{f(py + 5.5)}'
+    else:
+        pts = f'{f(px2)},{f(py)} {f(px2 - 11)},{f(py - 5.5)} {f(px2 - 11)},{f(py + 5.5)}'
+    return f"<line class='{lc}' x1='{f(px1)}' y1='{f(py)}' x2='{f(px2)}' y2='{f(py)}'/><polygon class='{hc}' points='{pts}'/>"
+
+
+def bracket(px1, px2, py, cls):
+    """带端点的尺寸线"""
+    return (f"<path class='{cls}' d='M {f(px1)} {f(py - 5)} V {f(py)} H {f(px2)} V {f(py - 5)}'/>")
+
+
+def svg(h, body, w=W, y0=0):
+    """y0：viewBox 的上边界（裁掉顶部的空白）"""
+    return f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 {y0} {w} {h}'>{body}</svg>"
+
+
+def deg(d):
+    return d * PI / 180
+
+
+def pol(cx, cy, r, a):
+    """屏幕坐标（y 向下）的极坐标：0° 向右，角度正值表示顺时针"""
+    return cx + r * math.cos(deg(a)), cy + r * math.sin(deg(a))
+
+
+def arc(cx, cy, r, a1, a2, cls='fs-main'):
+    """从方向 a1 到方向 a2 的圆弧（小于半圈）"""
+    x1, y1 = pol(cx, cy, r, a1)
+    x2, y2 = pol(cx, cy, r, a2)
+    return f"<path class='{cls}' d='M {f(x1)} {f(y1)} A {f(r)} {f(r)} 0 0 {1 if a2 > a1 else 0} {f(x2)} {f(y2)}'/>"
+
+
+def at(x, y, s_, cls='t-ink2', anchor='middle'):
+    return f"<text class='{cls}' x='{f(x)}' y='{f(y)}' text-anchor='{anchor}'>{s_}</text>"
+
+
+def right_angle(bx, by, dx, dy, s=10):
+    """直角标记：顶点 (bx, by)，两条边朝 (dx, 0) 与 (0, dy) 方向"""
+    return f"<path class='fs-rot' d='M {f(bx + dx * s)} {f(by)} L {f(bx + dx * s)} {f(by + dy * s)} L {f(bx)} {f(by + dy * s)}'/>"
+
+
+def cross_axes(ox, oy, xl, xr, yt, yb):
+    """过 (ox, oy) 的两条带箭头坐标轴"""
+    return (f"<line class='fs-ax' x1='{f(xl)}' y1='{f(oy)}' x2='{f(xr - 8)}' y2='{f(oy)}'/>"
+            f"<polygon class='fs-arr' points='{f(xr)},{f(oy)} {f(xr - 12)},{f(oy - 5.5)} {f(xr - 12)},{f(oy + 5.5)}'/>"
+            f"<line class='fs-ax' x1='{f(ox)}' y1='{f(yb)}' x2='{f(ox)}' y2='{f(yt + 10)}'/>"
+            f"<polygon class='fs-arr' points='{f(ox)},{f(yt)} {f(ox - 5.5)},{f(yt + 12)} {f(ox + 5.5)},{f(yt + 12)}'/>")
+
+
+def ptitle(s, top):
+    return f"<text class='t-main' x='8' y='{top + 17}'>{s}</text>"
+
+
+sin, cos, tan = math.sin, math.cos, math.tan
+
+
+# ---------------- 第 23 讲：图象与性质 ----------------
+
+def l23_odd_even():
+    ph, h = 164, 46
+    out = []
+    # 上：sin x
+    p = Panel(-2.2 * PI, 2.2 * PI, h, 96, top=0)
+    a = 2 * PI / 3
+    out += [ptitle('y = sin x（奇函数）：关于原点对称', 0), p.axes(bottom=4, opos='ul'),
+            p.hline(-a - 0.35, a + 0.35, 0) if False else f"<line class='fs-dash' x1='{f(p.X(-a - 0.35))}' y1='{f(p.Y(-sin(a) * (a + 0.35) / a))}' x2='{f(p.X(a + 0.35))}' y2='{f(p.Y(sin(a) * (a + 0.35) / a))}'/>",
+            p.curve(sin, -2 * PI, 2 * PI, 'fs-main'), p.dot(a, sin(a)), p.dot(-a, -sin(a)),
+            p.txt(a, sin(a), 'P', dx=8, dy=-6), p.txt(-a, -sin(a), 'P′', anchor='end', dx=-8, dy=16),
+            p.xt(-2 * PI, '−2π'), p.xt(-PI, '−π'), p.xt(PI, 'π'), p.xt(2 * PI, '2π'), p.yt(1, '1'), p.yt(-1, '−1')]
+    # 下：cos x
+    q = Panel(-2.2 * PI, 2.2 * PI, h, 96 + ph, top=ph)
+    b = PI / 3
+    out += [ptitle('y = cos x（偶函数）：关于 y 轴对称', ph), q.axes(bottom=4),
+            q.hline(-b, b, cos(b)), q.curve(cos, -2 * PI, 2 * PI, 'fs-alt'), q.dot(b, cos(b)), q.dot(-b, cos(b)),
+            q.txt(b, cos(b), 'Q', 't-alt', dx=7, dy=-8), q.txt(-b, cos(b), 'Q′', 't-alt', anchor='end', dx=-7, dy=-8),
+            q.xt(-2 * PI, '−2π'), q.xt(-PI, '−π'), q.xt(PI, 'π'), q.xt(2 * PI, '2π'), q.yt(1, '1'), q.yt(-1, '−1')]
+    return {'id': 'odd-even', 'where': 'concepts',
+            'title': '上：sin x 的图象关于原点对称，是奇函数，sin(−x) = −sin x；下：cos x 的图象关于 y 轴对称，是偶函数，cos(−x) = cos x',
+            'svg': svg(2 * ph, ''.join(out))}
+
+
+def l23_five_points():
+    p = Panel(-0.4 * PI, 2.4 * PI, 60, 92, ytop=1.3)
+    pts = [(0, 0, '① (0, 0)', 'end', -8, -8), (PI / 2, 1, '② (π/2, 1)', 'middle', 0, -10), (PI, 0, '③ (π, 0)', 'middle', 0, -10),
+           (3 * PI / 2, -1, '④ (3π/2, −1)', 'middle', 0, 24), (2 * PI, 0, '⑤ (2π, 0)', 'end', -7, -8)]
+    out = [p.axes(bottom=4), p.drop(PI / 2, 1), p.drop(3 * PI / 2, -1), p.curve(sin, 0, 2 * PI, 'fs-main')]
+    for x, y, lab, anc, dx, dy in pts:
+        out += [p.dot(x, y), p.txt(x, y, lab, 't-main', anc, dx, dy)]
+    out += [p.txt(1.9 * PI, 1.35, 'y = sin x', 't-main'), p.xt(PI / 2, 'π/2'), p.xt(PI, 'π'), p.xt(3 * PI / 2, '3π/2'), p.xt(2 * PI, '2π'),
+            p.yt(1, '1'), p.yt(-1, '−1')]
+    return {'id': 'five-points', 'where': 'concepts',
+            'title': '五点法：y = sin x 在 [0, 2π] 上依次经过 (0, 0)、(π/2, 1)、(π, 0)、(3π/2, −1)、(2π, 0)，函数值依次是 0、1、0、−1、0，把这五个点光滑地连起来就是一段正弦曲线',
+            'svg': svg(186, ''.join(out))}
+
+
+def l23_period():
+    p = Panel(-0.3 * PI, 2.3 * PI, 44, 90)
+    out = [legend([('fs-main', 't-main', 'y = sin x'), ('fs-alt', 't-alt', 'y = sin 2x（ω = 2）')]), p.axes(bottom=4),
+           p.curve(sin, 0, 2 * PI, 'fs-main'), p.curve(lambda x: sin(2 * x), 0, 2 * PI, 'fs-alt'),
+           bracket(p.X(0), p.X(PI), p.oy + 36, 'fs-alt'), bracket(p.X(0), p.X(2 * PI), p.oy + 66, 'fs-main'),
+           f"<text class='t-alt' x='{f(p.X(PI / 2))}' y='{f(p.oy + 52)}' text-anchor='middle'>T = π</text>",
+           f"<text class='t-main' x='{f(p.X(PI))}' y='{f(p.oy + 82)}' text-anchor='middle'>T = 2π</text>",
+           p.xt(PI / 2, 'π/2'), p.xt(PI, 'π'), p.xt(3 * PI / 2, '3π/2'), p.xt(2 * PI, '2π'), p.yt(1, '1'), p.yt(-1, '−1')]
+    return {'id': 'period', 'where': 'formulas:1',
+            'title': '周期就是一个完整波形的长度：y = sin x 每隔 2π 重复一次，T = 2π；y = sin 2x 每隔 π 就重复一次，T = 2π/ω = π，ω 越大周期越短',
+            'svg': svg(184, ''.join(out))}
+
+
+def l23_sin_monotone():
+    p = Panel(-1.25 * PI, 2.25 * PI, 50, 96)
+    out = [legend([('fs-main', 't-main', '递增（从左下到右上）'), ('fs-alt', 't-alt', '递减（从左上到右下）')]), p.axes(bottom=4, opos='ul'),
+           p.curve(sin, -PI / 2, PI / 2, 'fs-main'), p.curve(sin, 3 * PI / 2, 2 * PI, 'fs-main'),
+           p.curve(sin, PI / 2, 3 * PI / 2, 'fs-alt'), p.curve(sin, -PI, -PI / 2, 'fs-alt'),
+           p.drop(-PI / 2, -1), p.drop(PI / 2, 1), p.drop(3 * PI / 2, -1),
+           p.dot(PI / 2, 1), p.dot(-PI / 2, -1), p.dot(3 * PI / 2, -1),
+           p.txt(-0.8, 1.12, '递增', 't-main'), p.txt(PI, -1.3, '递减', 't-alt'),
+           p.xt(-PI, '−π'), p.xt(-PI / 2, '−π/2'), p.xt(PI / 2, 'π/2'), p.xt(PI, 'π'), p.xt(3 * PI / 2, '3π/2'), p.xt(2 * PI, '2π'),
+           p.yt(1, '1'), p.yt(-1, '−1')]
+    return {'id': 'sin-monotone', 'where': 'formulas:2',
+            'title': 'y = sin x 的单调性：在 [−π/2, π/2]（以及每个整体加 2kπ 的区间）上递增，在 [π/2, 3π/2] 上递减；递增与递减总在波峰（x = π/2 + 2kπ）和波谷（x = −π/2 + 2kπ）处交替',
+            'svg': svg(176, ''.join(out))}
+
+
+def l23_tan_branch():
+    p = Panel(-1.35 * PI, 1.35 * PI, 17, 118, ytop=4.9)
+    top, bot = p.Y(4.9), p.Y(-4.9)
+    out = [f"<text class='t-main' x='8' y='17'>y = tan x</text>", "<text class='t-ink2' x='100' y='17'>渐近线 x = π/2 + kπ（虚线，取不到）</text>", p.axes(bottom=4, xlab=False, olab=False),
+           p.vline(-PI / 2, 4.9, 6 / p.sy), p.vline(PI / 2, 4.9, 6 / p.sy),
+           p.vline(-PI / 2, -28 / p.sy, -4.9), p.vline(PI / 2, -28 / p.sy, -4.9),
+           p.curve(tan, -1.33 * PI, -PI / 2 - 0.03, 'fs-main', ymax=4.6), p.curve(tan, -PI / 2 + 0.03, PI / 2 - 0.03, 'fs-main', ymax=4.6),
+           p.curve(tan, PI / 2 + 0.03, 1.33 * PI, 'fs-main', ymax=4.6),
+           p.dot(PI / 4, 1), p.drop(PI / 4, 1), p.hline(0, PI / 4, 1),
+           f"<line class='fs-dash' x1='{f(p.X(-PI / 2))}' y1='{f(bot)}' x2='{f(p.X(-PI / 2))}' y2='{f(p.oy + 96)}'/>",
+           f"<line class='fs-dash' x1='{f(p.X(PI / 2))}' y1='{f(bot)}' x2='{f(p.X(PI / 2))}' y2='{f(p.oy + 96)}'/>",
+           bracket(p.X(-PI / 2), p.X(PI / 2), p.oy + 96, 'fs-main'),
+           f"<text class='t-main' x='{f(p.ox)}' y='{f(p.oy + 113)}' text-anchor='middle'>相邻两条渐近线之间：T = π</text>",
+           p.xt(-PI, '−π'), p.xt(-PI / 2, '−π/2'), p.xt(PI / 2, 'π/2'), p.xt(PI, 'π'), p.yt(1, '1'), p.yt(-1, '−1')]
+    return {'id': 'tan-branch', 'where': 'formulas:2',
+            'title': 'y = tan x 的图象被直线 x = π/2 + kπ 隔成一段一段的分支：每个分支都是递增的，相邻两条渐近线之间正好一个周期 T = π，分支两端（虚线处）取不到',
+            'svg': svg(240, ''.join(out))}
+
+
+def l23_sin_extreme():
+    p = Panel(-0.3 * PI, 2.3 * PI, 32, 104, ytop=2.25)
+    out = [legend([('fs-main', 't-main', 'y = sin x'), ('fs-alt', 't-alt', 'y = −2 sin x')]), p.axes(bottom=4),
+           p.hline(0, 2 * PI, 1), p.hline(0, 2 * PI, -1),
+           p.curve(sin, 0, 2 * PI, 'fs-main'), p.curve(lambda x: -2 * sin(x), 0, 2 * PI, 'fs-alt'),
+           p.dot(PI / 2, 1), p.dot(3 * PI / 2, -1), p.dot(3 * PI / 2, 2), p.dot(PI / 2, -2),
+           p.txt(PI / 2, 1, '最大值 1', anchor='end', dx=-8, dy=-8), p.txt(3 * PI / 2, -1, '最小值 −1', anchor='end', dx=-8, dy=18),
+           p.txt(3 * PI / 2, 2, '最大值 2', 't-alt', dy=-9), p.txt(PI / 2, -2, '最小值 −2', 't-alt', dy=24),
+           p.xt(PI / 2, 'π/2'), p.xt(PI, 'π'), p.xt(3 * PI / 2, '3π/2'), p.xt(2 * PI, '2π'), p.yt(1, '1'), p.yt(-1, '−1'), p.yt(2, '2'), p.yt(-2, '−2')]
+    return {'id': 'sin-extreme', 'where': 'formulas:3',
+            'title': '最值在波峰、波谷处取到：y = sin x 在 x = π/2 取最大值 1，在 x = 3π/2 取最小值 −1；乘 −2 后图象上下翻转并拉长 2 倍，y = −2 sin x 的最大值 2 在 x = 3π/2（sin x = −1 处）取到',
+            'svg': svg(200, ''.join(out))}
+
+
+def l23_symmetry():
+    ph, h = 166, 46
+    out = []
+    p = Panel(-1.2 * PI, 2.2 * PI, h, 98, top=0)
+    out += [ptitle('y = sin x：对称轴 x = π/2 + kπ（过波峰、波谷）', 0), p.axes(bottom=4, opos='ul'),
+            p.drop(-PI / 2, -1), p.drop(PI / 2, 1), p.drop(3 * PI / 2, -1), p.curve(sin, -1.2 * PI, 2.2 * PI, 'fs-main')]
+    for x in (-PI, 0, PI, 2 * PI):
+        out.append(p.dot(x, 0))
+    out += [p.txt(PI, 0, '对称中心 (kπ, 0)', anchor='start', dx=7, dy=-9),
+            p.xt(-PI, '−π'), p.xt(PI, 'π'), p.xt(2 * PI, '2π'), p.yt(1, '1'), p.yt(-1, '−1')]
+    q = Panel(-1.2 * PI, 2.2 * PI, h, 98 + ph, top=ph)
+    out += [ptitle('y = cos x：对称轴 x = kπ（过波峰、波谷）', ph), q.axes(bottom=4),
+            q.drop(-PI, 1), q.drop(PI, -1), q.curve(cos, -1.2 * PI, 2.2 * PI, 'fs-alt')]
+    for x in (-PI / 2, PI / 2, 3 * PI / 2):
+        out.append(q.dot(x, 0))
+    out += [q.txt(PI / 2, 0, '对称中心 (π/2 + kπ, 0)', 't-alt', anchor='start', dx=7, dy=-9),
+            q.xt(-PI, '−π'), q.xt(-PI / 2, '−π/2'), q.xt(PI / 2, 'π/2'), q.xt(PI, 'π'), q.yt(1, '1', -12), q.yt(-1, '−1')]
+    return {'id': 'symmetry', 'where': 'formulas:4',
+            'title': '上：y = sin x 的对称轴是过波峰、波谷的竖直线 x = π/2 + kπ，对称中心是它与 x 轴的交点 (kπ, 0)；下：y = cos x 正相反，对称轴是 x = kπ，对称中心是 (π/2 + kπ, 0)',
+            'svg': svg(2 * ph, ''.join(out))}
+
+
+# ---------------- 第 24 讲：y = A sin(ωx + φ) ----------------
+
+def l24_shift_vs_scale():
+    p = Panel(-0.55 * PI, 0.75 * PI, 40, 112)
+    g = lambda x: sin(2 * x + PI / 3)
+    gh = lambda x: sin(2 * x + 2 * PI / 3)
+    out = [legend([('fs-main', 't-main', 'y = sin 2x'), ('fs-alt', 't-alt', 'y = sin(2x + π/3)'), ('fs-ghost', 't-ink2', 'y = sin(2x + 2π/3)')]), p.axes(bottom=4),
+           p.curve(gh, -PI / 2, 0.72 * PI, 'fs-ghost'), p.curve(lambda x: sin(2 * x), 0, 0.72 * PI, 'fs-main'),
+           p.curve(g, -PI / 6, 0.72 * PI, 'fs-alt'),
+           p.dot(0, 0), p.dot(-PI / 6, 0), p.dot(-PI / 3, 0),
+           harrow(p.X(0), p.X(-PI / 6), p.oy + 40, 'fs-alt', 'fs-arr3'),
+           f"<text class='t-alt' x='{f((p.X(0) + p.X(-PI / 6)) / 2)}' y='{f(p.oy + 63)}' text-anchor='middle'>左移 π/6（正确）</text>",
+           harrow(p.X(0), p.X(-PI / 3), p.oy + 82, 'fs-ghost', 'fs-arr'),
+           f"<text class='t-ink2' x='{f((p.X(0) + p.X(-PI / 3)) / 2)}' y='{f(p.oy + 105)}' text-anchor='middle'>左移 π/3（错误）</text>",
+           p.xt(-PI / 3, '−π/3'), p.xt(-PI / 6, '−π/6'), p.xt(PI / 4, 'π/4'), p.xt(PI / 2, 'π/2'), p.yt(1, '1'), p.yt(-1, '−1')]
+    return {'id': 'shift-vs-scale', 'where': 'concepts',
+            'title': '先伸缩、后平移时平移量会变：y = sin 2x 左移 π/6 才得到 y = sin(2x + π/3)（因为 2x + π/3 = 2(x + π/6)）；如果左移 π/3，得到的是 sin(2x + 2π/3)，不是目标',
+            'svg': svg(226, ''.join(out))}
+
+
+def l24_amplitude():
+    p = Panel(-0.3 * PI, 2.3 * PI, 30, 100, ytop=2.25)
+    out = [legend([('fs-main', 't-main', 'y = sin x'), ('fs-alt', 't-alt', 'y = 2 sin x')]), p.axes(bottom=4),
+           p.hline(0, PI / 2, 1), p.hline(0, PI / 2, 2),
+           p.curve(sin, 0, 2 * PI, 'fs-main'), p.curve(lambda x: 2 * sin(x), 0, 2 * PI, 'fs-alt'),
+           p.dot(PI / 2, 1), p.dot(PI / 2, 2),
+           p.txt(PI / 2 + 0.12, 1.45, '纵坐标变为 2 倍', anchor='start'),
+           p.xt(PI / 2, 'π/2'), p.xt(PI, 'π'), p.xt(3 * PI / 2, '3π/2'), p.xt(2 * PI, '2π'), p.yt(1, '1'), p.yt(-1, '−1'), p.yt(2, '2'), p.yt(-2, '−2')]
+    return {'id': 'amplitude', 'where': 'formulas:1',
+            'title': '振幅变换 A：把 y = sin x 图象上每一点的纵坐标变为 2 倍（横坐标不变），得到 y = 2 sin x；波峰从 1 升到 2，A 就是波峰的高度',
+            'svg': svg(176, ''.join(out))}
+
+
+def l24_period_transform():
+    p = Panel(-0.3 * PI, 2.3 * PI, 36, 88, ytop=1.5)
+    out = [legend([('fs-main', 't-main', 'y = sin x'), ('fs-alt', 't-alt', 'y = sin 2x')]), p.axes(bottom=4),
+           p.drop(PI / 2, 1), p.drop(PI / 4, 1), p.curve(sin, 0, 2 * PI, 'fs-main'), p.curve(lambda x: sin(2 * x), 0, 2 * PI, 'fs-alt'),
+           p.dot(PI / 2, 1), p.dot(PI / 4, 1),
+           harrow(p.X(PI / 2), p.X(PI / 4), p.Y(1.2), 'fs-main', 'fs-arr4'),
+           p.txt(PI / 2 + 0.1, 1.5, '横坐标 × 1/2', anchor='start'),
+           p.xt(PI / 4, 'π/4'), p.xt(PI / 2, 'π/2'), p.xt(PI, 'π'), p.xt(3 * PI / 2, '3π/2'), p.xt(2 * PI, '2π'), p.yt(1, '1'), p.yt(-1, '−1')]
+    return {'id': 'period-transform', 'where': 'formulas:2',
+            'title': '周期变换 ω：把 y = sin x 图象上每一点的横坐标变为原来的 1/2（纵坐标不变），得到 y = sin 2x；第一个波峰从 x = π/2 提前到 π/4，周期变为 2π/ω = π',
+            'svg': svg(150, ''.join(out))}
+
+
+def l24_phase_shift():
+    p = Panel(-0.75 * PI, 1.9 * PI, 36, 92, ytop=0.95)
+    out = [legend([('fs-main', 't-main', 'y = sin x'), ('fs-alt', 't-alt', 'y = sin(x − π/3)')]), p.axes(bottom=4, olab=False),
+           p.drop(PI / 2, 1), p.drop(5 * PI / 6, 1), p.curve(sin, -0.75 * PI, 1.9 * PI, 'fs-main'),
+           p.curve(lambda x: sin(x - PI / 3), -0.5 * PI, 1.9 * PI, 'fs-alt'),
+           p.dot(PI / 2, 1), p.dot(5 * PI / 6, 1),
+           harrow(p.X(PI / 2), p.X(5 * PI / 6), p.Y(1.2), 'fs-alt', 'fs-arr3'),
+           p.txt(PI / 2, 1.5, '右移 π/3', 't-alt', anchor='start', dx=8),
+           harrow(p.X(PI / 2), p.X(PI / 6), p.Y(1.55), 'fs-dash', 'fs-arr'),
+           p.txt(PI / 2, 1.9, '左移 π/3 → sin(x + π/3)', 't-ink2', anchor='end', dx=-8),
+           p.xt(PI / 2, 'π/2'), p.xt(5 * PI / 6, '5π/6'), p.xt(2 * PI, '2π'),
+           p.yt(1, '1'), p.yt(-1, '−1')]
+    return {'id': 'phase-shift', 'where': 'formulas:3',
+            'title': '相位变换 φ：y = sin(x − π/3) 是把 y = sin x 向右平移 π/3（x → x − π/3）；y = sin(x + π/3) 则是向左平移 π/3（x → x + π/3），图象形状不变',
+            'svg': svg(158, ''.join(out))}
+
+
+def l24_three_params():
+    p = Panel(-0.25 * PI, 1.45 * PI, 32, 112, ytop=2.0)
+    fn = lambda x: 2 * sin(2 * x - PI / 3)
+    x0, T = PI / 6, PI
+    by = p.Y(2) - 22
+    out = [p.axes(bottom=4),
+           p.curve(fn, -0.22 * PI, x0, 'fs-ghost'), p.curve(fn, x0 + T, 1.42 * PI, 'fs-ghost'),
+           p.vline(x0, 0, 2 + 22 / p.sy), p.vline(x0 + T, 0, 2 + 22 / p.sy),
+           p.drop(x0 + T / 4, 2), p.drop(x0 + T / 2, 0), p.drop(x0 + 3 * T / 4, -2),
+           bracket(p.X(x0), p.X(x0 + T), by, 'fs-main'),
+           f"<text class='t-main' x='{f(p.X(x0 + T / 2))}' y='{f(by - 9)}' text-anchor='middle'>周期 T = 2π/ω = π</text>",
+           f"<text class='t-main' x='8' y='17'>y = 2 sin(2x − π/3)</text>",
+           p.curve(fn, x0, x0 + T, 'fs-main')]
+    for x, y in ((x0, 0), (x0 + T / 4, 2), (x0 + T / 2, 0), (x0 + 3 * T / 4, -2), (x0 + T, 0)):
+        out.append(p.dot(x, y))
+    out += [p.txt(x0, 0, '起点', anchor='end', dx=-7, dy=-9),
+            p.txt(x0 + T / 4, 2, '最大值 A = 2', anchor='start', dx=8, dy=-7),
+            p.txt(x0 + 3 * T / 4, -2, '最小值 −2', dy=24),
+            p.xt(x0, 'π/6'), p.xt(x0 + T / 4, '5π/12'), p.xt(x0 + T / 2, '2π/3'), p.xt(x0 + 3 * T / 4, '11π/12'), p.xt(x0 + T, '7π/6'),
+            p.yt(2, '2'), p.yt(-2, '−2')]
+    return {'id': 'three-params', 'where': 'formulas:4',
+            'title': 'y = A sin(ωx + φ) 的三个参数：A = 2 是波峰的高度（振幅），T = 2π/ω = π 是一个完整波形的长度（周期），起点 x₀ = −φ/ω = π/6 是上升段与 x 轴的交点（这里 φ = −π/3）',
+            'svg': svg(204, ''.join(out))}
+
+
+# ---------------- 第 21 讲：三角函数的概念 ----------------
+
+def l21_special_triangles():
+    o = []
+    # 左：含 30° 角的三角尺，三边 1、√3、2
+    u = 86.6
+    B = (44, 182.0)
+    C = (44 + u * math.sqrt(3), 182.0)
+    A = (44, 182 - u)
+    o += [f"<polygon class='fs-tri' points='{f(A[0])},{f(A[1])} {f(B[0])},{f(B[1])} {f(C[0])},{f(C[1])}'/>",
+          f"<path class='fs-main' d='M {f(A[0])} {f(A[1])} L {f(B[0])} {f(B[1])} L {f(C[0])} {f(C[1])} Z'/>", right_angle(B[0], B[1], 1, -1),
+          arc(C[0], C[1], 26, 180, 210), arc(A[0], A[1], 26, 30, 90)]
+    lx, ly = pol(C[0], C[1], 48, 196)
+    o += [at(lx, ly + 5, '30°', 't-main')]
+    lx, ly = pol(A[0], A[1], 44, 62)
+    o += [at(lx, ly + 5, '60°', 't-main'),
+          at(A[0] - 10, (A[1] + B[1]) / 2 + 5, '1', anchor='end'), at((B[0] + C[0]) / 2, B[1] + 24, '√3'),
+          at((A[0] + C[0]) / 2 + 16, (A[1] + C[1]) / 2 - 6, '2')]
+    # 右：等腰直角三角尺，三边 1、1、√2
+    B = (236, 182.0)
+    C = (366, 182.0)
+    A = (236, 52.0)
+    o += [f"<polygon class='fs-tri' points='{f(A[0])},{f(A[1])} {f(B[0])},{f(B[1])} {f(C[0])},{f(C[1])}'/>",
+          f"<path class='fs-main' d='M {f(A[0])} {f(A[1])} L {f(B[0])} {f(B[1])} L {f(C[0])} {f(C[1])} Z'/>", right_angle(B[0], B[1], 1, -1),
+          arc(C[0], C[1], 26, 180, 225), arc(A[0], A[1], 26, 45, 90)]
+    lx, ly = pol(C[0], C[1], 50, 202)
+    o += [at(lx, ly + 5, '45°', 't-main')]
+    lx, ly = pol(A[0], A[1], 48, 70)
+    o += [at(lx, ly + 5, '45°', 't-main'),
+          at(A[0] - 10, (A[1] + B[1]) / 2 + 5, '1', anchor='end'), at((B[0] + C[0]) / 2, B[1] + 24, '1'),
+          at((A[0] + C[0]) / 2 + 14, (A[1] + C[1]) / 2 - 8, '√2')]
+    return {'id': 'special-triangles', 'where': 'concepts',
+            'title': '特殊值表来自两把三角尺：含 30° 角的三边比是 1 : √3 : 2，等腰直角的三边比是 1 : 1 : √2。sin 30° = 对边 ÷ 斜边 = 1/2，cos 30° = 邻边 ÷ 斜边 = √3/2，tan 30° = 对边 ÷ 邻边 = 1/√3 = √3/3，都从左图读出来；45° 的三个值从右图读',
+            'svg': svg(226, ''.join(o), 400)}
+
+
+def l21_right_triangle_def():
+    O = (60.0, 250.0)
+    u = 44
+    P = (O[0] + 4 * u, O[1] - 3 * u)
+    M = (P[0], O[1])
+    o = [cross_axes(O[0], O[1], 24, 388, 80, 276), at(380, 272, 'x'), at(O[0] + 8, 92, 'y'),
+         f"<line class='fs-dash' x1='{f(P[0])}' y1='{f(P[1])}' x2='{f(M[0])}' y2='{f(M[1])}'/>",
+         f"<line class='fs-main' x1='{f(O[0])}' y1='{f(O[1])}' x2='{f(P[0])}' y2='{f(P[1])}'/>", right_angle(M[0], M[1], -1, -1),
+         arc(O[0], O[1], 36, 0, -36.87), f"<circle class='fs-dot' cx='{f(P[0])}' cy='{f(P[1])}' r='4'/>"]
+    lx, ly = pol(O[0], O[1], 52, -18)
+    o += [at(lx, ly + 5, 'α', 't-main'),
+          at((O[0] + P[0]) / 2 - 12, (O[1] + P[1]) / 2 - 10, 'r = √(x² + y²) = 5', anchor='end'),
+          at((O[0] + M[0]) / 2, O[1] + 22, 'x = 4'), at(M[0] + 10, (P[1] + M[1]) / 2 + 5, 'y = 3', anchor='start'),
+          at(P[0] + 10, P[1] - 10, 'P(x, y) = (4, 3)', anchor='start'), at(O[0] - 8, O[1] + 20, 'O', anchor='end'),
+          at(M[0], O[1] + 22, 'M')]
+    return {'id': 'right-triangle-def', 'where': 'formulas:1',
+            'title': '定义就是直角三角形里的比值：角 α 终边上取一点 P(x, y)，r = √(x² + y²)。图中 P(4, 3)，r = 5，所以 sin α = y/r = 3/5，cos α = x/r = 4/5，tan α = y/x = 3/4，和初中的「对边比斜边、邻边比斜边、对边比邻边」是一回事',
+            'svg': svg(212, ''.join(o), 400, 80)}
+
+
+def l21_unit_circle_def():
+    cx, cy, R, a = 170.0, 168.0, 100.0, 50.0
+    px, py = pol(cx, cy, R, -a)
+    ex, ey = pol(cx, cy, R + 16, -a)
+    o = [cross_axes(cx, cy, 30, 388, 40, 292), at(380, cy + 20, 'x'), at(cx + 8, 52, 'y'),
+         f"<circle class='fs-cir' cx='{f(cx)}' cy='{f(cy)}' r='{f(R)}'/>",
+         f"<line class='fs-dash' x1='{f(px)}' y1='{f(py)}' x2='{f(px)}' y2='{f(cy)}'/>",
+         f"<line class='fs-dash' x1='{f(px)}' y1='{f(py)}' x2='{f(cx)}' y2='{f(py)}'/>",
+         f"<line class='fs-main' x1='{f(cx)}' y1='{f(cy)}' x2='{f(ex)}' y2='{f(ey)}'/>",
+         f"<circle class='fs-dot' cx='{f(cx)}' cy='{f(cy)}' r='3'/><circle class='fs-dot' cx='{f(px)}' cy='{f(py)}' r='4'/>",
+         arc(cx, cy, 34, 0, -a)]
+    lx, ly = pol(cx, cy, 50, -a / 2)
+    o += [at(lx, ly + 5, 'α', 't-main'),
+          at(px + 12, py - 14, 'P(x, y)', anchor='start'), at(px + 12, py + 9, 'sin α = y', 't-main', 'start'),
+          at((cx + px) / 2, cy + 21, 'cos α = x', 't-main'), at(cx - 8, cy + 20, 'O', anchor='end'),
+          at(cx, cy + R + 20, '单位圆：r = 1', 't-dim')]
+    return {'id': 'unit-circle-def', 'where': 'formulas:2',
+            'title': '点 P 取在单位圆上时 r = 1，定义变成本质的记忆方式：sin α 就是 P 的纵坐标 y，cos α 就是 P 的横坐标 x，tan α = y/x。角 α 的终边转到哪里，P 就跟着走到哪里，三个值只由终边位置决定',
+            'svg': svg(274, ''.join(o), 400, 30)}
+
+
+def l21_quadrant_signs():
+    o = [cross_axes(200, 150, 20, 388, 22, 262), at(380, 170, 'x'), at(208, 34, 'y'),
+         at(212, 140, 'Ⅰ', 't-main', 'start'), at(188, 140, 'Ⅱ', 't-main', 'end'),
+         at(188, 172, 'Ⅲ', 't-main', 'end'), at(212, 172, 'Ⅳ', 't-main', 'start')]
+    for x, y1, y2, l1, l2 in ((300, 66, 88, 'x > 0，y > 0', 'sin、cos、tan 全正'), (100, 66, 88, 'x < 0，y > 0', '只有 sin 为正'),
+                              (100, 222, 244, 'x < 0，y < 0', '只有 tan 为正'), (300, 222, 244, 'x > 0，y < 0', '只有 cos 为正')):
+        o += [at(x, y1, l1, 't-dim'), at(x, y2, l2, 't-main')]
+    o += [at(200, 286, '一全正、二正弦、三正切、四余弦', 't-main')]
+    return {'id': 'quadrant-signs', 'where': 'formulas:4',
+            'title': '符号看终边所在的象限：一全正、二正弦、三正切、四余弦。原因是 x、y 的正负——第一象限 x > 0、y > 0，三个比值全正；第二象限 y > 0、x < 0，只有 y/r（正弦）为正；第三象限 x < 0、y < 0，只有 y/x（正切）为正；第四象限 x > 0、y < 0，只有 x/r（余弦）为正',
+            'svg': svg(290, ''.join(o), 400, 14)}
+
+
+FIGS = {
+    21: [l21_special_triangles, l21_right_triangle_def, l21_unit_circle_def, l21_quadrant_signs],
+    23: [l23_odd_even, l23_five_points, l23_period, l23_sin_monotone, l23_tan_branch, l23_sin_extreme, l23_symmetry],
+    24: [l24_shift_vs_scale, l24_amplitude, l24_period_transform, l24_phase_shift, l24_three_params],
+}
+
+
+def apply(n):
+    p = ROOT / 'src' / 'data' / 'lessons' / f'{n}.json'
+    data = json.loads(p.read_text(encoding='utf-8'))
+    keep = json.loads(json.dumps(data, ensure_ascii=False))
+    figs = [fn() for fn in FIGS[n]]
+    assert len({fg['id'] for fg in figs}) == len(figs)
+    for fml in data['formulas']:
+        fml.pop('fig', None)
+    data['figures'] = figs
+    text = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+    assert json.loads(text) == data
+    # 除 figures / fig 以外必须与原文件完全一致
+    keep.pop('figures', None)
+    for fml in keep['formulas']:
+        fml.pop('fig', None)
+    chk = json.loads(json.dumps(data, ensure_ascii=False))
+    chk.pop('figures')
+    assert chk == keep, '讲义其它内容被改动'
+    p.write_text(text, encoding='utf-8')
+    print(f'第 {n} 讲：插图 {len(figs)} 张 →', ', '.join(f"{fg['id']}@{fg['where']}" for fg in figs))
+
+
+if __name__ == '__main__':
+    for a in sys.argv[1:]:
+        apply(int(a))
