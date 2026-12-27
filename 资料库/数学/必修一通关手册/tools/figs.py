@@ -522,7 +522,34 @@ def l17_power_symmetry():
             'svg': svg(358, ''.join(o))}
 
 
+# ---------------- 第 16 讲：函数的奇偶性 ----------------
+
+def l16_parity_graphs():
+    """上：偶函数关于 y 轴对称；下：奇函数关于原点对称"""
+    ph = 150
+    out = []
+    p = Panel(-1.6, 1.6, 60, 124)
+    a = 1.1
+    f = lambda x: 0.5 * x * x
+    out += [ptitle('偶函数：f(−a) = f(a)，图象关于 y 轴对称', 0), p.axes(bottom=4), p.hline(-a, a, f(a)),
+            p.curve(f, -1.6, 1.6, 'fs-main'), p.dot(a, f(a)), p.dot(-a, f(a)),
+            p.txt(a, f(a), '(a, f(a))', anchor='start', dx=8, dy=20), p.txt(-a, f(a), '(−a, f(a))', anchor='end', dx=-8, dy=20),
+            p.xt(-a, '−a'), p.xt(a, 'a'), p.yt(1, '1')]
+    q = Panel(-1.6, 1.6, 60, 124 + ph, top=ph)
+    b = 1.0
+    g = lambda x: 0.2 * x ** 3
+    out += [ptitle('奇函数：f(−a) = −f(a)，图象关于原点对称', ph), q.axes(bottom=4),
+            f"<line class='fs-dash' x1='{f(q.X(-1.45))}' y1='{f(q.Y(g(-1.45)))}' x2='{f(q.X(1.45))}' y2='{f(q.Y(g(1.45)))}'/>",
+            q.curve(g, -1.6, 1.6, 'fs-main'), q.dot(b, g(b)), q.dot(-b, -g(b)),
+            q.txt(b, g(b), '(a, f(a))', anchor='start', dx=8, dy=24), q.txt(-b, -g(b), '(−a, −f(a))', anchor='end', dx=-8, dy=-20),
+            q.xt(-b, '−a'), q.xt(b, 'a'), q.yt(1, '1'), q.yt(-1, '−1')]
+    return {'id': 'parity-graphs', 'where': 'formulas:2',
+            'title': '上：偶函数图象上，点 (a, f(a)) 与 (−a, f(a)) 关于 y 轴对称，所以 f(−a) = f(a)；下：奇函数图象上，点 (a, f(a)) 与 (−a, −f(a)) 关于原点对称，所以 f(−a) = −f(a)。反过来，图象关于 y 轴对称的函数一定是偶函数，关于原点对称的一定是奇函数',
+            'svg': svg(2 * ph + 44, ''.join(out))}
+
+
 FIGS = {
+    16: [l16_parity_graphs],
     17: [l17_power_quadrant, l17_power_symmetry],
     21: [l21_special_triangles, l21_right_triangle_def, l21_unit_circle_def, l21_quadrant_signs],
     23: [l23_odd_even, l23_five_points, l23_period, l23_sin_monotone, l23_tan_branch, l23_sin_extreme, l23_symmetry],
