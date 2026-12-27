@@ -390,6 +390,9 @@ body.nav-closed #menu { left: 14px; }
 .fig .sz13 { font-size: 13px; }
 .fig .sb { font-size: 12px; }
 .fig .ss { font-size: 10px; }
+.fig .fs-thick { stroke: var(--chc); stroke-width: 5; fill: none; stroke-linecap: round; }
+.fig .fs-dot-m { fill: var(--chc); stroke: none; }
+.fig .fs-dot-h { fill: var(--panel-2); stroke: var(--chc); stroke-width: 2; }
 
 /* 上下页 */
 .pager { display: flex; gap: 10px; margin-top: 34px; }

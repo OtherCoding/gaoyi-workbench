@@ -844,7 +844,155 @@ def l12_change_base():
             'svg': svg(238, ''.join(out))}
 
 
+# ---------------- 第 13 讲：函数的概念和图象 ----------------
+
+def sarrow(x1, y1, x2, y2, lc, hc, s=9):
+    """直线箭头（像素坐标）"""
+    return qarrow(x1, y1, (x1 + x2) / 2, (y1 + y2) / 2, x2, y2, lc, hc, s)
+
+
+def numline(x1, x2, y):
+    """数轴：细线，右端带箭头"""
+    return (f"<line class='fs-ax' x1='{f(x1)}' y1='{f(y)}' x2='{f(x2 - 8)}' y2='{f(y)}'/>"
+            f"<polygon class='fs-arr' points='{f(x2)},{f(y)} {f(x2 - 10)},{f(y - 5)} {f(x2 - 10)},{f(y + 5)}'/>")
+
+
+def seg(x1, x2, y, left, right):
+    """数轴上的一段粗线；left / right：'f' 实心、'h' 空心、'a' 箭头（无穷）、'' 无端点"""
+    o = [f"<line class='fs-thick' x1='{f(x1 + (10 if left == 'a' else 0))}' y1='{f(y)}' x2='{f(x2 - (10 if right == 'a' else 0))}' y2='{f(y)}'/>"]
+    for x, kind, sgn in ((x1, left, 1), (x2, right, -1)):
+        if kind == 'f':
+            o.append(f"<circle class='fs-dot-m' cx='{f(x)}' cy='{f(y)}' r='5'/>")
+        elif kind == 'h':
+            o.append(f"<circle class='fs-dot-h' cx='{f(x)}' cy='{f(y)}' r='5'/>")
+        elif kind == 'a':
+            o.append(f"<polygon class='fs-arr4' points='{f(x)},{f(y)} {f(x - sgn * 11)},{f(y - 5.5)} {f(x - sgn * 11)},{f(y + 5.5)}'/>")
+    return ''.join(o)
+
+
+def l13_function_machine():
+    """f 是机器：x 是输入，f(x) 是输出"""
+    box = lambda x, y, w, h: f"<rect class='fs-box' x='{x}' y='{y}' width='{w}' height='{h}'/>"
+    out = [at(95, 26, '输入', 't-ink2'), at(390, 26, '输出', 't-ink2'),
+           box(190, 34, 100, 206), at(240, 132, 'f', 't-main t-big'), rich(240, 154, [('对应关系', '', 't-dim')], size=13)]
+    ins = [[('x', '', '')], [('2', '', '')], [('x + 1', '', '')]]
+    outs = [[('f', '', 't-main'), ('(x)', '', '')], [('f', '', 't-main'), ('(2)', '', '')], [('f', '', 't-main'), ('(x + 1)', '', '')]]
+    for yc, i_, o_ in zip((60, 123, 186), ins, outs):
+        out += [box(40, yc - 20, 110, 40), rich(95, yc + 6, i_, size=18), harrow(158, 182, yc, 'fs-main', 'fs-arr4'),
+                harrow(298, 322, yc, 'fs-main', 'fs-arr4'), box(330, yc - 20, 120, 40), rich(390, yc + 6, o_, size=18)]
+    out.append(rich(240, 264, [('f(2) 是把 2 代入；f(x + 1) 是把 x + 1 整体代入', '', 't-dim')]))
+    return {'id': 'function-machine', 'where': 'concepts',
+            'title': '把对应关系 f 想成一台机器：左边放进什么，右边就得到 f 作用在它上面的结果。放进 2 得到 f(2)，放进 x + 1 得到 f(x + 1)——括号里的式子要整体代入',
+            'svg': svg(278, ''.join(out))}
+
+
+def l13_function_mapping():
+    """任意 → 唯一：多对一可以，一对多不行"""
+    out = []
+    cya, ry, rx = 124, 76, 34
+    for x0, head, tc, arrows, b_elems, cap in (
+            (10, '✓ 是函数：多对一可以', 't-main', [(88, 88, 'fs-main'), (124, 124, 'fs-main'), (160, 124, 'fs-main')], ['2', '4', '6'], 'A 中每个 x 都有且只有一个 y 和它对应'),
+            (250, '✗ 不是函数：一对多', 't-alt', [(88, 88, 'fs-alt'), (88, 124, 'fs-alt'), (124, 160, 'fs-main')], ['2', '−2', '5'], 'x = 1 对应了两个值，所以不是函数')):
+        xa, xb = x0 + 50, x0 + 170
+        out += [rich(x0 + 4, 24, [(head, '', tc)], anchor='start', size=13),
+                f"<ellipse class='fs-cir' cx='{xa}' cy='{cya}' rx='{rx}' ry='{ry}'/>", f"<ellipse class='fs-cir' cx='{xb}' cy='{cya}' rx='{rx}' ry='{ry}'/>",
+                at(xa, 40, 'A', 't-ink2'), at(xb, 40, 'B', 't-ink2')]
+        for y, s_ in zip((88, 124, 160), ['1', '2', '3']):
+            out.append(at(xa, y + 7, s_, 't-big'))
+        for y, s_ in zip((88, 124, 160), b_elems):
+            out.append(at(xb, y + 7, s_, 't-big'))
+        for y1, y2, lc in arrows:
+            ea = xa + rx * math.sqrt(1 - ((y1 - cya) / ry) ** 2) + 4          # 从 A 的边界出发
+            eb = xb - rx * math.sqrt(1 - ((y2 - cya) / ry) ** 2) - 4          # 到 B 的边界为止
+            out.append(sarrow(ea, y1, eb, y2, lc, 'fs-arr4' if lc == 'fs-main' else 'fs-arr3', s=8))
+        out.append(rich(x0 + 110, 224, [(cap, '', 't-dim')]))
+    return {'id': 'function-mapping', 'where': 'formulas:1',
+            'title': '左：集合 A 中的每个 x 都有且只有一个 y 和它对应，是函数（几个 x 对应同一个 y 也可以，B 中可以有元素用不到）；右：x = 1 对应了两个值，是一对多，不是函数',
+            'svg': svg(238, ''.join(out))}
+
+
+def l13_interval_lines():
+    """六种区间在数轴上的画法"""
+    ax1, ax2, a, b = 150, 466, 232, 410
+    rows = [('[a, b]', 'a ≤ x ≤ b', 'f', 'f', a, b), ('(a, b)', 'a < x < b', 'h', 'h', a, b),
+            ('[a, b)', 'a ≤ x < b', 'f', 'h', a, b), ('(a, b]', 'a < x ≤ b', 'h', 'f', a, b),
+            ('[a, +∞)', 'x ≥ a', 'f', 'a', a, ax2), ('(−∞, b)', 'x < b', 'a', 'h', ax1, b)]
+    out = [rich(8, 22, [('实心点：包含端点；空心点：不包含端点；粗线：x 的范围', '', 't-main')], anchor='start')]
+    for i, (iv, ineq, l, r, p, q) in enumerate(rows):
+        yc = 58 + i * 44
+        out += [rich(12, yc + 5, [(iv, '', 't-ink2')], anchor='start', size=18), rich(12, yc + 23, [(ineq, '', 't-dim')], anchor='start', size=13),
+                numline(ax1, ax2, yc), seg(p, q, yc, l, r)]
+        for x, lab in ((a, 'a'), (b, 'b')):
+            if x in (p, q):
+                out.append(at(x, yc + 22, lab, 't-dim'))
+    return {'id': 'interval-lines', 'where': 'formulas:2',
+            'title': '区间在数轴上的样子：包含端点画实心点，不包含端点画空心点，粗线表示 x 能取到的范围。无穷的一端画箭头，并且永远用小括号',
+            'svg': svg(312, ''.join(out))}
+
+
+def l13_domain_lines():
+    """求定义域：把每个限制画在数轴上，再取交集"""
+    ax1, ax2, m, n = 150, 466, 200, 330
+    out = [ptitle('例：f(x) = √(x + 2) + 1/(x − 1) 的定义域', 0)]
+    rows = [('被开方数 ≥ 0', 'x + 2 ≥ 0', 't-ink2', [seg(m, ax2, 60, 'f', 'a')]),
+            ('分母 ≠ 0', 'x − 1 ≠ 0', 't-ink2', [seg(ax1, n, 108, '', 'h'), seg(n, ax2, 108, 'h', 'a')]),
+            ('取交集', '两行都满足', 't-main', [seg(m, n, 156, 'f', 'h'), seg(n, ax2, 156, 'h', 'a')])]
+    for i, (lab, sub, tc, parts) in enumerate(rows):
+        yc = 60 + i * 48
+        out += [rich(12, yc - 2, [(lab, '', tc)], anchor='start'), rich(12, yc + 16, [(sub, '', 't-dim')], anchor='start', size=13),
+                numline(ax1, ax2, yc)] + parts + [at(m, yc + 22, '−2', 't-dim'), at(n, yc + 22, '1', 't-dim')]
+    out.append(rich(240, 208, [('x ≥ −2 且 x ≠ 1，所以定义域是 [−2, 1) ∪ (1, +∞)', '', 't-main')]))
+    return {'id': 'domain-lines', 'where': 'formulas:3',
+            'title': '求定义域的做法：把每个限制各画在一行数轴上（根号里 ≥ 0 得 x ≥ −2，分母不为 0 得 x ≠ 1），再看哪些范围两行都满足，就是取交集',
+            'svg': svg(222, ''.join(out))}
+
+
+def l13_composite_order():
+    """复合函数：先里后外"""
+    boxw, gap = 46, 26
+
+    def chain(y, items, lc, hc):
+        widths = [boxw if k == 'box' else cw(s_, 18) for k, s_ in items]
+        x = (W - sum(widths) - gap * (len(items) - 1)) / 2
+        o = []
+        for j, ((k, s_), w) in enumerate(zip(items, widths)):
+            o.append(f"<rect class='fs-box' x='{f(x)}' y='{f(y - 20)}' width='{boxw}' height='40'/>" + at(x + w / 2, y + 7, s_, 't-main t-big')
+                     if k == 'box' else rich(x + w / 2, y + 6, [(s_, '', '')], size=18))
+            x += w
+            if j < len(items) - 1:
+                o.append(harrow(x + 4, x + gap - 4, y, lc, hc))
+            x += gap
+        return ''.join(o)
+
+    out = [rich(12, 24, [('f(g(x))：先里后外——x 先进入 g，结果再进入 f', '', 't-main')], anchor='start'),
+           chain(66, [('text', 'x'), ('box', 'g'), ('text', 'g(x)'), ('box', 'f'), ('text', 'f(g(x))')], 'fs-main', 'fs-arr4'),
+           rich(12, 124, [('g(f(x))：先进入 f 再进入 g，顺序不同，结果不同', '', 't-alt')], anchor='start'),
+           chain(166, [('text', 'x'), ('box', 'f'), ('text', 'f(x)'), ('box', 'g'), ('text', 'g(f(x))')], 'fs-alt', 'fs-arr3'),
+           rich(240, 208, [('例：f(x) = √x，g(x) = x + 1，则 f(g(x)) = √(x + 1)，g(f(x)) = √x + 1', '', 't-dim')])]
+    return {'id': 'composite-order', 'where': 'formulas:4',
+            'title': '复合函数像流水线，按箭头顺序走：f(g(x)) 是 x 先进入 g，得到的 g(x) 再进入 f；g(f(x)) 的顺序相反，结果一般不同',
+            'svg': svg(222, ''.join(out))}
+
+
+def l13_graph_point():
+    """图象上的点 (x, f(x))；竖着看每个 x 只有一个点"""
+    p = Panel(-1.5, 3.5, 84, 224, ytop=2.15)
+    fn = lambda x: abs(x - 1)
+    x0 = 2.5
+    out = [ptitle('y = |x − 1|：图象上每个点都是 (x, f(x))', 0), p.axes(bottom=4),
+           f"<path class='fs-main' d='M {f(p.X(-1.5))} {f(p.Y(2.15))} L {f(p.X(1))} {f(p.Y(0))} L {f(p.X(3.15))} {f(p.Y(2.15))}'/>",
+           f"<line class='fs-alt-d' x1='{f(p.X(0.5))}' y1='{f(p.Y(1.95))}' x2='{f(p.X(0.5))}' y2='{f(p.oy)}'/>", p.dot(0.5, fn(0.5)),
+           p.txt(0.5, 1.95, '每个 x 只有一个点', anchor='start', dx=8, dy=-4, cls='t-alt'),
+           p.drop(x0, fn(x0)), p.hline(0, x0, fn(x0)), p.dot(x0, fn(x0)),
+           p.txt(x0, fn(x0), '(x₀, f(x₀))', anchor='end', dx=-10, dy=-8),
+           p.xt(x0, 'x₀'), p.yt(fn(x0), 'f(x₀)'), p.yt(1, '1'), p.xt(1, '1')]
+    return {'id': 'graph-point', 'where': 'methods:4',
+            'title': '图象上横坐标为 x₀ 的点，纵坐标就是 f(x₀)：从 x₀ 竖着上去碰到图象，再横着读到 y 轴。竖着看，每个 x 只对应一个点，这正是函数「任意 → 唯一」的要求',
+            'svg': svg(252, ''.join(out))}
+
+
 FIGS = {
+    13: [l13_function_machine, l13_function_mapping, l13_interval_lines, l13_domain_lines, l13_composite_order, l13_graph_point],
     12: [l12_log_ladder, l12_exp_log_convert, l12_log_special_values, l12_log_rules, l12_change_base],
     15: [l15_monotone_def, l15_parabola_monotone, l15_reciprocal_branches, l15_hook_function, l15_composite_monotone],
     16: [l16_parity_graphs, l16_parity_monotone],
