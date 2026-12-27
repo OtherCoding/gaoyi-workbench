@@ -383,6 +383,8 @@ body.nav-closed #menu { left: 14px; }
 .fig .fs-alt-d { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 4; fill: none; stroke-linecap: round; }
 .fig .t-main-d { fill: var(--chc); font-weight: 600; }
 .fig .t-alt-d { fill: var(--accent); }
+.fig .fs-box { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+.fig .t-big { font-size: 20px; }
 
 /* 上下页 */
 .pager { display: flex; gap: 10px; margin-top: 34px; }

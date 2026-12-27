@@ -120,6 +120,15 @@ def harrow(px1, px2, py, lc, hc):
     return f"<line class='{lc}' x1='{f(px1)}' y1='{f(py)}' x2='{f(px2)}' y2='{f(py)}'/><polygon class='{hc}' points='{pts}'/>"
 
 
+def varrow(px, py1, py2, lc, hc):
+    """竖直箭头：从 py1 指向 py2（像素坐标）"""
+    if py2 < py1:
+        pts = f'{f(px)},{f(py2)} {f(px - 5.5)},{f(py2 + 11)} {f(px + 5.5)},{f(py2 + 11)}'
+    else:
+        pts = f'{f(px)},{f(py2)} {f(px - 5.5)},{f(py2 - 11)} {f(px + 5.5)},{f(py2 - 11)}'
+    return f"<line class='{lc}' x1='{f(px)}' y1='{f(py1)}' x2='{f(px)}' y2='{f(py2)}'/><polygon class='{hc}' points='{pts}'/>"
+
+
 def bracket(px1, px2, py, cls):
     """带端点的尺寸线"""
     return (f"<path class='{cls}' d='M {f(px1)} {f(py - 5)} V {f(py)} H {f(px2)} V {f(py - 5)}'/>")
@@ -470,6 +479,29 @@ def l21_quadrant_signs():
             'svg': svg(290, ''.join(o), 400, 14)}
 
 
+def l16_parity_monotone():
+    """上：奇函数在对称区间上单调性相同；下：偶函数相反"""
+    ph = 225
+    out = []
+    a, b = 0.6, 1.6
+    p = Panel(-2.1, 2.1, 60, 120)
+    g = lambda x: 0.2 * x ** 3
+    out += [ptitle('奇函数：在 [a, b] 与 [−b, −a] 上单调性相同（这里都递增）', 0), p.axes(bottom=4),
+            p.curve(g, -1.9, 1.9, 'fs-ghost'), p.curve(g, a, b, 'fs-main'), p.curve(g, -b, -a, 'fs-main'),
+            p.txt(1.1, g(1.1) + 0.5, '递增', 't-main'), p.txt(-1.1, g(-1.1) - 0.5, '递增', 't-main'),
+            p.xt(-1.1, '[−b, −a]'), p.xt(1.1, '[a, b]')]
+    q = Panel(-2.1, 2.1, 60, 120 + ph, top=ph)
+    h = lambda x: 0.5 * x * x
+    out += [ptitle('偶函数：在 [a, b] 与 [−b, −a] 上单调性相反（左减右增）', ph), q.axes(bottom=4),
+            q.curve(h, -1.9, 1.9, 'fs-ghost'), q.curve(h, a, b, 'fs-main'), q.curve(h, -b, -a, 'fs-alt'),
+            q.txt(1.1, h(1.1) + 0.5, '递增', 't-main'), q.txt(-1.1, h(-1.1) + 0.5, '递减', 't-alt'),
+            q.xt(-1.1, '[−b, −a]'), q.xt(1.1, '[a, b]')]
+    return {'id': 'parity-monotone', 'where': 'formulas:4',
+            'title': '奇函数在关于原点对称的两个区间 [a, b] 与 [−b, −a] 上单调性相同（上图两段都递增）；偶函数在这两个区间上单调性相反（下图左边递减、右边递增）。知道了一侧的单调性，另一侧可以直接推出来',
+            'svg': svg(2 * ph, ''.join(out))}
+
+
+
 # ---------------- 第 17 讲：幂函数 ----------------
 
 def _fixed(x0_px, oy, sx, sy):
@@ -522,6 +554,92 @@ def l17_power_symmetry():
             'svg': svg(358, ''.join(o))}
 
 
+# ---------------- 第 15 讲：函数的单调性 ----------------
+
+def l15_monotone_def():
+    """上：增函数；下：减函数。两点 x₁ < x₂，看函数值谁大"""
+    ph = 206
+    out = []
+    base = lambda x: 0.35 * x + 0.08 * x * x + 1.1
+    for top, fn, lc, tc, head, rel in ((0, base, 'fs-main', 't-main', '增函数：x₁ < x₂ 时 f(x₁) < f(x₂)，图象从左到右上升', '<'),
+                                       (ph, lambda x: 2.84 - base(x), 'fs-alt', 't-alt', '减函数：x₁ < x₂ 时 f(x₁) > f(x₂)，图象从左到右下降', '>')):
+        p = Panel(-2.0, 2.3, 50, 140 + top, top=top)
+        x1, x2 = -1.0, 1.2
+        y1, y2 = fn(x1), fn(x2)
+        ax = p.ox - 62
+        hc = 'fs-arr4' if rel == '<' else 'fs-arr3'
+        out += [ptitle(head, top), p.axes(bottom=4), p.drop(x1, y1), p.drop(x2, y2), p.hline(0, x1, y1), p.hline(0, x2, y2),
+                p.curve(fn, -1.8, 2.1, lc), p.dot(x1, y1), p.dot(x2, y2),
+                p.xt(x1, 'x₁'), p.xt(x2, 'x₂'), p.yt(y1, 'f(x₁)'), p.yt(y2, 'f(x₂)'),
+                harrow(p.X(x1), p.X(x2), p.oy + 40, lc, hc),
+                varrow(ax, p.Y(y1), p.Y(y2), lc, hc),
+                f"<text class='{tc}' x='{f((p.X(x1) + p.X(x2)) / 2)}' y='{f(p.oy + 59)}' text-anchor='middle'>x₁ &lt; x₂</text>",
+                f"<text class='{tc}' x='{f(ax - 8)}' y='{f((p.Y(y1) + p.Y(y2)) / 2 + 5)}' text-anchor='end'>f(x₁) {rel} f(x₂)</text>"]
+    return {'id': 'monotone-def', 'where': 'formulas:1',
+            'title': '增减函数的定义看两点：在区间上任取 x₁ < x₂，图象从左到右上升，就有 f(x₁) < f(x₂)，是增函数；图象从左到右下降，就有 f(x₁) > f(x₂)，是减函数。注意 x₁、x₂ 是区间内任意取的两个点，不是特殊点',
+            'svg': svg(2 * ph, ''.join(out))}
+
+
+def l15_parabola_monotone():
+    """二次函数以对称轴为界，左边递减、右边递增"""
+    f = lambda x: 0.5 * (x + 0.6) ** 2 - 0.8
+    p = Panel(-2.7, 2.0, 52, 150)
+    xv = -0.6
+    out = [p.axes(bottom=4), p.vline(xv, f(xv), 2.3), p.curve(f, -2.7, xv, 'fs-alt'), p.curve(f, xv, 2.0, 'fs-main'), p.dot(xv, f(xv)),
+           f"<text class='t-ink2' x='{f(p.X(xv))}' y='26' text-anchor='middle'>对称轴 x = −b/(2a)</text>",
+           p.txt(-2.0, 1.75, '递减', 't-alt'), p.txt(1.25, 0.55, '递增', 't-main'),
+           p.txt(xv, f(xv), '顶点（最小值）', anchor='start', dx=9, dy=16),
+           p.xt(-2, '−2'), p.xt(-1, '−1'), p.xt(1, '1'), p.yt(-1, '−1'), p.yt(1, '1')]
+    return {'id': 'parabola-monotone', 'where': 'formulas:2',
+            'title': '二次函数 y = ax² + bx + c（a > 0）以对称轴 x = −b/(2a) 为界：左边递减、右边递增，顶点是最低点；a < 0 时开口向下，结论相反',
+            'svg': svg(218, ''.join(out))}
+
+
+def l15_reciprocal_branches():
+    """反比例函数：两支各自递减，合起来不是递减"""
+    f = lambda x: 1 / x
+    p = Panel(-2.6, 2.6, 52, 150)
+    out = [p.axes(bottom=4), p.curve(f, -2.6, -0.62, 'fs-main', ymax=1.6), p.curve(f, 0.62, 2.6, 'fs-main', ymax=1.6),
+           p.drop(-1, -1), p.drop(1, 1), p.dot(-1, -1), p.dot(1, 1),
+           p.txt(-1, -1, 'A(−1, −1)', anchor='end', dx=-8, dy=20), p.txt(1, 1, 'B(1, 1)', anchor='start', dx=8, dy=-8),
+           p.txt(-2.0, -0.9, '左支：递减', 't-alt', anchor='end', dx=-6, dy=4), p.txt(1.9, 0.9, '右支：递减', 't-alt', anchor='start', dx=6, dy=4),
+           f"<text class='t-ink2' x='{f(p.ox + 8)}' y='{f(p.oy + 46)}'>x = 0 处无定义，图象断开</text>",
+           p.xt(-1, '−1'), p.xt(1, '1'), p.yt(-1, '−1'), p.yt(1, '1')]
+    return {'id': 'reciprocal-branches', 'where': 'formulas:3',
+            'title': '反比例函数 y = k/x（k > 0）的两支各自递减，但不能说「在定义域上递减」：取 x₁ = −1 < x₂ = 1，f(x₁) = −1 < f(x₂) = 1，不符合减函数的定义。所以单调区间要分开写：(−∞, 0) 和 (0, +∞)',
+            'svg': svg(246, ''.join(out))}
+
+
+def l15_hook_function():
+    """对勾函数 y = x + 1/x"""
+    f = lambda x: x + 1 / x
+    p = Panel(-3.4, 3.4, 38, 160)
+    out = [legend([('fs-main', 't-main', '递增'), ('fs-alt', 't-alt', '递减')]), p.axes(bottom=4),
+           f"<line class='fs-dash' x1='{f(p.X(-2.9))}' y1='{f(p.Y(-2.9))}' x2='{f(p.X(2.9))}' y2='{f(p.Y(2.9))}'/>",
+           p.curve(f, -3.4, -1, 'fs-alt', ymax=2.9), p.curve(f, -1, -0.35, 'fs-main', ymax=2.9),
+           p.curve(f, 0.35, 1, 'fs-alt', ymax=2.9), p.curve(f, 1, 3.4, 'fs-main', ymax=2.9),
+           p.dot(1, 2), p.dot(-1, -2),
+           p.txt(1, 2, '最低点', anchor='end', dx=-8, dy=18), p.txt(-1, -2, '最高点', anchor='start', dx=8, dy=-14),
+           p.txt(2.2, 2.2, 'y = x', 't-ink2', anchor='start', dx=6, dy=16),
+           p.xt(-1, '−1'), p.xt(1, '1'), p.yt(-2, '−2'), p.yt(2, '2')]
+    return {'id': 'hook-function', 'where': 'formulas:4',
+            'title': '对勾函数 y = x + a/x（a > 0）被 y 轴分成左右两支，越来越贴近直线 y = x。右支在 (0, √a] 上递减、在 [√a, +∞) 上递增，最低点是 (√a, 2√a)；左支是右支绕原点转 180° 得到的。图中 a = 1：最低点 (1, 2)，最小值是 2',
+            'svg': svg(276, ''.join(out))}
+
+
+def l15_composite_monotone():
+    """同增异减：内外层单调性的四种组合"""
+    cell = lambda x, y, s_, tc: f"<text class='{tc}' x='{x}' y='{y}' text-anchor='middle'>{s_}</text>"
+    box = lambda x, y: f"<rect class='fs-box' x='{x}' y='{y}' width='160' height='80'/>"
+    return {'id': 'composite-monotone', 'where': 'formulas:5',
+            'title': '复合函数 y = f(g(x)) 的单调性——同增异减：内层 g 与外层 f 的单调性相同（同增或同减），复合后递增；相反则递减。先用内层的区间求出 u = g(x) 的范围，再按外层的单调性判断',
+            'svg': svg(226, "<text class='t-dim' x='12' y='24'>y = f(g(x))</text>" + cell(230, 24, '内层 g 递增', 't-ink2') + cell(390, 24, '内层 g 递减', 't-ink2')
+                          + "<text class='t-ink2' x='140' y='76' text-anchor='end'>外层 f 递增</text><text class='t-ink2' x='140' y='156' text-anchor='end'>外层 f 递减</text>"
+                          + box(150, 34) + box(310, 34) + box(150, 114) + box(310, 114)
+                          + cell(230, 80, '递增', 't-main t-big') + cell(390, 80, '递减', 't-alt t-big') + cell(230, 160, '递减', 't-alt t-big') + cell(390, 160, '递增', 't-main t-big')
+                          + cell(240, 216, '同增异减：内外相同 → 递增；内外相反 → 递减', 't-main'))}
+
+
 # ---------------- 第 16 讲：函数的奇偶性 ----------------
 
 def l16_parity_graphs():
@@ -549,7 +667,8 @@ def l16_parity_graphs():
 
 
 FIGS = {
-    16: [l16_parity_graphs],
+    15: [l15_monotone_def, l15_parabola_monotone, l15_reciprocal_branches, l15_hook_function, l15_composite_monotone],
+    16: [l16_parity_graphs, l16_parity_monotone],
     17: [l17_power_quadrant, l17_power_symmetry],
     21: [l21_special_triangles, l21_right_triangle_def, l21_unit_circle_def, l21_quadrant_signs],
     23: [l23_odd_even, l23_five_points, l23_period, l23_sin_monotone, l23_tan_branch, l23_sin_extreme, l23_symmetry],
