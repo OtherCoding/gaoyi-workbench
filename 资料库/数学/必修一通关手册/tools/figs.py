@@ -991,7 +991,84 @@ def l13_graph_point():
             'svg': svg(252, ''.join(out))}
 
 
+# ---------------- 第 18 讲：指数函数 ----------------
+
+def l18_two_shapes():
+    """两类图象：a > 1 上升、0 < a < 1 下降，都过 (0, 1)"""
+    p = Panel(-2.4, 2.4, 44, 250, ytop=4.8)
+    o = [p.axes(bottom=4),
+         p.curve(lambda x: 2 ** x, -2.4, 2.16, 'fs-main'),
+         p.curve(lambda x: 0.5 ** x, -2.16, 2.4, 'fs-alt'),
+         p.dot(0, 1, 4.5), p.yt(1, '1'), p.xt(-1, '−1'), p.xt(1, '1'),
+         "<text class='t-main' x='398' y='48' text-anchor='end'>y = 2^x ↗</text>",
+         "<text class='t-dim' x='380' y='68' text-anchor='end'>(a &gt; 1，上升)</text>",
+         "<text class='t-alt' x='74' y='48'>y = (1/2)^x ↘</text>",
+         "<text class='t-dim' x='92' y='68'>(0 &lt; a &lt; 1，下降)</text>",
+         "<text class='t-ink2' x='243' y='200'>(0, 1)：两条曲线在这里相交</text>",
+         "<text class='t-dim' x='240' y='288' text-anchor='middle'>两类图象都在 x 轴上方；x 轴是渐近线：无限贴近、永不相交</text>"]
+    return {'id': 'exp-two-shapes', 'where': 'concepts:2',
+            'title': '指数函数只有两类图象：a > 1（如 y = 2^x）从左到右上升，0 < a < 1（如 y = (1/2)^x）从左到右下降；两类都过定点 (0, 1)（两条曲线正是在这里相交）、整个在 x 轴上方，x 轴是渐近线',
+            'svg': svg(302, ''.join(o))}
+
+
+def l18_fixed_point():
+    """无论底数是几，a^0 = 1，所有指数函数都过 (0, 1)"""
+    p = Panel(-2.2, 2.2, 42, 252, ytop=4.95)
+    o = [p.axes(bottom=4),
+         p.curve(lambda x: 3 ** x, -1.42, 1.4, 'fs-main'),
+         p.curve(lambda x: 2 ** x, -2.2, 2.05, 'fs-alt'),
+         p.curve(lambda x: (1 / 3) ** x, -1.4, 2.2, 'fs-main-d'),
+         p.dot(0, 1, 5.5), p.yt(1, '1'), p.xt(-1, '−1'), p.xt(1, '1'),
+         "<text class='t-main' x='368' y='56'>y = 3^x</text>",
+         "<text class='t-alt' x='412' y='96'>y = 2^x</text>",
+         "<text class='t-main-d' x='118' y='56'>y = (1/3)^x</text>",
+         "<text class='t-ink2' x='243' y='196'>(0, 1)</text>",
+         "<text class='t-main' x='240' y='288' text-anchor='middle'>x = 0 时 a^0 = 1，与 a 是几无关 ⇒ 恒过定点 (0, 1)</text>"]
+    return {'id': 'exp-fixed-point', 'where': 'formulas:2',
+            'title': '无论底数是多少，x = 0 时 a^0 = 1，所以所有指数函数的图象都恒过定点 (0, 1)，与 a > 1 还是 0 < a < 1 无关；求 y = a^(g(x)) + k 型的定点，就令指数部分 g(x) = 0',
+            'svg': svg(302, ''.join(o))}
+
+
+def l18_base_order():
+    """y 轴右侧底大图高，左侧相反"""
+    p = Panel(-2.2, 2.2, 40, 250, ytop=5.6)
+    o = [legend([('fs-main', 't-main', 'y = 3^x'), ('fs-alt', 't-alt', 'y = 2^x'), ('fs-main-d', 't-main-d', 'y = (1/3)^x')], y0=16),
+         p.axes(bottom=4),
+         p.curve(lambda x: 3 ** x, -2.2, 1.62, 'fs-main'),
+         p.curve(lambda x: 2 ** x, -2.2, 2.2, 'fs-alt'),
+         p.curve(lambda x: (1 / 3) ** x, -1.62, 2.2, 'fs-main-d'),
+         p.vline(1, 0, 3.18), p.vline(-1, 0, 3.18),
+         p.hline(0, 1, 3), p.hline(0, 1, 2), p.hline(0, 1, 1 / 3),
+         p.dot(1, 3), p.dot(1, 2), p.dot(1, 1 / 3), p.dot(-1, 3), p.dot(-1, 1 / 3),
+         p.xt(-1, '−1'), p.xt(1, '1'), p.yt(3, '3'), p.yt(2, '2'), p.yt(1 / 3, '1/3'),
+         "<text class='t-main' x='240' y='288' text-anchor='middle'>y 轴右侧底大图高（x = 1 处 3 &gt; 2 &gt; 1/3）；y 轴左侧正好反过来</text>"]
+    return {'id': 'exp-base-order', 'where': 'formulas:3',
+            'title': '比大小、识图都要用「底大图高」：在 y 轴右侧（x > 0），底数越大图象越高——x = 1 处 3^1 = 3 最上、2^1 = 2 居中、(1/3)^1 = 1/3 最下；在 y 轴左侧（x < 0）正好反过来，(1/3)^(−1) = 3 升到最上、3^(−1) = 1/3 沉到最下',
+            'svg': svg(302, ''.join(o))}
+
+
+def l18_symmetry():
+    """y = 2^x 与 y = (1/2)^x 关于 y 轴对称"""
+    p = Panel(-2.4, 2.4, 46, 250, ytop=4.8)
+    ox, top = f(p.X(0)), f(p.Y(4.55))
+    o = [p.axes(bottom=4),
+         p.curve(lambda x: 2 ** x, -2.4, 2.12, 'fs-main'),
+         p.curve(lambda x: 0.5 ** x, -2.12, 2.4, 'fs-alt'),
+         f"<line class='fs-thick' x1='{ox}' y1='{top}' x2='{ox}' y2='{f(p.oy)}'/>",
+         p.hline(-1, 1, 2), p.dot(1, 2), p.dot(-1, 2),
+         p.xt(-1, '−1'), p.xt(1, '1'), p.yt(2, '2'), p.yt(1, '1'),
+         "<text class='t-main' x='400' y='46' text-anchor='end'>y = 2^x</text>",
+         "<text class='t-alt' x='78' y='46'>y = (1/2)^x = 2^(−x)</text>",
+         "<text class='t-ink2' x='324' y='152'>(1, 2)</text>",
+         "<text class='t-ink2' x='146' y='152' text-anchor='end'>(−1, 2)</text>",
+         "<text class='t-main' x='240' y='288' text-anchor='middle'>把 x 换成 −x ⇒ 图象沿 y 轴翻折：(1, 2) ↔ (−1, 2)</text>"]
+    return {'id': 'exp-symmetry', 'where': 'formulas:4',
+            'title': 'y = 2^x 与 y = (1/2)^x 的图象关于 y 轴对称：因为 (1/2)^x = 2^(−x)，把 x 换成 −x 就是沿 y 轴翻折；图上的 (1, 2) 与 (−1, 2) 是一对对称点，纵坐标相同、横坐标相反',
+            'svg': svg(302, ''.join(o))}
+
+
 FIGS = {
+    18: [l18_two_shapes, l18_fixed_point, l18_base_order, l18_symmetry],
     13: [l13_function_machine, l13_function_mapping, l13_interval_lines, l13_domain_lines, l13_composite_order, l13_graph_point],
     12: [l12_log_ladder, l12_exp_log_convert, l12_log_special_values, l12_log_rules, l12_change_base],
     15: [l15_monotone_def, l15_parabola_monotone, l15_reciprocal_branches, l15_hook_function, l15_composite_monotone],
