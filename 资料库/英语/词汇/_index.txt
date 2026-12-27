@@ -8,6 +8,7 @@ achieve
 achievement
 active
 actually
+admire
 adult
 advance
 advanced
@@ -22,6 +23,8 @@ alone
 also
 although
 always
+ambition
+ambitious
 ancestor
 angry
 anxious
@@ -37,6 +40,8 @@ as well
 ask
 at
 atmosphere
+attempt
+attitude
 attractive
 avoid
 bad
@@ -85,7 +90,9 @@ case
 celebration
 ceremony
 certainly
+challenge
 change
+character
 charge
 charity
 child
@@ -120,6 +127,7 @@ convenient
 correct
 costume
 country
+courage
 cover
 create
 creative
@@ -136,12 +144,15 @@ day
 decide
 decision
 deep
+depend
 depression
 descendant
 describe
 desert
 design
 despite
+determination
+determined
 develop
 development
 device
@@ -150,6 +161,8 @@ difference
 different
 difficult
 digital
+diligence
+diligent
 disagree
 disappear
 disaster
@@ -164,6 +177,7 @@ donate
 donation
 door
 download
+dream
 drink
 drought
 drug
@@ -176,6 +190,7 @@ ecology
 ecosystem
 education
 effective
+effort
 elderly
 electric
 electrical
@@ -188,6 +203,7 @@ encouragement
 end
 end up
 endanger
+endure
 energy
 engine
 enjoy
@@ -214,6 +230,8 @@ extremely
 eye
 face
 fact
+fail
+failure
 fairly
 faith
 family
@@ -232,6 +250,7 @@ finish
 first
 fit
 fitness
+flaw
 flood
 floor
 folk
@@ -256,12 +275,14 @@ garden
 gender
 generation
 generation gap
+generous
 get
 get along with
 get down to
 get over
 get rid of
 get through
+gifted
 girl
 give
 give away
@@ -274,6 +295,7 @@ go
 go over
 go through
 go wrong
+goal
 good
 government
 gradually
@@ -282,6 +304,7 @@ great
 greenhouse
 group
 grow
+growth
 gym
 habit
 hand
@@ -291,6 +314,7 @@ happy
 hard
 hardly
 hardware
+hardworking
 harmful
 head
 health
@@ -307,12 +331,14 @@ holy
 home
 homeless
 honest
+honesty
 hope
 hopeless
 hospital
 house
 however
 human
+humble
 idea
 identity
 if
@@ -340,6 +366,7 @@ information
 inherit
 injury
 insect
+inspire
 instead
 intelligent
 interested
@@ -354,11 +381,13 @@ junk
 just
 keep
 kind
+kindness
 know
 laboratory
 large
 last
 late
+lazy
 lead
 learn
 leave
@@ -399,6 +428,7 @@ make use of
 mammal
 man
 marriage
+mature
 mean
 meanwhile
 medical
@@ -412,6 +442,7 @@ migration
 mind
 minority
 modern
+modest
 moment
 money
 monument
@@ -419,6 +450,7 @@ mood
 moral
 moreover
 mother
+motivate
 mountain
 move
 museum
@@ -461,9 +493,11 @@ only
 open
 opera
 operate
+optimistic
 organization
 otherwise
 over
+overcome
 overweight
 own
 pain
@@ -479,7 +513,10 @@ people
 perfect
 performance
 perhaps
+perseverance
+persist
 personal
+personality
 physical
 pick up
 picture
@@ -495,6 +532,7 @@ popular
 population
 positive
 possible
+potential
 poverty
 practical
 pray
@@ -517,6 +555,7 @@ put off
 put on
 put out
 put up with
+quality
 question
 quiet
 quite
@@ -539,6 +578,7 @@ relation
 relationship
 relative
 relax
+reliable
 religion
 religious
 remember
@@ -547,6 +587,7 @@ representative
 research
 reserve
 resource
+respect
 responsible
 rest
 result
@@ -575,6 +616,8 @@ scientist
 screen
 see
 seem
+self-discipline
+selfish
 senior
 serious
 seriously
@@ -622,10 +665,13 @@ stop
 storm
 story
 street
+strength
 stress
 strict
 strong
+struggle
 student
+succeed
 successful
 suddenly
 sugar
@@ -647,6 +693,7 @@ take on
 take over
 take up
 tale
+talent
 talk
 teach
 team
@@ -677,6 +724,7 @@ tree
 tribe
 true
 truly
+trust
 try
 turn
 turn down
@@ -713,6 +761,7 @@ warming
 waste
 water
 way
+weakness
 wealth
 wealthy
 weather
@@ -732,6 +781,7 @@ whose
 widely
 wild
 wildlife
+willpower
 win
 window
 wise
