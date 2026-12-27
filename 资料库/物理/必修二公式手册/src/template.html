@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>必修二公式手册</title>
+<meta name="description" content="北大学长跳跳《高中物理必修2系统课》62 讲的公式整理：按物理量着色的公式、每条公式配苏格拉底式提问。">
+<style>
+/*{{CSS}}*/
+</style>
+</head>
+<body>
+<div id="scrim"></div>
+<aside id="sidebar" aria-label="章节导航">
+  <div id="brand">
+    <div class="kicker">高中物理 · 必修第二册</div>
+    <h1>必修二公式手册</h1>
+    <div class="sub">整理自 <a href="{{SOURCE}}" target="_blank" rel="noopener">{{AUTHOR}}《{{COURSE}}》</a> · {{COUNT}} 讲</div>
+  </div>
+  <div id="progress"><i></i></div>
+  <div id="progtext"><span></span><button data-act="rand" id="randtop" title="从全部公式里随机抽一条来提问">🎲 随机一问</button></div>
+  <div id="searchbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input id="q" type="search" placeholder="搜索公式、物理量、问题…（按 / 聚焦）" autocomplete="off" spellcheck="false">
+  </div>
+  <nav id="nav"></nav>
+  <div id="legend">
+    <div class="lt">颜色 = 物理量</div>
+    <div class="lg">
+      <span><i class="c-v">v</i>速度</span><span><i class="c-a">a g</i>加速度</span><span><i class="c-x">x s h L</i>位移 / 长度</span><span><i class="c-t">t</i>时间</span>
+      <span><i class="c-F">F f N T</i>力</span><span><i class="c-m">m</i>质量</span><span><i class="c-k">k μ</i>系数</span><span><i class="c-th">θ λ</i>角度</span>
+    </div>
+  </div>
+</aside>
+<div id="layout">
+  <div id="topbar"><div class="inner">
+    <button class="tbtn" id="menu" aria-label="打开章节目录">☰ 目录</button>
+    <span id="where"></span>
+    <button class="tbtn" data-act="expand" title="展开或收起本课所有问题的答案">展开全部答案</button>
+    <button class="tbtn" data-act="rand" id="rand" title="快捷键 R">🎲 随机一问</button>
+    <button class="tbtn" id="theme" title="切换深浅色">☾ 深色</button>
+    <button class="tbtn" data-act="print" title="打印本课（答案会全部展开）">打印</button>
+  </div></div>
+  <main id="main"></main>
+</div>
+<div id="modal" role="dialog" aria-modal="true"><div class="box"></div></div>
+<script>
+/*{{COURSE}}*/
+</script>
+<script>
+/*{{TEX}}*/
+</script>
+<script>
+/*{{APP}}*/
+</script>
+</body>
+</html>

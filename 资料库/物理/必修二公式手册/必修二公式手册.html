@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>必修二公式手册</title>
+<meta name="description" content="北大学长跳跳《高中物理必修2系统课》62 讲的公式整理：按物理量着色的公式、每条公式配苏格拉底式提问。">
+<style>
+/* style.css — 必修一公式手册 */
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --panel-2: #fbfcfd;
+  --ink: #1f2933;
+  --ink-2: #52606d;
+  --ink-3: #9aa5b1;
+  --line: #e4e8ee;
+  --accent: #1d6fd8;
+  --accent-t: rgba(29, 111, 216, 0.1);
+  --ch1: #0e8f86;
+  --ch2: #1d6fd8;
+  --ch3: #c96a0c;
+  --ch4: #7b2fbf;
+  /* 物理量颜色 */
+  --c-v: #d62839;
+  --c-a: #1d6fd8;
+  --c-x: #1a9a4a;
+  --c-t: #cf6609;
+  --c-F: #7b2fbf;
+  --c-m: #0e8f86;
+  --c-k: #8a5417;
+  --c-th: #c2185b;
+  --t-v: rgba(214, 40, 57, 0.08);
+  --t-a: rgba(29, 111, 216, 0.08);
+  --t-x: rgba(26, 154, 74, 0.09);
+  --t-t: rgba(207, 102, 9, 0.1);
+  --t-F: rgba(123, 47, 191, 0.08);
+  --t-m: rgba(14, 143, 134, 0.09);
+  --t-k: rgba(138, 84, 23, 0.1);
+  --t-th: rgba(194, 24, 91, 0.08);
+  --ask: #b7791f;
+  --ask-bg: #fff8e6;
+  --ok: #1a9a4a;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --sidebar-w: 292px;
+  --ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --math: "STIXGeneral", "STIX Two Math", "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+}
+[data-theme="dark"] {
+  --bg: #0f1216;
+  --panel: #171b21;
+  --panel-2: #1c2129;
+  --ink: #e7e9ec;
+  --ink-2: #aab3bd;
+  --ink-3: #6c7683;
+  --line: #272e38;
+  --accent: #6ab0ff;
+  --accent-t: rgba(106, 176, 255, 0.14);
+  --ch1: #4fd1c5;
+  --ch2: #6ab0ff;
+  --ch3: #ffa347;
+  --ch4: #c08bff;
+  --c-v: #ff6b7a;
+  --c-a: #6ab0ff;
+  --c-x: #4cd97b;
+  --c-t: #ffa347;
+  --c-F: #c08bff;
+  --c-m: #4fd1c5;
+  --c-k: #e0a86a;
+  --c-th: #ff7ab6;
+  --t-v: rgba(255, 107, 122, 0.13);
+  --t-a: rgba(106, 176, 255, 0.13);
+  --t-x: rgba(76, 217, 123, 0.13);
+  --t-t: rgba(255, 163, 71, 0.14);
+  --t-F: rgba(192, 139, 255, 0.13);
+  --t-m: rgba(79, 209, 197, 0.13);
+  --t-k: rgba(224, 168, 106, 0.14);
+  --t-th: rgba(255, 122, 182, 0.13);
+  --ask: #ffd27a;
+  --ask-bg: rgba(255, 210, 122, 0.08);
+  --ok: #4cd97b;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--ui);
+  color: var(--ink);
+  background: var(--bg);
+  font-size: 16px;
+  line-height: 1.75;
+}
+button { font-family: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--panel-2); padding: 1px 5px; border-radius: 5px; }
+
+/* ---------- 侧栏 ---------- */
+#sidebar {
+  position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w);
+  background: var(--panel); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; z-index: 30;
+}
+#brand { padding: 18px 18px 8px; }
+#brand .kicker { font-size: 12px; letter-spacing: 0.14em; color: var(--ink-3); font-weight: 600; }
+#brand h1 { font-size: 20px; margin: 2px 0 2px; line-height: 1.3; }
+#brand .sub { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+#brand .sub a { color: inherit; border-bottom: 1px dotted var(--ink-3); }
+#brand .sub a:hover { text-decoration: none; color: var(--accent); }
+#progress { height: 5px; background: var(--line); border-radius: 3px; margin: 10px 18px 4px; overflow: hidden; }
+#progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ch1), var(--ch2), var(--ch3), var(--ch4)); border-radius: 3px; transition: width 0.35s ease; }
+#progtext { font-size: 12px; color: var(--ink-2); margin: 0 18px 8px; display: flex; justify-content: space-between; }
+#progtext button { background: none; border: 0; color: var(--ink-3); cursor: pointer; font-size: 12px; padding: 0; }
+#progtext button:hover { color: var(--accent); }
+
+#searchbox { margin: 2px 14px 10px; position: relative; }
+#searchbox input {
+  width: 100%; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+  border-radius: 10px; padding: 8px 12px 8px 34px; font-size: 14px; outline: none; font-family: inherit;
+}
+#searchbox input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-t); }
+#searchbox svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--ink-3); }
+
+#nav { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 14px; scrollbar-width: thin; }
+.nav-home { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; color: var(--ink-2); font-size: 14px; font-weight: 600; cursor: pointer; }
+.nav-home:hover, .nav-home.active { background: var(--accent-t); color: var(--accent); }
+.chap { margin-top: 4px; }
+.chap > .chead {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; cursor: pointer;
+  background: none; border: 0; color: var(--ink); padding: 8px 10px; border-radius: 9px; font-size: 13.5px; font-weight: 700;
+}
+.chap > .chead:hover { background: var(--panel-2); }
+.chap > .chead .cn { font-size: 11.5px; font-weight: 700; color: #fff; background: var(--chc); padding: 1px 7px; border-radius: 6px; letter-spacing: 0.02em; white-space: nowrap; }
+.chap > .chead .cc { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+.chap > .chead .caret { transition: transform 0.2s; color: var(--ink-3); font-size: 11px; width: 12px; }
+.chap.closed > .chead .caret { transform: rotate(-90deg); }
+.chap.closed > .items { display: none; }
+.chap > .items { padding: 1px 0 4px; }
+.litem {
+  display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 12px; border-radius: 8px; cursor: pointer;
+  color: var(--ink-2); font-size: 14px; line-height: 1.45; border-left: 2px solid transparent;
+}
+.litem:hover { background: var(--panel-2); color: var(--ink); }
+.litem.active { background: color-mix(in srgb, var(--chc) 12%, transparent); color: var(--ink); font-weight: 600; border-left-color: var(--chc); }
+.litem .no { font-variant-numeric: tabular-nums; font-size: 12px; color: var(--ink-3); width: 20px; flex: none; text-align: right; font-weight: 600; }
+.litem.active .no { color: var(--chc); }
+.litem .tt { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.litem .dn { width: 15px; height: 15px; flex: none; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 10px; color: #fff; background: transparent; }
+.litem.done .dn { background: var(--ok); border-color: var(--ok); }
+
+#legend { border-top: 1px solid var(--line); padding: 10px 16px 12px; font-size: 12px; color: var(--ink-2); }
+#legend .lt { font-weight: 700; color: var(--ink); font-size: 12px; margin-bottom: 5px; letter-spacing: 0.04em; }
+#legend .lg { display: flex; flex-wrap: wrap; gap: 4px 10px; line-height: 1.7; }
+#legend .lg span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+#legend i { font-family: var(--math); font-style: italic; font-size: 14px; width: 16px; text-align: center; }
+
+/* 搜索结果 */
+#results { padding: 6px 10px 16px; }
+#results .rh { font-size: 12px; color: var(--ink-3); font-weight: 600; margin: 6px 4px; letter-spacing: 0.04em; }
+#results .res { display: block; padding: 8px 10px; border-radius: 9px; cursor: pointer; border-left: 2px solid transparent; }
+#results .res:hover { background: var(--panel-2); }
+#results .res .rt { font-size: 14px; font-weight: 600; color: var(--ink); display: flex; gap: 8px; align-items: center; }
+#results .res .rt em { font-style: normal; color: var(--chc); font-size: 12px; font-weight: 700; }
+#results .res .rs { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin-top: 1px; }
+#results mark { background: rgba(255, 213, 79, 0.6); color: inherit; padding: 0 1px; border-radius: 3px; }
+[data-theme="dark"] #results mark { background: rgba(255, 213, 79, 0.28); }
+#results .kind { font-size: 10.5px; padding: 0 6px; border-radius: 5px; background: var(--panel-2); color: var(--ink-3); border: 1px solid var(--line); font-weight: 600; margin-left: auto; white-space: nowrap; }
+#results .empty { font-size: 13px; color: var(--ink-3); padding: 10px; text-align: center; }
+
+/* ---------- 主区域 ---------- */
+#layout { margin-left: var(--sidebar-w); min-height: 100vh; --chc: var(--ch2); }
+#main { min-height: 60vh; }
+#topbar {
+  position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(1.5) blur(10px); -webkit-backdrop-filter: saturate(1.5) blur(10px);
+  border-bottom: 1px solid transparent; transition: border-color 0.2s;
+}
+#topbar.scrolled { border-bottom-color: var(--line); }
+#topbar .inner { max-width: 920px; margin: 0 auto; padding: 8px 28px; display: flex; align-items: center; gap: 8px; }
+#topbar .where { font-size: 13px; color: var(--ink-2); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tbtn {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); border-radius: 9px; padding: 5px 11px;
+  font-size: 13px; cursor: pointer; line-height: 1.5; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+}
+.tbtn:hover { color: var(--accent); border-color: var(--accent); }
+.tbtn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.tbtn.primary:hover { filter: brightness(1.08); text-decoration: none; }
+[data-theme="dark"] .tbtn.primary { color: #0f1216; }
+#menu { display: none; }
+#scrim { display: none; }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 26px 28px 90px; }
+.crumbs { font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.crumbs .chip { font-size: 11.5px; font-weight: 700; color: #fff; background: var(--chc); padding: 1px 8px; border-radius: 6px; }
+.crumbs .chip.plain { background: var(--panel-2); color: var(--ink-2); border: 1px solid var(--line); }
+
+/* 课程页头 */
+.lhead { margin-bottom: 8px; }
+.lhead h1 { font-size: 30px; line-height: 1.25; margin: 10px 0 8px; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.lhead h1 .lnum { font-family: var(--math); font-size: 15px; color: var(--chc); font-weight: 700; background: color-mix(in srgb, var(--chc) 12%, transparent); padding: 2px 10px; border-radius: 999px; letter-spacing: 0; white-space: nowrap; }
+.lhead .brief { color: var(--ink-2); font-size: 16.5px; margin: 0 0 14px; }
+.lmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.tag { font-size: 12.5px; color: var(--ink-2); background: var(--panel-2); border: 1px solid var(--line); padding: 2px 10px; border-radius: 999px; }
+.lmeta .sp { flex: 1; }
+.donebox { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 13.5px; color: var(--ink-2); user-select: none; padding: 5px 12px 5px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.donebox:hover { border-color: var(--ok); color: var(--ok); }
+.donebox input { accent-color: var(--ok); width: 15px; height: 15px; margin: 0; }
+
+.player { margin: 14px 0 6px; }
+.player > button { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--accent); background: var(--accent-t); border: 0; border-radius: 10px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+.player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; margin-top: 10px; background: #000; }
+
+/* 分节 */
+.sec { margin-top: 26px; }
+.sec > h2 { font-size: 19px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+.sec > h2::before { content: ""; width: 5px; height: 20px; border-radius: 3px; background: var(--chc); }
+.sec > h2 .cnt { font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
+.sec > .lead { color: var(--ink-2); font-size: 14.5px; margin: 0 0 10px; }
+
+/* 概念 */
+.concepts { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+.concept { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; box-shadow: var(--shadow); }
+.concept > b { display: block; font-size: 15.5px; margin-bottom: 2px; }   /* 只让标题独占一行；正文里的行内加粗不能被拆成块 */
+.concept span { font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+
+/* 公式卡片 */
+.fcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 22px 14px; margin: 14px 0; box-shadow: var(--shadow); scroll-margin-top: 76px; }
+.fcard:target, .fcard.flash { animation: flash 1.6s ease; }
+@keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--chc) 55%, transparent); } 100% { box-shadow: var(--shadow); } }
+.fhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fidx { font-size: 11.5px; font-weight: 700; color: var(--chc); background: color-mix(in srgb, var(--chc) 12%, transparent); padding: 1px 9px; border-radius: 999px; letter-spacing: 0.03em; }
+.fname { font-weight: 700; font-size: 17px; }
+.fhead .unit { margin-left: auto; font-size: 12.5px; color: var(--ink-3); }
+.fhead .unit b { color: var(--ink-2); font-weight: 600; }
+.fml {
+  font-family: var(--math); font-size: 31px; line-height: 1.55; text-align: center; padding: 14px 12px 12px; margin: 10px -4px 8px;
+  background: linear-gradient(180deg, var(--panel-2), transparent); border-radius: 12px; overflow-x: auto; overflow-y: hidden;
+}
+.fml .line { display: block; white-space: nowrap; }
+.fml .line + .line { margin-top: 4px; }
+.fml.small { font-size: 24px; }
+
+/* 公式内符号 */
+.sym { font-style: italic; font-weight: 500; display: inline-block; position: relative; padding: 0 0.03em; border-radius: 0.18em; white-space: nowrap; }
+.fml .sym { padding: 0 0.09em; }
+.fml .c-v { background: var(--t-v); } .fml .c-a { background: var(--t-a); } .fml .c-x { background: var(--t-x); }
+.fml .c-t { background: var(--t-t); } .fml .c-F { background: var(--t-F); } .fml .c-m { background: var(--t-m); }
+.fml .c-k { background: var(--t-k); } .fml .c-th { background: var(--t-th); }
+.c-v { color: var(--c-v); } .c-a { color: var(--c-a); } .c-x { color: var(--c-x); } .c-t { color: var(--c-t); }
+.c-F { color: var(--c-F); } .c-m { color: var(--c-m); } .c-k { color: var(--c-k); } .c-th { color: var(--c-th); }
+.sym sub, .sym sup { font-size: 0.6em; font-style: normal; padding: 0 0.05em; line-height: 1; }
+.sym sub { vertical-align: -0.28em; }
+.sym sup { vertical-align: 0.55em; }
+.sym sub .sym, .sym sup .sym { font-style: italic; background: none; padding: 0; }
+.sym.vec::before { content: "→"; position: absolute; left: 50%; top: -0.52em; transform: translateX(-50%); font-size: 0.72em; font-style: normal; line-height: 1; }
+.sym.bar { text-decoration: overline; text-decoration-thickness: 0.05em; }
+.vec-wrap, .bar-wrap { display: inline-block; position: relative; }
+.vec-wrap::before { content: "→"; position: absolute; left: 50%; top: -0.45em; transform: translateX(-50%); font-size: 0.72em; }
+.bar-wrap { text-decoration: overline; }
+.num, .op, .par, .fn, .txt { font-style: normal; color: var(--ink); }
+.num { padding: 0 0.03em; }
+.op { padding: 0 0.2em; }
+.fn { font-size: 0.86em; padding-right: 0.08em; }
+.txt { font-family: var(--ui); font-size: 0.82em; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.14em; font-size: 0.9em; line-height: 1.18; }
+.frac > .num { padding: 0 0.2em 0.02em; }
+.frac > .den { border-top: 0.065em solid currentColor; padding: 0.03em 0.2em 0; }
+.frac > .num, .frac > .den { display: block; white-space: nowrap; }   /* 只限直接子元素：下标里的 .num（如 v_{0x} 的 0）不能再被排成独占一行 */
+.frac > .den .sym, .frac > .num .sym { font-style: italic; }
+.sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; white-space: nowrap; }
+.sqrt > .rad { font-style: normal; line-height: 1; align-self: stretch; display: inline-flex; align-items: center; }
+.sqrt > .rq { border-top: 0.065em solid currentColor; padding: 0.04em 0.12em 0 0.08em; margin-left: -0.04em; }
+
+/* 变量表 */
+.fvars { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; font-size: 14px; color: var(--ink-2); margin: 4px 0 6px; }
+.fvars > span { display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+.fvars .sym { font-family: var(--math); font-size: 17px; font-weight: 600; }
+.fcond { font-size: 14.5px; color: var(--ink-2); margin: 6px 0 2px; padding-left: 10px; border-left: 3px solid color-mix(in srgb, var(--chc) 45%, transparent); }
+.fcond b { color: var(--ink); }
+.pit { margin: 8px 0 0; font-size: 14.5px; color: #8a4b00; background: rgba(255, 196, 61, 0.14); border-radius: 9px; padding: 7px 12px; }
+[data-theme="dark"] .pit { color: #ffd27a; }
+.pit b { margin-right: 4px; }
+.tlink { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+.tlink a { color: var(--chc); font-weight: 600; }
+.tlink a::before { content: "▶ "; font-size: 10px; }
+
+/* 苏格拉底提问 */
+.asks { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.asks > .ah { font-size: 13px; font-weight: 700; color: var(--ask); letter-spacing: 0.06em; margin: 2px 0 6px; display: flex; align-items: center; gap: 8px; }
+.asks > .ah::after { content: "先自己想，再点开对答案"; font-weight: 400; letter-spacing: 0; color: var(--ink-3); font-size: 12px; }
+.ask { border: 1px solid var(--line); border-radius: 10px; margin: 7px 0; background: var(--panel); overflow: hidden; }
+.ask > summary { cursor: pointer; padding: 9px 12px 9px 10px; display: flex; gap: 9px; align-items: flex-start; list-style: none; font-size: 15px; line-height: 1.6; }
+.ask > summary::-webkit-details-marker { display: none; }
+.ask > summary:hover { background: var(--panel-2); }
+.ask .qn { flex: none; font-weight: 700; color: var(--ask); background: var(--ask-bg); border-radius: 6px; padding: 0 7px; font-size: 12px; line-height: 1.9; margin-top: 1px; }
+.ask .qt { flex: 1; }
+.ask .cv { flex: none; color: var(--ink-3); font-size: 11px; align-self: center; transition: transform 0.2s; }
+.ask[open] .cv { transform: rotate(90deg); }
+.ask .ans { padding: 2px 14px 12px 40px; color: var(--ink-2); font-size: 14.5px; border-top: 1px dashed var(--line); margin-top: 0; padding-top: 8px; line-height: 1.75; }
+.ask .ans .lb { color: var(--ask); font-weight: 700; margin-right: 6px; font-size: 13px; }
+
+/* 行内公式 */
+.im { font-family: var(--math); font-style: normal; white-space: nowrap; }
+.im .sym { font-size: 1.06em; padding: 0 0.035em; }
+.im .frac { font-size: 0.92em; }
+.fvars .sym, .legend-sym { padding: 0 0.03em; }
+
+/* 方法 */
+.method { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--chc); border-radius: 12px; padding: 12px 18px 10px; margin: 12px 0; box-shadow: var(--shadow); }
+.method h3 { margin: 0 0 2px; font-size: 16.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.method h3 .src { font-size: 11.5px; color: var(--chc); background: color-mix(in srgb, var(--chc) 12%, transparent); padding: 1px 8px; border-radius: 999px; font-weight: 700; }
+.method .when { color: var(--ink-2); font-size: 14px; margin-bottom: 6px; }
+.method ol { margin: 4px 0 6px; padding-left: 22px; }
+.method li { font-size: 14.5px; color: var(--ink); margin: 3px 0; }
+.method .note { font-size: 14px; color: var(--ink-2); }
+.method .tlink a { color: var(--chc); }
+
+/* 例题 */
+.ex { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; box-shadow: var(--shadow); }
+.ex > summary { cursor: pointer; padding: 11px 16px; display: flex; gap: 10px; align-items: center; list-style: none; font-weight: 600; font-size: 15px; }
+.ex > summary::-webkit-details-marker { display: none; }
+.ex > summary .cv { color: var(--ink-3); font-size: 11px; margin-left: auto; transition: transform 0.2s; }
+.ex[open] > summary .cv { transform: rotate(90deg); }
+.ex .q { padding: 0 16px 8px 38px; color: var(--ink); font-size: 15px; }
+.ex .keys { padding: 0 16px 8px 38px; color: var(--ink-2); font-size: 14.5px; }
+.ex .keys li { margin: 3px 0; }
+.ex .fa { margin: 0 16px 12px 38px; padding: 7px 12px; background: color-mix(in srgb, var(--ok) 10%, transparent); color: var(--ink); border-radius: 8px; font-size: 14.5px; }
+.ex .fa b { color: var(--ok); }
+
+/* 易错点 / 时间点 */
+.pits { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 20px 10px; margin: 12px 0; box-shadow: var(--shadow); }
+.pits li { margin: 4px 0; font-size: 14.5px; }
+.pits li::marker { color: #d99a1e; }
+.moments { display: flex; flex-wrap: wrap; gap: 8px; }
+.moment { font-size: 13.5px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; color: var(--ink); }
+.moment b { color: var(--chc); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.moment:hover { border-color: var(--chc); text-decoration: none; }
+.warn { font-size: 13.5px; color: var(--ink-3); margin-top: 10px; }
+
+/* 上下页 */
+.pager { display: flex; gap: 10px; margin-top: 34px; }
+.pager a { flex: 1; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 10px 14px; color: var(--ink); display: flex; flex-direction: column; gap: 1px; box-shadow: var(--shadow); }
+.pager a:hover { border-color: var(--accent); text-decoration: none; }
+.pager a.next { text-align: right; align-items: flex-end; }
+.pager a .dir { font-size: 12px; color: var(--ink-3); }
+.pager a .pt { font-weight: 600; font-size: 14.5px; }
+.pager a.disabled { opacity: 0.4; pointer-events: none; }
+
+/* 总览页 */
+.hero { background: linear-gradient(135deg, color-mix(in srgb, var(--ch2) 12%, var(--panel)), var(--panel) 60%, color-mix(in srgb, var(--ch4) 10%, var(--panel))); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; margin-top: 14px; box-shadow: var(--shadow); }
+.hero h1 { font-size: 32px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.hero p { color: var(--ink-2); margin: 0 0 10px; font-size: 16px; }
+.hero .src { font-size: 14px; color: var(--ink-2); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; text-align: center; }
+.stat b { display: block; font-size: 26px; font-family: var(--math); line-height: 1.2; }
+.stat span { font-size: 12.5px; color: var(--ink-2); }
+.howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.howto .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; box-shadow: var(--shadow); font-size: 14px; color: var(--ink-2); }
+.howto .card b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+.lg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.lg-grid > div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 13.5px; display: flex; align-items: center; gap: 8px; }
+.lg-grid .sym { font-family: var(--math); font-size: 19px; font-weight: 700; padding: 0 5px; border-radius: 5px; }
+.lg-grid .sym.c-v { background: var(--t-v); } .lg-grid .sym.c-a { background: var(--t-a); } .lg-grid .sym.c-x { background: var(--t-x); }
+.lg-grid .sym.c-t { background: var(--t-t); } .lg-grid .sym.c-F { background: var(--t-F); } .lg-grid .sym.c-m { background: var(--t-m); }
+.lg-grid .sym.c-k { background: var(--t-k); } .lg-grid .sym.c-th { background: var(--t-th); }
+.lg-grid small { color: var(--ink-3); display: block; font-size: 11.5px; line-height: 1.3; }
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.tbl th { text-align: left; font-size: 12.5px; color: var(--ink-3); font-weight: 700; padding: 8px 14px; background: var(--panel-2); border-bottom: 1px solid var(--line); letter-spacing: 0.04em; }
+.tbl td { padding: 6px 14px; border-bottom: 1px solid var(--line); font-size: 14.5px; vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td.f { font-family: var(--math); font-size: 17.5px; white-space: nowrap; }
+.tbl td.f .sym { padding: 0 0.04em; }
+.tbl td.f .frac { font-size: 0.9em; }
+.tbl tr { cursor: pointer; }
+.tbl tbody tr:hover td { background: var(--panel-2); }
+.tbl .no { color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 12.5px; width: 30px; }
+.tbl .nm { font-weight: 600; }
+.tbl td.cnt { color: var(--ink-3); font-size: 12.5px; white-space: nowrap; }
+.chcard { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.chcard a { flex: 1 1 200px; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--chc); border-radius: 12px; padding: 12px 15px; color: var(--ink); box-shadow: var(--shadow); }
+.chcard a:hover { text-decoration: none; border-color: var(--chc); }
+.chcard b { display: block; font-size: 16px; }
+.chcard span { font-size: 13px; color: var(--ink-2); }
+
+/* 随机一问 */
+#modal { position: fixed; inset: 0; background: rgba(15, 18, 22, 0.55); display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px; }
+#modal.show { display: flex; }
+#modal .box { background: var(--panel); border-radius: 16px; max-width: 680px; width: 100%; max-height: 86vh; overflow: auto; padding: 22px 26px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
+#modal .box .fcard { box-shadow: none; }
+#modal .bar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 8px; }
+
+.missing { background: rgba(255, 196, 61, 0.14); border-radius: 12px; padding: 14px 18px; color: var(--ink-2); }
+
+/* 打印 */
+@media print {
+  #sidebar, #topbar, .pager, .player, .donebox, .tbtn, #modal { display: none !important; }
+  #layout { margin: 0; }
+  .wrap { max-width: none; padding: 0; }
+  body { background: #fff; font-size: 12pt; }
+  .fcard, .method, .pits, .concept, .ex, .ask { break-inside: avoid; box-shadow: none; }
+  .fcard .ans { display: block; }
+}
+
+@media (max-width: 980px) {
+  #sidebar { transform: translateX(-100%); transition: transform 0.25s ease; box-shadow: 0 0 40px rgba(0, 0, 0, 0.25); }
+  body.nav-open #sidebar { transform: none; }
+  body.nav-open #scrim { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 25; }
+  #layout { margin-left: 0; }
+  #menu { display: inline-flex; }
+  #topbar .inner { padding: 8px 14px; }
+  .wrap { padding: 18px 16px 70px; }
+  .lhead h1 { font-size: 25px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .fml { font-size: 25px; }
+  .tbl td.f { white-space: normal; }
+}
+
+</style>
+</head>
+<body>
+<div id="scrim"></div>
+<aside id="sidebar" aria-label="章节导航">
+  <div id="brand">
+    <div class="kicker">高中物理 · 必修第二册</div>
+    <h1>必修二公式手册</h1>
+    <div class="sub">整理自 <a href="https://space.bilibili.com/439177375/lists/203806?type=season" target="_blank" rel="noopener">北大学长跳跳《高中物理必修2系统课》</a> · 62 讲</div>
+  </div>
+  <div id="progress"><i></i></div>
+  <div id="progtext"><span></span><button data-act="rand" id="randtop" title="从全部公式里随机抽一条来提问">🎲 随机一问</button></div>
+  <div id="searchbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input id="q" type="search" placeholder="搜索公式、物理量、问题…（按 / 聚焦）" autocomplete="off" spellcheck="false">
+  </div>
+  <nav id="nav"></nav>
+  <div id="legend">
+    <div class="lt">颜色 = 物理量</div>
+    <div class="lg">
+      <span><i class="c-v">v</i>速度</span><span><i class="c-a">a g</i>加速度</span><span><i class="c-x">x s h L</i>位移 / 长度</span><span><i class="c-t">t</i>时间</span>
+      <span><i class="c-F">F f N T</i>力</span><span><i class="c-m">m</i>质量</span><span><i class="c-k">k μ</i>系数</span><span><i class="c-th">θ λ</i>角度</span>
+    </div>
+  </div>
+</aside>
+<div id="layout">
+  <div id="topbar"><div class="inner">
+    <button class="tbtn" id="menu" aria-label="打开章节目录">☰ 目录</button>
+    <span id="where"></span>
+    <button class="tbtn" data-act="expand" title="展开或收起本课所有问题的答案">展开全部答案</button>
+    <button class="tbtn" data-act="rand" id="rand" title="快捷键 R">🎲 随机一问</button>
+    <button class="tbtn" id="theme" title="切换深浅色">☾ 深色</button>
+    <button class="tbtn" data-act="print" title="打印本课（答案会全部展开）">打印</button>
+  </div></div>
+  <main id="main"></main>
+</div>
+<div id="modal" role="dialog" aria-modal="true"><div class="box"></div></div>
+<script>
+window.COURSE = {"author":"北大学长跳跳","course":"高中物理必修2系统课","collection":"必修二系统课","source":"https://space.bilibili.com/439177375/lists/203806?type=season","chapters":[{"name":"抛体运动","from":1,"to":13},{"name":"圆周运动","from":14,"to":24},{"name":"万有引力与宇宙航行","from":25,"to":42},{"name":"机械能及其守恒定律","from":43,"to":62}],"lessons":[{"n":1,"title":"曲线运动","sub":"恭喜你，发现宝藏！","bvid":"BV17F411E7sj","duration":2063},{"n":2,"title":"运动的合成与分解","sub":"掰开揉碎讲","bvid":"BV16m4y1d7qT","duration":1595},{"n":3,"title":"两直线运动的合成","sub":"","bvid":"BV1ka411k7k9","duration":1349},{"n":4,"title":"小船过河","sub":"一角法套路小船渡河问题","bvid":"BV1oY411V7Bw","duration":2012},{"n":5,"title":"关联速度问题","sub":"三个步骤彻底拿捏","bvid":"BV1wa411C76L","duration":1849},{"n":6,"title":"平抛运动","sub":"用Geogebra彻底理解平抛","bvid":"BV1mL411K7Bb","duration":1016},{"n":7,"title":"平抛轨迹比较","sub":"一个口诀搞定比大小","bvid":"BV1NT4y1Q7CM","duration":1145},{"n":8,"title":"平抛重要推论","sub":"做题必会！","bvid":"BV14L411K7iS","duration":935},{"n":9,"title":"斜面平抛角度推论","sub":"","bvid":"BV1Qr4y167eW","duration":1013},{"n":10,"title":"斜面平抛比例问题","sub":"目标只有一个：最快解题","bvid":"BV12m4y197A3","duration":1184},{"n":11,"title":"平抛临界","sub":"","bvid":"BV1mb4y1s711","duration":1635},{"n":12,"title":"类平抛","sub":"","bvid":"BV1Z34y1r7dw","duration":768},{"n":13,"title":"斜抛","sub":"斜抛奶奶级详细讲解","bvid":"BV1RZ4y1k7jk","duration":1390},{"n":14,"title":"圆周运动","sub":"给你整得明明白白的","bvid":"BV1DL4y1g7qA","duration":2109},{"n":15,"title":"列表法解传动问题","sub":"小而美的方法","bvid":"BV1Eq4y147vJ","duration":1478},{"n":16,"title":"圆周运动多解问题","sub":"","bvid":"BV1WZ4y1C77E","duration":983},{"n":17,"title":"向心力","sub":"全网最欢乐版本","bvid":"BV1Xi4y1y7J1","duration":2282},{"n":18,"title":"向心加速度","sub":"超多高考真题的一节","bvid":"BV1Tq4y1474E","duration":1199},{"n":19,"title":"圆锥摆","sub":"圆锥摆题型最全总结","bvid":"BV14L411N7uG","duration":1858},{"n":20,"title":"圆盘模型","sub":"学模型要抓核心！","bvid":"BV1EZ4y1r7MQ","duration":2219},{"n":21,"title":"火车转弯","sub":"本质居然是圆锥摆！","bvid":"BV1Yu411Q7T4","duration":1175},{"n":22,"title":"竖直圆绳模型","sub":"","bvid":"BV13T4y1D7QY","duration":1861},{"n":23,"title":"拱桥模型","sub":"","bvid":"BV1H44y1K7X3","duration":1551},{"n":24,"title":"竖直圆杆模型","sub":"","bvid":"BV1RS4y1S7vt","duration":1901},{"n":25,"title":"开普勒三定律","sub":"天体部分开始喽","bvid":"BV1ob4y1H7W4","duration":1868},{"n":26,"title":"万有引力定律","sub":"","bvid":"BV1M44y1T7WM","duration":1534},{"n":27,"title":"割补法与球壳模型","sub":"","bvid":"BV1UL4y1T7Hk","duration":1271},{"n":28,"title":"万有引力与重力的关系","sub":"最通透讲解","bvid":"BV1db4y1p7gr","duration":1397},{"n":29,"title":"天体核心物理量计算","sub":"内含超强估算技巧","bvid":"BV1nL4y1M7jZ","duration":1683},{"n":30,"title":"天体比例问题求解技巧","sub":"","bvid":"BV1oL411P7GK","duration":1498},{"n":31,"title":"卫星比较问题超强口诀","sub":"","bvid":"BV1TS4y1U7u8","duration":918},{"n":32,"title":"黄金代换","sub":"像黄金一样重要的必会技巧！","bvid":"BV1Jr4y1q7v6","duration":1885},{"n":33,"title":"天体+抛体综合","sub":"","bvid":"BV1RL4y1j7j4","duration":1270},{"n":34,"title":"天体质量密度计算","sub":"大题很爱考呦","bvid":"BV1LZ4y1B7aS","duration":1873},{"n":35,"title":"可求解问题","sub":"高考很爱考的题型","bvid":"BV1XY411E76Y","duration":891},{"n":36,"title":"拉格朗日点","sub":"","bvid":"BV1pZ4y1B7EX","duration":472},{"n":37,"title":"卫星追及相遇+冲日问题","sub":"","bvid":"BV1994y1Z7rW","duration":1854},{"n":38,"title":"双星模型","sub":"","bvid":"BV1jF411W7HR","duration":1435},{"n":39,"title":"宇宙速度","sub":"","bvid":"BV1xP4y1M7wX","duration":1126},{"n":40,"title":"近地卫星与同步卫星","sub":"","bvid":"BV1oP4y1N74r","duration":1140},{"n":41,"title":"三兄弟比较问题","sub":"","bvid":"BV1XP4y1N7Bc","duration":885},{"n":42,"title":"卫星变轨","sub":"天体部分完结撒花~","bvid":"BV1Bq4y1Y792","duration":1808},{"n":43,"title":"做功的全网最细讲解","sub":"超多例子，彻底掌握","bvid":"BV1T44y1P7u9","duration":2134},{"n":44,"title":"重力做功和摩擦力做功","sub":"","bvid":"BV1DS4y1m7MY","duration":1738},{"n":45,"title":"等效法解斜面摩擦力做功","sub":"","bvid":"BV1nP4y1K7xK","duration":496},{"n":46,"title":"功率","sub":"","bvid":"BV1aF41137sk","duration":1482},{"n":47,"title":"机车启动","sub":"","bvid":"BV1AS4y127bY","duration":2674},{"n":48,"title":"重力势能与弹性势能","sub":"","bvid":"BV1Wq4y1a79x","duration":1354},{"n":49,"title":"动能和动能定理","sub":"","bvid":"BV1nS4y1P7Co","duration":1739},{"n":50,"title":"动能定理搞定变力做功","sub":"","bvid":"BV1k44y1V73n","duration":2302},{"n":51,"title":"动能定理搞定多过程问题","sub":"","bvid":"BV1K34y1v7p4","duration":2129},{"n":52,"title":"动能定理搞定竖直圆","sub":"","bvid":"BV1Y3411J7Fc","duration":1617},{"n":53,"title":"动能-位移图像","sub":"","bvid":"BV1ri4y1U7i8","duration":1137},{"n":54,"title":"机械能","sub":"","bvid":"BV13Y4y1p7Ye","duration":849},{"n":55,"title":"功能关系","sub":"","bvid":"BV1Xr4y1n7YE","duration":2284},{"n":56,"title":"机械能守恒定律","sub":"","bvid":"BV1SA4y1Q7PS","duration":1392},{"n":57,"title":"小球落弹簧能量分析","sub":"","bvid":"BV1b5411m7qu","duration":1743},{"n":58,"title":"多物体机械能守恒","sub":"","bvid":"BV1H94y1o7jn","duration":2525},{"n":59,"title":"非质点机械能守恒","sub":"","bvid":"BV155411m7XM","duration":969},{"n":60,"title":"能量守恒定律","sub":"认知升级时刻！","bvid":"BV1uF411u7XL","duration":1314},{"n":61,"title":"板块能量分析","sub":"","bvid":"BV1rS4y1a7dz","duration":1729},{"n":62,"title":"传送带能量分析","sub":"必修二完结撒花","bvid":"BV1KY411N7gf","duration":2027}],"content":{"1":{"n":1,"title":"曲线运动","sub":"恭喜你，发现宝藏！","tags":["曲线运动","速度方向","切线","合力方向","轨迹弯曲"],"brief":"物体什么时候会做曲线运动？速度方向在哪？合力指向哪？这一课建立曲线运动的三个基本判断，后面的平抛、圆周运动全靠它。","concepts":[{"term":"曲线运动的速度方向","text":"做曲线运动的物体，在某一时刻的速度方向沿轨迹在该点的**切线方向**，并指向运动前进的一方。速度方向时刻在变，所以曲线运动一定是**变速运动**，一定有加速度。","ask":[{"q":"曲线运动一定是变速运动吗？速率也一定变吗？","a":"一定是变速运动，因为速度方向时刻在变；但速率（速度的大小）不一定变，例如匀速圆周运动的速率就一直不变。"},{"q":"为什么说曲线运动一定有加速度？","a":"速度是矢量，方向变化就是速度变化；只要速度变化，就一定存在加速度。"}]},{"term":"物体做曲线运动的条件","text":"当物体所受**合力方向与速度方向不在同一直线上**时，物体做曲线运动。合力与速度共线（同向或反向）→ 直线运动；不共线 → 曲线运动。","ask":[{"q":"合力恒定不变，物体可能做曲线运动吗？","a":"可能。只要合力方向与速度方向不共线，即使合力是恒力（例如平抛运动只受重力），轨迹也是一条曲线（抛物线）。"},{"q":"物体做曲线运动时，所受合力能为零吗？","a":"不能。合力为零则加速度为零，速度方向不会改变，物体只能保持静止或匀速直线运动。"}]},{"term":"轨迹与合力方向的关系","text":"做曲线运动的物体，轨迹始终夹在**速度方向与合力方向之间**，并且向**合力所指的一侧弯曲**（合力指向轨迹的凹侧）。","ask":[{"q":"已知轨迹和某一点的速度方向，怎样判断合力大致指向哪一侧？","a":"合力一定指向轨迹弯曲的内侧（凹侧）；并且合力与速度分别位于轨迹两侧，轨迹夹在两者之间。"},{"q":"合力方向突然反向（大小不变），轨迹会立刻折回去吗？","a":"不会。速度不能突变，物体先沿原方向继续前进，轨迹从反向点开始逐渐向新的合力方向弯曲，形成一个平滑的拐点而不是尖角。"}]}],"formulas":[{"name":"曲线运动的条件","f":"@vec{F}_{合} 与 @vec{v} 不共线 ⇒ 曲线运动","cond":"合力（加速度）方向与速度方向不共线，是物体做曲线运动的条件。","pit":"“合力不为零”不等于“做曲线运动”：匀加速直线运动的合力也不为零。","vars":{"F_合":"合力","v":"速度"},"ask":[{"q":"合力与速度同向、反向时，物体分别做什么运动？","a":"同向：匀加速直线运动；反向：匀减速直线运动，速度减到零后可能反向再做匀加速直线运动。"},{"q":"只受一个恒力作用的物体，一定做直线运动吗？","a":"不一定。若初速度方向与恒力不共线，物体做匀变速曲线运动，例如平抛运动只受重力，轨迹却是抛物线。"}]},{"name":"曲线运动的速度方向","f":"@vec{v} 沿轨迹切线方向","cond":"任意时刻都成立，切线方向指向运动前进的一侧。","pit":"速度方向不是合力方向，也不要把“沿切线”记成“指向圆心”（那是圆周运动中向心力的方向）。","ask":[{"q":"砂轮磨刀具时，火星沿什么方向飞出？","a":"火星是砂轮边缘脱落的小颗粒，脱离时速度沿边缘的切线方向，所以火星沿切线飞出，形成一圈“火花圆”。"},{"q":"曲线运动中，速度方向不断变化，那加速度的方向一定变化吗？","a":"不一定。平抛运动的加速度始终是 g，方向不变；匀速圆周运动的加速度才时刻指向圆心、不断变化。"}]}],"methods":[{"name":"判断轨迹与合力方向的三步法","steps":["在轨迹上的研究点标出速度方向：沿轨迹切线，指向运动一侧。","画出该点所受合力（或合加速度）的方向。","检查：轨迹是否夹在速度方向与合力方向之间，并且向合力一侧弯曲。"],"when":"题目给出轨迹和若干候选箭头，让你选出可能的合力方向或可能的轨迹。","note":"速度不能突变，轨迹一定是平滑曲线，不会出现尖角。"}],"examples":[{"q":"物体在光滑水平面上受到三个力 $F_1$、$F_2$、$F_3$ 作用而处于静止状态。若只撤去 $F_1$，物体将做什么运动？","keys":["剩余两个力的合力与 $F_1$ 等大反向","物体原来静止，初速度为零"],"ans":"撤去 $F_1$ 后，$F_2$ 与 $F_3$ 的合力与 $F_1$ 等大、反向，是一个恒力。物体原来静止，初速度为零，将在该恒力作用下沿 $F_1$ 的反方向做初速度为零的匀加速直线运动。"},{"q":"上题中若物体原来做匀速直线运动（速度方向与 $F_1$ 不共线），撤去 $F_1$ 后物体做什么运动？","keys":["合力恒定，与速度不共线","匀变速曲线运动"],"ans":"合力恒定，所以加速度恒定；但合力与速度不共线，所以物体做匀变速曲线运动，轨迹是抛物线，向合力的方向弯曲。"}],"pitfalls":["曲线运动的速度方向沿轨迹切线，不是沿合力方向。","合力方向与速度方向不共线才做曲线运动；合力为零或与速度共线都是直线运动。","曲线运动一定是变速运动，但速率不一定变化。","轨迹向合力一侧弯曲，且夹在速度方向与合力方向之间。"],"note":"本课是必修二的地基：先想“速度在哪、合力在哪”，再谈轨迹长什么样。"},"2":{"n":2,"title":"运动的合成与分解","sub":"掰开揉碎讲","tags":["合运动","分运动","平行四边形定则","等时性","独立性"],"brief":"一个复杂的实际运动，可以拆成两个简单的分运动来处理。这一课讲清三件事：谁是合运动、怎么合成与分解、以及「等时性」这条做题时最容易忽略的规则。","concepts":[{"term":"合运动与分运动","text":"物体**实际发生**的运动叫合运动；把它看成几个运动共同进行的结果，这几个运动叫分运动。例如蜡块沿倾斜的玻璃管上升，同时玻璃管向右移动：蜡块斜向上的真实运动是合运动，「沿管上升」和「随管右移」是两个分运动。","ask":[{"q":"怎样在一道题里快速找出合运动？","a":"合运动就是物体实际走过的那条轨迹对应的运动，是肉眼直接看到的运动；分运动则是我们为了方便而人为拆出来的，题目通常用「同时」两个字引出。"},{"q":"分运动是物体真实做的运动吗？","a":"分运动是等效替代的结果，是人为分解出来的，单独看并不是物体真实走过的轨迹；但每一个分运动都遵循各自的运动规律，可以分别列方程。"}]},{"term":"运动的独立性与等时性","text":"**独立性**：每个分运动各自独立进行，互不影响，一个方向的运动不会因为另一个方向的运动而改变。**等时性**：所有分运动与合运动同时开始、同时结束，所用时间相等。","ask":[{"q":"水流动得更快，会不会让小船过河需要更长时间？","a":"不会。过河时间只由垂直河岸方向的分运动决定（独立性），水流只改变沿河岸方向的位置，不改变过河时间。"},{"q":"合位移比分位移大，能否说明合运动用的时间更长？","a":"不能。由等时性，合运动与分运动的时间相等；位移大小不同只是因为方向不同，与时间无关。"}]},{"term":"合成与分解遵循平行四边形定则","text":"位移、速度、加速度都是矢量，它们的合成与分解都遵守**平行四边形定则**（或三角形定则）：以两个分量为邻边作平行四边形，对角线就是合量；分解则是合量已知、按效果拆成两个分量，通常沿互相垂直的两个方向拆。","ask":[{"q":"合速度的大小一定比每个分速度都大吗？","a":"不一定。矢量合成看方向：两分速度夹角为钝角时，合速度可能比其中一个分速度小；只有夹角为锐角或直角时，合速度才大于每个分速度。"},{"q":"为什么分解时通常选互相垂直的两个方向？","a":"互相垂直的两个方向互不影响（独立性），可以分别列方程，而且合成时可以直接用勾股定理，计算最简单。"}]}],"formulas":[{"name":"位移的合成","f":"@vec{s}_{合} = @vec{s}_1 + @vec{s}_2","cond":"同一段时间内，两个分位移与合位移满足平行四边形定则。","pit":"位移是矢量，不能直接把两个分位移的大小相加，除非两者方向相同。","vars":{"s_合":"合位移（实际位移）","s_1":"分位移 1","s_2":"分位移 2"},"ask":[{"q":"两个分位移互相垂直，大小分别为 3 m 和 4 m，合位移多大？","a":"互相垂直时用勾股定理：$@sqrt{3^2 + 4^2}$ m = 5 m，方向与 3 m 分位移夹角的正切为 4/3。"},{"q":"若两个分位移方向相反，合位移怎么求？","a":"取一个方向为正，合位移等于两者之差，方向与较大的那个分位移相同；大小可能比任何一个分位移都小。"}]},{"name":"速度的合成","f":"@vec{v}_{合} = @vec{v}_1 + @vec{v}_2","cond":"同一时刻，两个分速度与合速度满足平行四边形定则。","pit":"只有两分速度垂直时才能用 $@sqrt{v_1^2 + v_2^2}$；不垂直时要先分解到坐标轴再合成。","vars":{"v_合":"合速度（实际速度）","v_1":"分速度 1","v_2":"分速度 2"},"ask":[{"q":"两个分速度大小都是 5 m/s，方向互相垂直，合速度多大？","a":"$v = @sqrt{5^2 + 5^2}$ m/s = $5@sqrt{2}$ m/s ≈ 7.1 m/s，方向与两个分速度各成 45°。"},{"q":"两个分速度大小都是 5 m/s，方向相反，合速度多大？","a":"合速度为零。这说明合速度不一定比分速度大，矢量合成要先看方向。"}]},{"name":"等时性","f":"t_{合} = t_1 = t_2","cond":"分运动与合运动同时开始、同时结束。","pit":"不要认为合位移大所以合运动时间更长；三个时间永远相等，这是连接两个分运动方程的桥梁。","vars":{"t_合":"合运动时间","t_1":"分运动 1 的时间","t_2":"分运动 2 的时间"},"ask":[{"q":"为什么说等时性是解「合成与分解」题目的钥匙？","a":"两个分运动各自有方程，但它们通过同一个时间 $t$ 联系起来：知道了其中一个分运动的时间，就知道了所有分运动和合运动的时间。"},{"q":"一个分运动先停下来、另一个还在继续，等时性还成立吗？","a":"只要两者仍是同一合运动的分运动，它们就必须同时开始、同时结束；如果一个分运动停止，说明合运动本身已经改变，需要重新分解。"}]},{"name":"合运动的轨迹（两个匀速分运动）","f":["x = v_x t，y = v_y t","⇒ y = @frac{v_y}{v_x} x"],"cond":"两个分运动都是匀速直线运动，且从原点出发。","pit":"轨迹是直线不代表速度方向沿坐标轴，合速度方向由 $v_x$、$v_y$ 共同决定。","vars":{"x":"水平分位移","y":"竖直分位移","v_x":"水平分速度","v_y":"竖直分速度","t":"时间"},"ask":[{"q":"消去 $t$ 得到的是直线方程，这说明合运动是什么运动？","a":"匀速直线运动。合速度大小和方向都恒定，轨迹是一条过原点的倾斜直线。"},{"q":"如果 $v_y$ 变大而 $v_x$ 不变，轨迹会怎样变化？","a":"直线变得更陡（斜率 $v_y / v_x$ 变大），合速度方向更靠近 $y$ 轴，但仍然是匀速直线运动。"}]}],"methods":[{"name":"判断合运动性质的通用步骤","steps":["分别求出合加速度与合初速度（矢量合成）。","看合加速度是否恒定：恒定 → 匀变速运动；变化 → 非匀变速运动。","看合初速度与合加速度是否共线：共线 → 直线运动；不共线 → 曲线运动。"],"when":"题目给出两个分运动的规律，问合运动是直线还是曲线、匀速还是变速。","note":"合加速度为零时物体做匀速直线运动，这是最简单的情形。"},{"name":"分解实际运动求轨迹","steps":["把实际运动分解到互相垂直的 $x$、$y$ 两个方向。","对每个方向分别列运动学方程 $x(t)$、$y(t)$。","消去时间 $t$，得到 $y$ 与 $x$ 的关系，就是轨迹方程。"],"when":"题目问轨迹形状（直线、抛物线）或某时刻的位置、速度。","note":"求速度时先求各分量再矢量合成；先想清楚每个分运动的规律，再列方程。"}],"examples":[{"q":"玻璃管中的蜡块沿管以 $v_y$ = 0.1 m/s 匀速上升，同时玻璃管以 $v_x$ = 0.2 m/s 向右匀速移动。蜡块相对于桌面的运动是什么运动？轨迹方程是什么？","keys":["两分运动都是匀速直线运动","合速度恒定，轨迹为直线"],"ans":"蜡块同时参与两个匀速直线运动，合速度大小 $v = @sqrt{0.1^2 + 0.2^2}$ m/s = $0.1@sqrt{5}$ m/s ≈ 0.22 m/s，方向恒定，所以蜡块做匀速直线运动。由 $x = 0.2t$、$y = 0.1t$ 消去 $t$，得 $y = 0.5x$，是一条过原点、斜率为 0.5 的直线。"},{"q":"若蜡块沿管匀速上升的同时，玻璃管由静止开始向右匀加速运动（加速度 $a$），蜡块的合运动是什么运动？","keys":["合加速度恒定且沿 $x$ 方向","合初速度只有 $y$ 分量，与加速度不共线"],"ans":"合加速度恒为 $a$（沿 $x$ 方向），合初速度沿 $y$ 方向，两者不共线，所以蜡块做匀变速曲线运动；由 $x = @frac{1}{2} a t^2$、$y = v_y t$ 消去 $t$ 得 $x = @frac{a}{2 v_y^2} y^2$，轨迹是抛物线（类平抛）。"}],"pitfalls":["合运动是物体实际发生的运动，分运动是人为拆出来的等效运动。","合运动与分运动具有等时性：时间相等，这是列方程的桥梁。","位移、速度、加速度的合成与分解都遵守平行四边形定则，不能直接把大小相加。","两个匀速直线运动的合运动一定是匀速直线运动；但有匀变速分运动时，合运动可能是曲线。"],"note":"先找合运动（实际轨迹），再按互相垂直的方向拆分运动，最后用「等时」把两个方向联立，这三句话就是本课的全部。"},"3":{"n":3,"title":"两直线运动的合成","sub":"直线加直线，一定是直线吗？","tags":["运动的合成","匀变速曲线运动","共线判断","类平抛","合运动性质"],"brief":"两个直线运动合起来，可能是直线，也可能是曲线。这一课给你一把尺子：看合初速度与合加速度是否共线，一眼判断合运动的性质。","concepts":[{"term":"两个匀速直线运动的合运动","text":"两个分运动的加速度都为零，合加速度为零，合速度恒定不变，所以合运动一定是**匀速直线运动**，与两个分速度的夹角无关。","ask":[{"q":"两个匀速直线运动的速度互相垂直，合运动是曲线吗？","a":"不是。合速度的大小和方向都恒定，合加速度为零，物体沿合速度方向做匀速直线运动。"},{"q":"两个分速度大小相等、方向相反，合运动是什么？","a":"合速度为零，物体保持静止；速度为零的匀速直线运动就是静止，仍属于合加速度为零的情形。"}]},{"term":"一个匀速直线运动与一个匀变速直线运动的合成","text":"合加速度恒定（等于那个匀变速分运动的加速度），所以合运动一定是**匀变速运动**；轨迹是直线还是曲线，取决于合初速度与合加速度是否共线。一个方向匀速、另一个方向初速为零的匀加速时，合初速度与合加速度互相垂直，合运动是匀变速曲线运动（类平抛）。","ask":[{"q":"水平匀速、竖直匀加速，为什么合运动一定是曲线？","a":"合初速度沿水平方向，合加速度沿竖直方向，两者垂直（不共线），物体做曲线运动，轨迹是抛物线，这就是平抛运动的来历。"},{"q":"什么情况下一个匀速和一个匀变速合起来仍是直线？","a":"当匀速分运动的方向与匀变速分运动的方向在同一直线上时（例如同向或反向），合初速度与合加速度共线，合运动是匀变速直线运动。"}]},{"term":"两个匀变速直线运动的合运动","text":"两个分加速度都恒定，合加速度也恒定，合运动一定是**匀变速运动**。用「分量比」判断轨迹：若 $@frac{v_{0x}}{v_{0y}} = @frac{a_x}{a_y}$（合初速度与合加速度共线），是匀变速直线运动；否则是匀变速曲线运动。","ask":[{"q":"两个匀变速直线运动的合运动可能是匀速直线运动吗？","a":"可能。若两个分加速度大小相等、方向相反，合加速度为零，合运动就是匀速直线运动。"},{"q":"合加速度恒定的曲线运动，速率一定增大吗？","a":"不一定。合加速度与合速度夹角为锐角（或同向）时速率增大，夹角为钝角时速率减小，夹角为直角的瞬间速率不变。"}]}],"formulas":[{"name":"合速度大小（两分速度垂直）","f":"v_{合} = @sqrt{v_x^2 + v_y^2}","cond":"两个分运动方向互相垂直。","pit":"分速度不垂直时不能直接用勾股定理，应先分解到坐标轴上再合成。","vars":{"v_合":"合速度","v_x":"x 方向分速度","v_y":"y 方向分速度"},"ask":[{"q":"两个分速度大小分别为 3 m/s 和 4 m/s 且互相垂直，合速度多大？","a":"$v = @sqrt{3^2 + 4^2}$ m/s = 5 m/s；方向与 3 m/s 分速度的夹角正切为 4/3。"},{"q":"两个分速度大小都为 5 m/s、方向相反，合速度多大？","a":"合速度为零：两个分速度恰好互相抵消，物体在该时刻的速度为零。这说明合速度不一定比分速度大，矢量合成要先看方向。"}]},{"name":"合位移大小","f":"s_{合} = @sqrt{x^2 + y^2}","cond":"两个分位移沿互相垂直的 $x$、$y$ 方向，且用同一个时间计算。","pit":"位移要按同一时间累计；两个方向的位移必须用同一个 $t$ 计算。","vars":{"s_合":"合位移","x":"x 方向位移","y":"y 方向位移"},"ask":[{"q":"已知 $x$ = 15 m、$y$ = 50 m，合位移多大？","a":"$s = @sqrt{15^2 + 50^2}$ m = $@sqrt{2725}$ m ≈ 52.2 m，方向与 $x$ 轴夹角约为 73°。"},{"q":"合位移的方向就是合速度的方向吗？","a":"不一定。只有在匀速直线运动中两者才始终相同；在曲线运动中，位移方向（起点指向终点）与某时刻的速度方向一般不同。"}]},{"name":"共线判据（匀变速直线还是曲线）","f":["@frac{a_x}{a_y} = @frac{v_{0x}}{v_{0y}} ⇒ 匀变速直线运动","@frac{a_x}{a_y} ≠ @frac{v_{0x}}{v_{0y}} ⇒ 匀变速曲线运动"],"cond":"两个分运动都是匀变速直线运动，且合加速度不为零。","pit":"比例式里分母为零时要单独判断：例如 $a_y$ = 0 而 $v_{0y}$ ≠ 0，合加速度与合初速度一定不共线，是曲线运动。","vars":{"a_x":"x 方向加速度","a_y":"y 方向加速度","v_0x":"x 方向初速度","v_0y":"y 方向初速度"},"ask":[{"q":"为什么「分量比相等」就能说明共线？","a":"两个矢量若每个分量都成同一比例，它们的方向就相同或相反，即共线；分量比相等就是共线的坐标语言。"},{"q":"若合加速度为零，还需要看共线吗？","a":"不需要。合加速度为零时物体做匀速直线运动，与初速度方向无关，直接判定为匀速直线运动。"}]},{"name":"一匀速一匀加速的轨迹","f":["x = v_0 t，y = @frac{1}{2} a t^2","⇒ y = @frac{a}{2 v_0^2} x^2"],"cond":"x 方向匀速、y 方向初速为零的匀加速，从原点出发。","pit":"这是抛物线方程，不是直线；不要把 $y$ 与 $x$ 误当成成正比。","vars":{"x":"x 方向位移","y":"y 方向位移","v_0":"x 方向的匀速速度","a":"y 方向加速度","t":"时间"},"ask":[{"q":"从方程看，$y$ 与 $x$ 的关系说明了轨迹是什么形状？","a":"$y$ 与 $x^2$ 成正比，是顶点在原点、开口沿 $y$ 方向的抛物线，即类平抛轨迹。"},{"q":"轨迹上某点的速度方向怎么求？","a":"先求该点的两个分速度 $v_x = v_0$、$v_y = a t$，再矢量合成，合速度方向沿轨迹在该点的切线方向。"}]}],"methods":[{"name":"「三看」判断合运动性质","steps":["看合加速度：为零 → 匀速直线；恒定 → 匀变速；变化 → 非匀变速。","看合初速度与合加速度是否共线：共线 → 直线；不共线 → 曲线。","看合加速度与合速度的夹角：锐角加速，钝角减速，直角时速率瞬时不变。"],"when":"任何「判断合运动性质」的选择题，先找合加速度和合初速度这两把尺子。","note":"两步都要用矢量合成（平行四边形定则），不要只看其中一个分运动。"},{"name":"共线判断的坐标法","steps":["把两个分运动的初速度、加速度分别写到 $x$、$y$ 轴上。","比较 $a_x / a_y$ 与 $v_{0x} / v_{0y}$ 是否相等。","相等 → 共线 → 直线；不相等 → 不共线 → 曲线；分母为零时单独分析。"],"when":"两个分运动都是匀变速直线运动，题目问合轨迹的形状。","note":"也可以求出合加速度与合初速度的大小和方向，直接比较方向角。"}],"examples":[{"q":"物体在 $x$ 方向以 3 m/s 匀速运动，在 $y$ 方向由静止开始以 4 m/s² 匀加速运动。求 5 s 末物体的速度大小和位移大小。","keys":["两方向独立，时间相同","分速度、分位移分别求，再用勾股定理"],"ans":"$x$ 方向：$v_x$ = 3 m/s，$x$ = 15 m；$y$ 方向：$v_y$ = $a t$ = 20 m/s，$y$ = $@frac{1}{2} a t^2$ = 50 m。合速度 $v = @sqrt{3^2 + 20^2}$ m/s = $@sqrt{409}$ m/s ≈ 20.2 m/s；合位移 $s = @sqrt{15^2 + 50^2}$ m ≈ 52.2 m。合运动是匀变速曲线运动。"},{"q":"物体在 $x$ 方向初速度 4 m/s、加速度 2 m/s²，在 $y$ 方向初速度 2 m/s、加速度 1 m/s²，都为恒量。判断合运动的性质。","keys":["合加速度恒定","比较分量比"],"ans":"合加速度恒定，合运动是匀变速运动。$a_x / a_y$ = 2，$v_{0x} / v_{0y}$ = 2，比值相等且同号，合初速度与合加速度同向共线，所以物体做匀加速直线运动，合加速度 $@sqrt{2^2 + 1^2}$ m/s² = $@sqrt{5}$ m/s² ≈ 2.2 m/s²。"},{"q":"若上题改为 $x$ 方向初速度 4 m/s、加速度 1 m/s²，$y$ 方向初速度 2 m/s、加速度 2 m/s²，合运动又是什么？","keys":["合加速度仍恒定","分量比不相等"],"ans":"$a_x / a_y$ = 0.5，$v_{0x} / v_{0y}$ = 2，比值不相等，合初速度与合加速度不共线，物体做匀变速曲线运动，轨迹是抛物线。"}],"pitfalls":["两个直线运动的合运动不一定是直线运动：关键看合初速度与合加速度是否共线。","两个匀速直线运动的合运动一定是匀速直线运动。","合速度、合位移不一定比分速度、分位移大，矢量合成要先看方向。","合运动的时间等于每个分运动的时间，列方程时要用同一个 $t$。"],"note":"记住一句口诀：加速度恒定看共线，共线直线、不共线曲线；加速度为零匀速直线。"},"4":{"n":4,"title":"小船过河","sub":"一角法套路小船渡河问题","tags":["小船过河","最短时间","最短位移","一角法","运动的合成"],"brief":"小船过河是「运动的合成与分解」最经典的考题，只问两件事：时间最短、位移最短。记住「垂直分量决定时间」，再学会设一个角，所有变化都能应付。","concepts":[{"term":"模型与两个速度","text":"船在静水中的速度 $v_{船}$ 由船头指向决定（俗称「船速」），水流速度 $v_{水}$ 沿河岸方向，河宽为 $d$。船的实际速度是两者的矢量和：$@vec{v}_{合} = @vec{v}_{船} + @vec{v}_{水}$。船头指向不等于实际运动方向。","ask":[{"q":"船头正对岸，船会沿直线到达正对岸吗？","a":"不会。水会把船冲向下游，实际速度是船速与水速的矢量和，方向斜向下游，船会到达对岸偏下游的位置。"},{"q":"船速、水速都不变，船的实际轨迹是什么形状？","a":"两个匀速直线运动的合运动仍是匀速直线运动，所以轨迹是一条倾斜的直线。"}]},{"term":"最短时间：船头正对岸","text":"过河时间只由**垂直河岸方向的分速度**决定。船头垂直河岸时垂直分量最大（等于 $v_{船}$），时间最短 $t_{min} = d / v_{船}$，与水速无关。此时船被冲向下游的距离为 $x = v_{水} t_{min}$。","ask":[{"q":"为什么水速不影响最短过河时间？","a":"由运动的独立性，沿河岸方向的水流不影响垂直河岸方向的运动；只要垂直分量不变，过河时间就不变。"},{"q":"船头斜向上游，过河时间会比船头正对岸更短吗？","a":"不会。斜向时垂直分量是 $v_{船} @sin θ$，小于 $v_{船}$，时间反而更长；船头正对岸时垂直分量最大，时间最短。"}]},{"term":"最短位移：分两种情况","text":"若 $v_{船} > v_{水}$，船头斜向上游使合速度恰好垂直河岸，位移最短且等于河宽 $d$；若 $v_{船} < v_{水}$，无论船头怎么指，合速度都不能垂直河岸，此时让船头方向与合速度方向垂直，位移最短，为 $s_{min} = @frac{v_{水}}{v_{船}} d$，大于河宽。","ask":[{"q":"为什么船速小于水速时不可能垂直过河？","a":"垂直过河要求合速度沿垂直河岸方向，即沿河岸方向的合分量为零，需要船速沿上游的分量抵消水速；船速小于水速时抵消不了，合速度必然偏向下游。"},{"q":"船速大于水速时垂直过河，船头应指向哪里？","a":"船头斜向上游，与上游河岸的夹角 $θ$ 满足 $@cos θ = v_{水} / v_{船}$，使船速沿上游的分量恰好抵消水速。"}]}],"formulas":[{"name":"最短过河时间","f":"t_{min} = @frac{d}{v_{船}}","cond":"船头垂直河岸（指向正对岸）。","pit":"与水速无关；水速只影响下漂距离，不影响时间。","vars":{"t_min":"最短过河时间","d":"河宽","v_船":"船在静水中的速度"},"ask":[{"q":"河宽 200 m、船速 5 m/s，最短过河时间是多少？","a":"$t = 200 / 5$ s = 40 s，此时船头正对岸，无论水速多大都是 40 s。"},{"q":"船头与河岸成 30° 角时，过河时间是多少？","a":"垂直分量为 $v_{船} @sin 30°$，时间为 $t = d / (v_{船} @sin 30°)$ = $2d / v_{船}$，是最短时间的 2 倍。"}]},{"name":"最短时间对应的下漂距离","f":"x = @frac{v_{水} d}{v_{船}}","cond":"船头垂直河岸过河。","pit":"船到达的是对岸偏下游处，不是正对岸；漂多远只看水速和时间。","vars":{"x":"沿河岸下漂的距离","v_水":"水流速度","d":"河宽","v_船":"船在静水中的速度"},"ask":[{"q":"河宽 200 m、船速 5 m/s、水速 3 m/s，船头正对岸时漂多远？","a":"$t$ = 40 s，下漂 $x = 3 × 40$ m = 120 m，船到达正对岸下游 120 m 处。"},{"q":"水速变大一倍，下漂距离怎样变化？","a":"时间不变，下漂距离与水速成正比，也变为原来的 2 倍。"}]},{"name":"垂直过河（船速大于水速）","f":["t = @frac{d}{@sqrt{v_{船}^2 - v_{水}^2}}","@cos θ = @frac{v_{水}}{v_{船}}"],"cond":"船速大于水速，船头斜向上游，合速度垂直河岸。","pit":"过河速度是 $@sqrt{v_{船}^2 - v_{水}^2}$ 而不是 $v_{船}$，所以时间比最短时间长；位移最短但时间不是最短。","vars":{"t":"过河时间","d":"河宽","v_船":"船在静水中的速度","v_水":"水流速度","θ":"船头与上游河岸的夹角"},"ask":[{"q":"河宽 200 m、船速 5 m/s、水速 3 m/s，垂直过河需要多长时间？","a":"合速度 $= @sqrt{5^2 - 3^2}$ m/s = 4 m/s，$t = 200 / 4$ s = 50 s；船头与上游河岸夹角满足 $@cos θ = 3 / 5$，即 $θ$ = 53°。"},{"q":"为什么垂直过河的时间比最短时间长？","a":"斜向上游后，垂直河岸的分量变为 $@sqrt{v_{船}^2 - v_{水}^2}$，小于 $v_{船}$，所以时间变长；最短时间和最短位移不能同时实现。"}]},{"name":"最短位移（船速小于水速）","f":"s_{min} = @frac{v_{水}}{v_{船}} d","cond":"船速小于水速，船头方向与合速度方向垂直。","pit":"此时不可能垂直过河，最短位移大于河宽；船头指向不是垂直河岸，而是与合速度垂直。","vars":{"s_min":"最短位移","v_水":"水流速度","v_船":"船在静水中的速度","d":"河宽"},"ask":[{"q":"河宽 100 m、船速 2 m/s、水速 4 m/s，最短位移是多少？","a":"船速小于水速，最短位移 $s = (4 / 2) × 100$ m = 200 m；船到达对岸时已被冲到下游约 173 m 处。"},{"q":"船速等于水速时，能垂直过河吗？","a":"不能。船头必须正指上游才能不被冲走，此时合速度为零，根本无法过河；只要过河，合速度就偏向下游，位移一定大于河宽。"}]},{"name":"一角法通式","f":["t = @frac{d}{v_{船} @sin θ}","x = (v_{水} - v_{船} @cos θ) t"],"cond":"$θ$ 为船头与上游河岸的夹角，$0° < θ < 180°$。","pit":"$x$ 的正负号表示方向：$x > 0$ 向下游漂，$x < 0$ 向上游偏；不要把夹角量成与下游河岸的角。","vars":{"t":"过河时间","x":"沿河岸的位移（下游为正）","d":"河宽","v_船":"船在静水中的速度","v_水":"水流速度","θ":"船头与上游河岸的夹角"},"ask":[{"q":"用通式说明，为什么 $θ$ = 90° 时时间最短？","a":"$t = d / (v_{船} @sin θ)$ 中 $@sin θ$ 在 90° 时最大为 1，分母最大，时间最小；这正是「船头正对岸」。"},{"q":"要恰好到达正对岸（$x$ = 0），$θ$ 应满足什么？","a":"令 $x$ = 0 得 $@cos θ = v_{水} / v_{船}$，这就是垂直过河时船头与上游河岸的夹角，前提是 $v_{船} > v_{水}$。"}]}],"methods":[{"name":"小船过河三步法","steps":["画矢量三角形：$@vec{v}_{船}$（船头方向）、$@vec{v}_{水}$（沿河岸）、$@vec{v}_{合}$（实际方向）。","看清问题问「时间」还是「位移」：时间只看垂直河岸的分量，位移看合速度方向。","选公式：时间最短 → 船头正对岸；位移最短 → 先比较 $v_{船}$ 与 $v_{水}$。"],"when":"所有小船过河问题，包括「船头指向」「到达位置」「最短时间 / 位移」三类问法。","note":"题目若说「船头指向」，指的是 $v_{船}$ 的方向，不是实际运动方向。"},{"name":"一角法：设角、列式、求极值","steps":["设船头与上游河岸夹角 $θ$，写出 $t = d / (v_{船} @sin θ)$。","写沿河岸位移 $x = (v_{水} - v_{船} @cos θ) t$。","按要求求极值或令 $x$ = 0；结果若出现 $@sin θ$ 大于 1，说明该要求无法实现。"],"when":"题目给出角度、要求定点到达或求极值，用通式比画图更不容易错。","note":"$@sin θ$ 大于 1 时说明假设不成立，例如船速小于水速时「垂直过河」的解。"}],"examples":[{"q":"河宽 $d$ = 200 m，船速 $v_{船}$ = 5 m/s，水速 $v_{水}$ = 3 m/s。求最短过河时间及此时船的下漂距离。","keys":["船头正对岸时间最短","下漂距离 = 水速 × 时间"],"ans":"最短时间 $t_{min} = d / v_{船}$ = 200 / 5 s = 40 s。下漂距离 $x = v_{水} t$ = 3 × 40 m = 120 m，船到达正对岸下游 120 m 处。"},{"q":"同一条河、同一艘船，若要恰好到达正对岸，船头应指向哪里？过河用多长时间？","keys":["船速大于水速，可垂直过河","船头斜向上游抵消水速"],"ans":"船速大于水速，可垂直过河。$@cos θ = v_{水} / v_{船}$ = 3 / 5，$θ$ = 53°，船头与上游河岸成 53° 角。合速度 $@sqrt{5^2 - 3^2}$ m/s = 4 m/s，过河时间 $t$ = 200 / 4 s = 50 s。"},{"q":"河宽 100 m，船速 2 m/s，水速 4 m/s。求最短过河时间和最短位移。","keys":["最短时间仍为 $d / v_{船}$","船速小于水速，最短位移用 $v_{水} d / v_{船}$"],"ans":"最短时间 $t_{min}$ = 100 / 2 s = 50 s，此时下漂 $4 × 50$ m = 200 m。船速小于水速，无法垂直过河；当船头方向与合速度方向垂直时位移最短，$s_{min} = (v_{水} / v_{船}) d$ = 2 × 100 m = 200 m。"}],"pitfalls":["过河时间只由垂直河岸的分速度决定，与水速无关。","最短时间：船头正对岸；最短位移：先比较船速与水速的大小。","船速小于水速时不可能垂直过河，最短位移大于河宽。","船头指向不是实际运动方向，实际方向由合速度决定。"],"note":"「一角法」一句话：设船头与上游河岸的夹角 θ，垂直分量定时间，沿岸分量定漂移，剩下的就是解三角形。"},"5":{"n":5,"title":"关联速度问题","sub":"三个步骤彻底拿捏","tags":["关联速度","绳模型","杆模型","速度分解","沿绳分速度相等"],"brief":"一根绳（或一根杆）连着两个物体，一个动、另一个跟着动，它们的速度有什么关系？记住一句话：沿绳（杆）方向的分速度大小相等，再用三步法把等式列出来。","concepts":[{"term":"为什么沿绳方向的分速度相等","text":"绳不可伸长，所以绳长不变：单位时间内绳沿着自身方向「缩短」或「伸长」的长度，两端必须相同，否则绳就会被拉长或松弛。把两端物体的**实际速度**分别分解到沿绳方向和垂直绳方向，沿绳方向的两个分量大小必定相等。杆同理（杆既不能伸长也不能压缩）。","ask":[{"q":"绳两端物体的速度大小一定相等吗？","a":"不一定。相等的只是沿绳方向的分速度；两端速度方向通常不同，大小一般也不同，垂直于绳方向的分量也不相等。"},{"q":"如果绳是弯曲的（绕过滑轮），「沿绳方向相等」还对吗？","a":"对，但要分段看：同一根绳绕过定滑轮后被分成两段，每一段绳长都在变化，两段沿绳方向的速度大小仍相等（滑轮只改变绳的方向，不改变绳上各点沿绳方向的速度大小）。"}]},{"term":"分解谁：物体的实际速度是合速度","text":"分解的对象必须是物体的**实际运动速度**（合速度）。例如小车水平前进，小车的速度是水平的，把它分解为「沿绳方向」和「垂直绳方向」两个分量；沿绳分量就是绳被拉动的速度，也就是另一端物体上升（或下降）的速度。","ask":[{"q":"为什么不能把绳的速度分解到物体的运动方向上？","a":"物体实际怎么动，合速度就在哪个方向；分运动是人为拆出来的等效运动，只能拆合速度，不能反过来把「绳的速度」当成合速度去拆。"},{"q":"分解出垂直于绳的分量有什么物理意义？","a":"垂直分量使绳绕滑轮（或绕接触点）转动，改变绳的方向；它不改变绳长，所以与另一端物体的速度大小无关。"}]},{"term":"绳模型与杆模型的区别","text":"**绳模型**：绳只能拉、不能推，绷紧时沿绳方向的分速度相等。**杆模型**：杆既能拉又能推，两端沿杆方向的分速度相等；若杆的一端被限制在轨道上（如沿墙、沿地面滑动），还要结合轨道的几何关系找夹角。","ask":[{"q":"杆两端沿杆方向的分速度相等，垂直杆方向的分量呢？","a":"垂直杆方向的分量一般不相等，它们使杆转动；只有当杆平动（方向不变）时，两端速度才完全相同。"},{"q":"绳松弛时还能用「沿绳分速度相等」吗？","a":"不能。绳松弛时没有约束力，两端物体各自动、互不影响；只有绳绷紧时，沿绳分速度才相等。"}]}],"formulas":[{"name":"沿绳（杆）方向分速度相等","f":"v_1 @cos α = v_2 @cos β","cond":"绳（杆）不可伸长；α、β 分别是两物体的速度与绳（杆）方向的夹角。","pit":"相等的是沿绳方向的分量，不是速度大小；两个夹角要分别量「各自速度」与绳方向的夹角。","vars":{"v_1":"物体 1 的实际速度","v_2":"物体 2 的实际速度","α":"物体 1 的速度与绳（杆）方向的夹角","β":"物体 2 的速度与绳（杆）方向的夹角"},"ask":[{"q":"若两物体速度都与绳共线（α = β = 0），它们的速度有什么关系？","a":"此时沿绳分量就是速度本身，两物体速度大小相等、方向相同或相反，相当于用绳直接拖着走。"},{"q":"某物体速度与绳方向垂直（夹角 90°）时，它的沿绳分量是多少？","a":"为零。它不改变绳长，绳另一端物体此刻沿绳方向的速度为零，这种位置常出现在「速度最小」的临界问题里。"}]},{"name":"速度的分解（沿绳与垂直绳）","f":["v_{∥} = v @cos θ","v_{⊥} = v @sin θ"],"cond":"把物体的实际速度 v 分解到沿绳方向与垂直绳方向，θ 为 v 与绳方向的夹角。","pit":"分解的是物体的实际速度；不要把它写成「绳的速度 × cos θ」。夹角变小（θ → 0）时沿绳分量接近 v。","vars":{"v_∥":"沿绳方向的分速度","v_⊥":"垂直绳方向的分速度","v":"物体的实际速度","θ":"实际速度与绳方向的夹角"},"ask":[{"q":"分速度 v_∥ 和 v_⊥ 与实际速度 v 满足什么关系？","a":"它们是互相垂直的两个分量，满足 $v^2 = v_{∥}^2 + v_{⊥}^2$，所以合速度大小一定大于或等于每个分速度。"},{"q":"θ 越大（速度方向越偏离绳方向），沿绳分量怎么变？","a":"θ 增大时 @cos θ 减小，沿绳分量减小；θ = 90° 时减小到零，此时物体只在「转动绳」而不「拉动绳」。"}]},{"name":"小车通过定滑轮拉物体","f":"v_{物} = v_{车} @cos θ","cond":"小车沿水平面运动，绳与水平方向夹角为 θ，定滑轮另一端竖直拉物体。","pit":"物体速度小于车速，且随 θ 减小而增大；不要写成 $v_{车} = v_{物} @cos θ$。","vars":{"v_物":"被拉物体的速度（等于沿绳分量）","v_车":"小车的速度（水平，是合速度）","θ":"绳与水平方向的夹角"},"ask":[{"q":"小车匀速前进，被拉的物体做匀速运动吗？","a":"不做。小车远离滑轮时 θ 逐渐减小，$v_{物} = v_{车} @cos θ$ 逐渐增大，物体做加速运动（速度越来越大，接近车速）。"},{"q":"把 $v_{物} = v_{车} @cos θ$ 写反成 $v_{车} = v_{物} @cos θ$ 会怎样？","a":"会得出物体速度大于车速的错误结论；合速度是小车的实际速度，被分解的是它，所以 $v_{物}$ 只是它的一个分量，不可能更大。"}]}],"methods":[{"name":"关联速度三步法","steps":["找出每个物体的实际运动方向，这就是它的合速度方向。","把合速度分解为沿绳（杆）方向与垂直绳（杆）方向的两个分量。","令两端沿绳（杆）方向的分量相等，列方程求解。"],"when":"绳、杆连接的两个物体，已知一个物体的速度求另一个。","note":"拿不准谁大谁小时，用「合速度不小于分速度」检验：被分解的那个速度一定是较大的。"},{"name":"微元法理解「沿绳相等」","steps":["设极短时间 Δt 内，物体沿绳方向移动了 $v @cos θ · Δt$ 的长度。","同一时间内绳长的改变量必须等于这个长度（绳不可伸长）。","两端各自写出「沿绳位移」，令它们相等，再同时除以 Δt，就得到沿绳分速度相等。"],"when":"对「为什么沿绳分速度相等」感到抽象时，用小位移推一遍就明白。","note":"这就是速度投影定理：刚性绳（杆）两端的速度在绳（杆）方向的投影相等。"}],"examples":[{"q":"小车以 4 m/s 的速度在水平地面上向右匀速运动，通过定滑轮用轻绳提起物体 A。当绳与水平方向成 60° 角时，物体 A 上升的速度是多大？","keys":["小车的速度是合速度","沿绳分量 = 物体 A 的速度"],"ans":"小车的实际速度 $v_{车}$ = 4 m/s、水平向右，把它分解：沿绳方向的分量 $v_{车} @cos 60°$ = 4 × 0.5 m/s = 2 m/s。绳沿自身方向被拉动的速度等于物体 A 上升的速度，所以 $v_{A}$ = 2 m/s，方向竖直向上。"},{"q":"物体 A、B 用不可伸长的轻绳连接，A 的速度为 4 m/s、与绳成 53° 角，B 的速度与绳成 37° 角。求 B 的速度大小。","keys":["两端沿绳分速度相等","cos 53° = 0.6，cos 37° = 0.8"],"ans":"由沿绳分速度相等：$4 × @cos 53° = v_{B} × @cos 37°$，即 4 × 0.6 = $v_{B}$ × 0.8，解得 $v_{B}$ = 3 m/s。B 的速度比 A 小，因为 B 的速度更贴近绳的方向。"},{"q":"直杆 AB 的下端 B 沿水平地面向右滑动，上端 A 沿竖直墙下滑。杆与地面成 37° 角时，A 下滑的速度为 4 m/s，求 B 的速度。","keys":["A 的速度竖直向下，与杆夹角 53°","B 的速度水平向右，与杆夹角 37°"],"ans":"A 的速度竖直、杆与地面成 37°，所以 A 的速度与杆的夹角为 90° − 37° = 53°；B 的速度水平，与杆的夹角为 37°。由沿杆分速度相等：$4 × @cos 53° = v_{B} × @cos 37°$，4 × 0.6 = $v_{B}$ × 0.8，$v_{B}$ = 3 m/s，方向水平向右。"}],"pitfalls":["分解的永远是物体的实际速度（合速度），不能把绳的速度当作合速度去分解。","绳（杆）两端相等的是沿绳（杆）方向的分速度，不是速度大小。","夹角要量「速度与绳（杆）方向」的夹角，不要量成与地面或墙的夹角。","合速度一定不小于每个分速度：算出被拉的物体速度大于车速，一定写反了。"],"note":"三句话记牢关联速度：实际速度是合速度；沿绳、垂直绳两方向分解；沿绳分量相等列方程。"},"6":{"n":6,"title":"平抛运动","sub":"用GeoGebra彻底理解平抛","tags":["平抛运动","运动的分解","飞行时间","落地速度","轨迹方程"],"brief":"平抛运动是「运动的合成与分解」的第一个标准应用：水平方向匀速直线、竖直方向自由落体。这一课把所有平抛公式一次讲清，后面的推论、斜面问题都建立在这里。","concepts":[{"term":"什么是平抛运动","text":"物体只在**重力**作用下，以水平方向的初速度抛出的运动叫平抛运动。它的加速度恒为重力加速度 $g$、方向竖直向下，与初速度垂直，所以平抛运动是**匀变速曲线运动**，轨迹是抛物线。","ask":[{"q":"平抛运动为什么是匀变速运动？","a":"物体只受重力，合力恒定不变，所以加速度恒为 $g$、大小方向都不变，因此是匀变速运动（速率在变，但加速度不变）。"},{"q":"平抛运动的速度大小和方向都在变，那什么是「不变」的？","a":"加速度不变（始终是 $g$）；水平方向的分速度不变（始终是 $v_0$）。"}]},{"term":"平抛运动的分解","text":"把平抛运动分解为两个互相垂直的分运动：**水平方向**不受力，做匀速直线运动，速度恒为 $v_0$；**竖直方向**只受重力、初速度为零，做自由落体运动。两个分运动同时开始、同时结束，通过同一个时间 $t$ 联系。","ask":[{"q":"为什么水平方向是匀速直线运动？","a":"物体在水平方向不受力（忽略空气阻力），由牛顿第一定律，水平方向的分速度保持初速度 $v_0$ 不变。"},{"q":"平抛运动在空中飞行的时间由什么决定？","a":"只由下落的高度决定，与初速度无关：竖直方向是自由落体，$h = @frac{1}{2} g t^2$，所以 $t = @sqrt{2h / g}$，高度相同时间就相同。"}]},{"term":"速度方向与位移方向不同","text":"平抛运动中，某时刻的**速度方向**沿轨迹切线，**位移方向**从抛出点指向该点，两者一般不重合。速度偏角（与水平方向的夹角 θ）满足 $@tan θ = v_y / v_0$，位移偏角 α 满足 $@tan α = y / x$，并且 $@tan θ = 2 @tan α$（推论见第 8 讲）。","ask":[{"q":"为什么速度偏角总大于位移偏角？","a":"因为 $@tan θ = 2 @tan α$，正切越大角度越大，所以速度方向总比位移方向更陡（更接近竖直）。"},{"q":"速度方向在什么时候与位移方向相同？","a":"只在抛出瞬间（两者都沿水平方向，夹角都为零）；之后速度方向始终比位移方向更偏向竖直。"}]}],"formulas":[{"name":"水平方向：匀速直线运动","f":["x = v_0 t","v_x = v_0"],"cond":"以抛出点为原点，水平方向为 x 轴正方向，忽略空气阻力。","pit":"水平分速度始终等于初速度，不随时间变化。","vars":{"x":"水平位移","v_0":"初速度","v_x":"水平分速度","t":"飞行时间"},"ask":[{"q":"初速度越大，飞行时间越长吗？","a":"不是。飞行时间只由高度决定，初速度只影响水平位移 $x = v_0 t$：初速度越大飞得越远，但落地时间不变。"},{"q":"第 1 s 内、第 2 s 内的水平位移之比是多少？","a":"1 : 1。水平方向是匀速运动，相等时间内的位移相等。"}]},{"name":"竖直方向：自由落体运动","f":["y = @frac{1}{2} g t^2","v_y = g t"],"cond":"竖直方向的初速度为零，只受重力。","pit":"$y$ 是下落的高度，不要写成 $y = v_0 t$；竖直分速度随时间均匀增大。","vars":{"y":"下落高度","g":"重力加速度","t":"飞行时间","v_y":"竖直分速度"},"ask":[{"q":"下落高度与时间的平方成正比，这意味着什么？","a":"时间变为 2 倍，下落高度变为 4 倍；连续相等时间内的下落高度之比为 1 : 3 : 5 : …。"},{"q":"第 1 s 内与第 2 s 内下落高度之比是多少（$g$ 取 10 m/s²）？","a":"第 1 s 内下落 5 m；前 2 s 共下落 20 m，第 2 s 内下落 15 m；之比为 1 : 3。"}]},{"name":"飞行时间由高度决定","f":"t = @sqrt{@frac{2h}{g}}","cond":"从高度 $h$ 处抛出，落到与抛出点高度差为 $h$ 的水平面上。","pit":"与初速度无关；初速度再大，落地时间也不变。","vars":{"t":"飞行时间","h":"抛出点的高度","g":"重力加速度"},"ask":[{"q":"高度变为原来的 4 倍，飞行时间变为几倍？","a":"2 倍。$t$ 与 $@sqrt{h}$ 成正比，高度变为 4 倍时开方后为 2 倍。"},{"q":"在月球上（$g$ 约为地球的 1/6）从同一高度平抛，时间怎样变化？","a":"$t = @sqrt{2h / g}$，$g$ 变为 1/6，时间变为原来的 $@sqrt{6}$ 倍（约 2.4 倍）。"}]},{"name":"落地速度与速度偏角","f":["v = @sqrt{v_0^2 + (g t)^2}","@tan θ = @frac{g t}{v_0}"],"cond":"飞行时间为 $t$；θ 为速度方向与水平方向的夹角。","pit":"速度是矢量合成，不是 $v_0 + g t$；偏角要用正切，不要把速度比当成角度比。","vars":{"v":"落地速度大小","v_0":"初速度","g":"重力加速度","t":"飞行时间","θ":"速度方向与水平方向的夹角"},"ask":[{"q":"落地速度的大小由哪些量决定？","a":"由初速度和下落高度共同决定：$v = @sqrt{v_0^2 + 2 g h}$，高度越大、初速度越大，落地速度越大。"},{"q":"速度方向与水平方向成 45° 时，竖直分速度与初速度有什么关系？","a":"$@tan 45°$ = 1，所以 $g t = v_0$，竖直分速度等于初速度。"}]},{"name":"轨迹方程（抛物线）","f":"y = @frac{g}{2 v_0^2} x^2","cond":"从原点水平抛出，由 $x = v_0 t$、$y = @frac{1}{2} g t^2$ 消去 $t$ 得到。","pit":"$y$ 与 $x^2$ 成正比，不是与 $x$ 成正比；轨迹不是直线。","vars":{"y":"下落高度","x":"水平位移","g":"重力加速度","v_0":"初速度"},"ask":[{"q":"初速度越大，抛物线越「平」还是越「陡」？","a":"越平。$v_0$ 越大，同样的 $x$ 对应的 $y$ 越小，物体下落得越慢、飞得越远。"},{"q":"轨迹上任意一点的速度方向怎么确定？","a":"沿轨迹在该点的切线方向；也可以由该点的两个分速度 $v_x = v_0$、$v_y = g t$ 合成得到。"}]}],"methods":[{"name":"平抛问题三步法","steps":["画出抛出点，建立水平 x 轴与竖直 y 轴，标出 $v_0$ 和下落高度。","水平方向用匀速直线运动公式，竖直方向用自由落体公式，分别列式。","用同一个时间 $t$ 把两个方向联立：先求 $t$，再求位移或速度。"],"when":"所有平抛运动的计算题，包括求时间、水平位移、落地速度、偏角。","note":"先找高度求时间，是绝大多数平抛题的突破口。"},{"name":"求落地速度的规范写法","steps":["由高度求时间：$t = @sqrt{2h / g}$。","分别求两个分速度：$v_x = v_0$，$v_y = g t$。","矢量合成：$v = @sqrt{v_x^2 + v_y^2}$，偏角 $@tan θ = v_y / v_x$，并注明方向「与水平方向成 θ 角斜向下」。"],"when":"题目问「落地速度」时，必须同时答大小和方向。","note":"只答大小不答方向会扣分；方向要写清「斜向下」以及相对水平面的夹角。"}],"examples":[{"q":"从 20 m 高处以 10 m/s 的初速度水平抛出一个物体（$g$ 取 10 m/s²）。求飞行时间、水平距离和落地速度。","keys":["高度决定时间","先求分速度再合成"],"ans":"飞行时间 $t = @sqrt{2h / g}$ = $@sqrt{2 × 20 / 10}$ s = 2 s；水平距离 $x = v_0 t$ = 10 × 2 m = 20 m；落地时 $v_x$ = 10 m/s，$v_y = g t$ = 20 m/s，$v = @sqrt{10^2 + 20^2}$ m/s = $10@sqrt{5}$ m/s ≈ 22.4 m/s，$@tan θ = 20 / 10$ = 2，方向与水平方向成约 63° 角斜向下。"},{"q":"平抛运动的物体经过 1 s 时，速度方向与水平方向成 45° 角（$g$ 取 10 m/s²）。求初速度和 1 s 内下落的高度。","keys":["45° 意味着竖直分速度等于初速度","下落高度用自由落体公式"],"ans":"$@tan 45°$ = 1，所以 $v_y = v_0$，即 $g t = v_0$，$v_0$ = 10 × 1 m/s = 10 m/s。1 s 内下落的高度 $y = @frac{1}{2} g t^2$ = 5 m。"},{"q":"飞机在 500 m 高空以 100 m/s 的速度水平飞行，要把物资准确投到指定地点（$g$ 取 10 m/s²）。应在距目标多远处投放？","keys":["先求下落时间","水平距离 = 速度 × 时间"],"ans":"下落时间 $t = @sqrt{2 × 500 / 10}$ s = 10 s；这段时间内物资水平飞行 $x = v_0 t$ = 100 × 10 m = 1000 m，所以应在距目标 1000 m 处投放。"}],"pitfalls":["飞行时间只由高度决定，与初速度无关。","落地速度是两个分速度的矢量和，不是 $v_0 + g t$。","答题时速度要写大小和方向（与水平方向的夹角、斜向下）。","位移方向与速度方向不同：位移从抛出点指向所在位置，速度沿轨迹切线。"],"note":"平抛 = 水平匀速 + 竖直自由落体，时间 $t$ 是把两者连起来的那根线。"},"7":{"n":7,"title":"平抛轨迹比较","sub":"一个口诀搞定比大小","tags":["平抛运动","轨迹比较","控制变量","落地速度","速度偏角"],"brief":"给出两条平抛轨迹，怎样判断谁的初速度大、谁的时间长、谁落地更快？按「先看高度、再看距离、最后看落点」的顺序，一眼比出大小。","concepts":[{"term":"两个量决定一切：高度与初速度","text":"平抛运动只有两个可控量：**抛出高度 $h$** 决定飞行时间 $t = @sqrt{2h / g}$；**初速度 $v_0$** 与高度共同决定水平位移 $x = v_0 t$。比较轨迹时，先看高度是否相同（定时间），再看同一高度处的水平距离（定初速度）。","ask":[{"q":"两条轨迹从同一高度抛出，飞行时间一定相同吗？","a":"相同。落地时间只由高度决定，与初速度无关；初速度大的飞得远，但两者同时落地。"},{"q":"两条轨迹的初速度相同、高度不同，哪条飞得远？","a":"高的那条。$x = v_0 @sqrt{2h / g}$，$v_0$ 相同时高度越大，时间越长，水平位移越大。"}]},{"term":"在轨迹图上比初速度","text":"轨迹方程 $y = @frac{g}{2 v_0^2} x^2$：在**同一高度**（$y$ 相同）处比较水平位移，$x$ 大的初速度大；在**同一水平位移**（$x$ 相同）处比较下落高度，$y$ 大（落得多）的初速度小。","ask":[{"q":"同一高度处，A 的水平位移是 B 的 2 倍，它们的初速度关系如何？","a":"同一高度说明飞行时间相同，$x = v_0 t$，所以 $v_{0A} = 2 v_{0B}$，A 的初速度是 B 的 2 倍。"},{"q":"同一水平位移处，A 下落得比 B 多，谁的初速度大？","a":"B 大。走完相同的水平距离，A 用的时间更长（下落更多），所以 A 的水平速度更小，即 $v_{0A} < v_{0B}$。"}]},{"term":"落地速度与偏角的比较","text":"落地速度 $v = @sqrt{v_0^2 + 2 g h}$ 由初速度和高度共同决定；落地时速度偏角满足 $@tan θ = @sqrt{2 g h} / v_0$，高度相同时初速度越大，偏角越小（轨迹越「平」）。","ask":[{"q":"从同一高度抛出，初速度大的落地速度一定大吗？","a":"一定大。高度相同则 $2 g h$ 相同，$v = @sqrt{v_0^2 + 2 g h}$ 随 $v_0$ 增大而增大。"},{"q":"初速度相同，高度大的落地速度偏角怎样变化？","a":"$@tan θ = @sqrt{2 g h} / v_0$，高度越大正切越大，偏角越大，轨迹更陡。"}]}],"formulas":[{"name":"水平位移：高度与初速度共同决定","f":"x = v_0 @sqrt{@frac{2h}{g}}","cond":"落到与抛出点高度差为 $h$ 的水平面上。","pit":"比较时先看哪个量相同：同高比 $v_0$，同 $v_0$ 比高度；不能只看 $x$ 大就说 $v_0$ 大。","vars":{"x":"水平位移","v_0":"初速度","h":"抛出高度","g":"重力加速度"},"ask":[{"q":"同高度抛出，水平位移之比等于什么之比？","a":"时间相同，$x = v_0 t$，水平位移之比等于初速度之比。"},{"q":"同初速度抛出，高度变为 4 倍，水平位移变为几倍？","a":"$x$ 与 $@sqrt{h}$ 成正比，高度变为 4 倍时水平位移变为 2 倍。"}]},{"name":"轨迹方程比较初速度","f":"y = @frac{g}{2 v_0^2} x^2","cond":"从同一点水平抛出，比较同一 $x$ 或同一 $y$ 处的点。","pit":"同一 $x$ 处 $y$ 大的初速度小；同一 $y$ 处 $x$ 大的初速度大，两者不要混。","vars":{"y":"下落高度","x":"水平位移","g":"重力加速度","v_0":"初速度"},"ask":[{"q":"同一 $x$ 处，A 的 $y$ 是 B 的 4 倍，初速度之比是多少？","a":"$y$ 与 $1 / v_0^2$ 成正比，$y$ 为 4 倍说明 $v_0^2$ 为 1/4，所以 $v_{0A} : v_{0B}$ = 1 : 2。"},{"q":"轨迹越「张得开」（在同一高度处伸得越远），说明初速度越大还是越小？","a":"越大。同一高度处 $x$ 越大，$v_0 = x / t$ 越大。"}]},{"name":"落地速度的比较","f":"v = @sqrt{v_0^2 + 2 g h}","cond":"由 $v_y^2 = 2 g h$ 与 $v = @sqrt{v_0^2 + v_y^2}$ 合成得到。","pit":"落地速度同时取决于初速度和高度；初速度大但高度小，落地速度可能更小。","vars":{"v":"落地速度","v_0":"初速度","g":"重力加速度","h":"抛出高度"},"ask":[{"q":"高度相同，落地速度之比能直接说等于初速度之比吗？","a":"不能。$v = @sqrt{v_0^2 + 2 g h}$，只能确定初速度大的落地速度大；比值要算出两个 $v$ 才知道。"},{"q":"落地速度大小相同，能说明初速度相同吗？","a":"不能。高度不同时 $2 g h$ 不同，需要 $v_0$ 也不同才可能使 $v$ 相同（高度小的初速度大）。"}]},{"name":"落地速度偏角的比较","f":"@tan θ = @frac{@sqrt{2 g h}}{v_0}","cond":"θ 为落地速度与水平方向的夹角。","pit":"偏角由高度和初速度共同决定，不是高度越大偏角就一定越大（还要看初速度）。","vars":{"θ":"落地速度与水平方向的夹角","h":"抛出高度","g":"重力加速度","v_0":"初速度"},"ask":[{"q":"同高度抛出，为什么初速度越大偏角越小？","a":"$@sqrt{2 g h}$ 相同，$v_0$ 越大正切越小，偏角越小，轨迹越平。"},{"q":"两球落地偏角相同说明什么？","a":"$@sqrt{2 g h} / v_0$ 相同，即竖直分速度与初速度之比相同；高度越大的球对应的初速度也越大。"}]}],"methods":[{"name":"轨迹图比大小「三看」","steps":["看起点高度：高度相同 → 时间相同；高度不同 → 高的时间长。","看同一高度处的水平距离：距离大的初速度大（时间相同时 $v_0 = x / t$）。","看落点：用 $v = @sqrt{v_0^2 + 2 g h}$ 比落地速度，用 $@tan θ = @sqrt{2 g h} / v_0$ 比偏角。"],"when":"题目给出两条或多条平抛轨迹，要求比较时间、初速度、落地速度、偏角。","note":"先固定一个量再比另一个，不要把高度和初速度的影响混在一起。"},{"name":"控制变量法列表比较","steps":["写出只与高度有关的量：时间 $t$、竖直分速度 $v_y$。","写出与高度和初速度都有关的量：水平位移 $x$、落地速度 $v$、偏角 $θ$。","按题目条件（同高或同初速度）逐项比较，列表写结论。"],"when":"选择题要求比较多个物理量，防止漏项。","note":"时间与初速度无关；偏角与两者都有关；这两条最容易混。"}],"examples":[{"q":"甲、乙两球从同一高度 20 m 处分别以 5 m/s 和 10 m/s 的初速度水平抛出（$g$ 取 10 m/s²）。比较飞行时间、水平位移和落地速度。","keys":["同高 → 同时间","$x = v_0 t$，$v = @sqrt{v_0^2 + 2 g h}$"],"ans":"飞行时间相同，均为 $t = @sqrt{2 × 20 / 10}$ s = 2 s。水平位移 $x_{甲}$ = 5 × 2 m = 10 m，$x_{乙}$ = 10 × 2 m = 20 m，乙是甲的 2 倍。落地速度 $v_{甲} = @sqrt{5^2 + 2 × 10 × 20}$ m/s = $@sqrt{425}$ m/s ≈ 20.6 m/s，$v_{乙} = @sqrt{10^2 + 400}$ m/s = $@sqrt{500}$ m/s ≈ 22.4 m/s，乙更大。"},{"q":"两条平抛轨迹从同一点抛出，在同一高度处 A 的水平位移是 B 的 2 倍。比较两球的初速度。","keys":["同一高度 → 同一时间","$v_0 = x / t$"],"ans":"同一高度下落时间相同，$v_0 = x / t$，所以 $v_{0A} : v_{0B} = x_{A} : x_{B}$ = 2 : 1，A 的初速度是 B 的 2 倍。"},{"q":"以相同初速度 10 m/s 分别从 20 m 和 45 m 高处水平抛出两球（$g$ 取 10 m/s²）。比较飞行时间、水平位移和落地速度。","keys":["同初速度 → 高者时间长、飞得远","$v = @sqrt{v_0^2 + 2 g h}$"],"ans":"时间 $t_1 = @sqrt{2 × 20 / 10}$ s = 2 s，$t_2 = @sqrt{2 × 45 / 10}$ s = 3 s；水平位移 $x_1$ = 10 × 2 m = 20 m，$x_2$ = 10 × 3 m = 30 m；落地速度 $v_1 = @sqrt{100 + 400}$ m/s ≈ 22.4 m/s，$v_2 = @sqrt{100 + 900}$ m/s ≈ 31.6 m/s。高处抛出的球时间更长、飞得更远、落地更快。"}],"pitfalls":["飞行时间只由高度决定；比较时间先比高度，不要看水平距离。","比较初速度要在同一高度处比水平位移，或用轨迹方程，不能只看谁飞得远。","落地速度由初速度和高度共同决定，不能只看其中一个。","速度偏角与两者都有关：同高时初速度大者偏角小。"],"note":"比轨迹的口诀：先比高低定时间，同高比远定初速，最后用公式比落地速度和偏角。"},"8":{"n":8,"title":"平抛重要推论","sub":"做题必会！","tags":["平抛运动","速度偏角","位移偏角","中点推论","速度变化量"],"brief":"平抛题做到一定程度，拼的就是几个推论：速度偏角是位移偏角的两倍正切、速度反向延长线过水平位移中点、相等时间内速度变化量相同。会推论，一道大题能省一半时间。","concepts":[{"term":"两个偏角：速度偏角与位移偏角","text":"抛出后某时刻，**速度方向**与水平方向的夹角叫速度偏角 θ，**位移方向**（从抛出点指向该点）与水平方向的夹角叫位移偏角 α。由 $@tan θ = v_y / v_0 = g t / v_0$ 和 $@tan α = y / x = g t / (2 v_0)$ 得：$@tan θ = 2 @tan α$。注意是正切的两倍，不是角度的两倍。","ask":[{"q":"为什么速度方向总比位移方向更陡？","a":"$@tan θ = 2 @tan α$，正切越大角度越大，所以速度偏角 θ 总大于位移偏角 α（除抛出瞬间两者都为零）。"},{"q":"θ = 2α 成立吗？","a":"一般不成立。成立的是正切关系 $@tan θ = 2 @tan α$，只有 α 很小时才近似相等，做题必须用正切算。"}]},{"term":"中点推论：速度反向延长线过水平位移中点","text":"把某时刻的速度**反向延长**，它与水平轴的交点恰好是该时刻水平位移的**中点**。原因：反向延长线的横坐标 $x_P = x - y / @tan θ = x - v_0 t / 2 = x / 2$。这个推论在几何题里常用来由速度方向反推抛出点或落点。","ask":[{"q":"「中点」指的是哪一段的中点？","a":"是水平位移（横坐标）的中点，不是位移大小 s 的中点，也不是飞行时间的中点。"},{"q":"已知某点速度方向与水平方向成 45°，怎样用中点推论找抛出点？","a":"把该点速度反向延长，与水平线交于一点，再向速度方向一侧量出等长的一段水平距离，就是抛出点的横坐标（该点到交点的水平距离等于交点到抛出点的距离）。"}]},{"term":"速度变化量：竖直向下、与时间成正比","text":"平抛是匀变速运动，加速度恒为 $g$，所以任意一段时间 $Δt$ 内速度变化量 $Δv = g Δt$，方向**竖直向下**。初速度 $v_0$、变化量 $g t$ 和末速度 $v$ 构成一个直角三角形，这就是解速度问题的矢量图。","ask":[{"q":"第 1 s 内和第 2 s 内，速度变化量相同吗？","a":"相同，都是 $g × 1$ s，方向竖直向下；匀变速运动在相等时间内的速度变化量一定相同。"},{"q":"速度变化量 Δv 与速率变化量是一回事吗？","a":"不是。速率变化量是末速率减初速率（标量），而 Δv 是矢量；例如第 1 s 内 Δv = 10 m/s，速率却只增加了 $@sqrt{v_0^2 + 100} - v_0$，小于 10 m/s。"}]}],"formulas":[{"name":"速度偏角与位移偏角","f":"@tan θ = 2 @tan α","cond":"同一时刻；θ 为速度方向与水平方向的夹角，α 为从抛出点算起的位移与水平方向的夹角。","pit":"是正切的两倍关系，不是角度的两倍（θ ≠ 2α）；位移必须从抛出点算起。","vars":{"θ":"速度方向与水平方向的夹角","α":"位移方向与水平方向的夹角"},"ask":[{"q":"当 θ = 45° 时，位移偏角 α 的正切是多少？","a":"$@tan α = @tan θ / 2$ = 1 / 2 = 0.5，α ≈ 26.6°，可见角度并不是一半。"},{"q":"已知某点的速度方向，能求出该点的位移方向吗？","a":"能。$@tan α = @tan θ / 2$，再用 $y / x = @tan α$ 就能确定该点坐标的比例关系。"}]},{"name":"中点推论","f":"x_P = @frac{x}{2}","cond":"把某时刻的速度反向延长，与水平轴交于 P 点；x 为该时刻的水平位移。","pit":"中点指水平位移的中点，不是位移大小 s 的中点；抛出点不在斜面顶端时也照样成立。","vars":{"x_P":"速度反向延长线与水平轴交点的横坐标","x":"该时刻的水平位移"},"ask":[{"q":"物体运动到 x = 20 m 处时，速度反向延长线交水平轴于哪一点？","a":"交于 $x_P = x / 2$ = 10 m 处，即水平位移的中点。"},{"q":"中点推论对落到斜面上的平抛也成立吗？","a":"成立。推论只取决于平抛运动本身，与落在哪里无关；第 9 讲就用它判断落到斜面时的速度方向。"}]},{"name":"速度变化量","f":"Δv = g Δt","cond":"任意时间间隔 Δt；Δv 是矢量，方向竖直向下。","pit":"不要把它当成速率的变化量；它是矢量，方向始终竖直向下。","vars":{"Δv":"速度变化量（矢量，竖直向下）","g":"重力加速度","Δt":"时间间隔"},"ask":[{"q":"第 1 s 内和第 2 s 内速度变化量相同吗？","a":"相同，都是 $g × 1$ s，方向竖直向下，因为加速度恒定不变。"},{"q":"平抛 3 s 内速度变化量的大小和方向各是什么（$g$ 取 10 m/s²）？","a":"大小 $g Δt$ = 30 m/s，方向竖直向下，与初速度大小无关。"}]},{"name":"相等时间内竖直位移之差","f":"Δy = g T^2","cond":"连续相等的时间间隔 T；Δy 为相邻两段竖直位移之差。","pit":"水平方向相邻位移相等（均为 $v_0 T$），不要和竖直方向的「差恒定」混淆。","vars":{"Δy":"相邻相等时间间隔内竖直位移之差","g":"重力加速度","T":"相等的时间间隔"},"ask":[{"q":"闪光照片中相邻两段竖直距离之差恒定，说明什么？","a":"竖直方向是匀变速直线运动，而且可以用 $Δy = g T^2$ 直接求出闪光周期 T。"},{"q":"水平方向相邻两点间距有什么特点？","a":"相等，均为 $v_0 T$；求出 T 后用 $v_0 = Δx / T$ 即可求初速度。"}]}],"methods":[{"name":"推论三件套","steps":["已知位移方向求速度方向：$@tan θ = 2 @tan α$。","已知速度方向找点：速度反向延长线过水平位移中点 $x_P = x / 2$。","求速度大小：画直角三角形，$v = @sqrt{v_0^2 + (g t)^2}$，$@tan θ = g t / v_0$。"],"when":"题目给出某点的位移方向或速度方向，要求另一个方向或坐标。","note":"先用推论定方向，再用三角形算大小，不要一上来就硬算坐标。"},{"name":"闪光照片题（相等时间间隔）","steps":["竖直方向：相邻两段竖直位移之差 $Δy = g T^2$，求出周期 T。","水平方向：相邻两点间距相等，$v_0 = Δx / T$。","某点的竖直分速度等于它前后两段竖直位移的平均值除以 T（匀变速直线运动中间时刻的速度）。"],"when":"给出频闪照片上相邻几点的水平、竖直距离。","note":"照片上的第一个点通常不是抛出点，不要假设它的竖直分速度为零。"}],"examples":[{"q":"平抛运动的物体经过某点时，下落高度与水平位移之比 $y : x$ = 1 : 2。求该时刻速度方向与水平方向的夹角 θ。","keys":["位移偏角的正切 = y / x","tan θ = 2 tan α"],"ans":"位移偏角满足 $@tan α = y / x$ = 0.5；由推论 $@tan θ = 2 @tan α$ = 1，所以 θ = 45°。若按「角度一半」错算会得到 α ≈ 26.6°、θ ≈ 53°，与正确结果不符。"},{"q":"用频闪照相研究平抛运动，照片上相邻两点的水平距离均为 0.2 m，竖直距离依次为 0.1 m、0.2 m、0.3 m（$g$ 取 10 m/s²）。求闪光周期和初速度。","keys":["竖直方向 Δy = g T²","水平方向 $v_0$ = Δx / T"],"ans":"相邻两段竖直距离之差 $Δy$ = 0.2 − 0.1 m = 0.1 m 恒定，由 $Δy = g T^2$ 得 $T = @sqrt{0.1 / 10}$ s = 0.1 s。水平方向相邻间距相等，$v_0 = Δx / T$ = 0.2 / 0.1 m/s = 2 m/s。"},{"q":"平抛运动的物体在前 1 s 内与第 2 s 内的速度变化量各是多大？方向如何？（$g$ 取 10 m/s²）","keys":["匀变速运动 Δv = g Δt","方向竖直向下"],"ans":"两段时间都是 1 s，速度变化量大小都是 $Δv = g Δt$ = 10 × 1 m/s = 10 m/s，方向都竖直向下。平抛是匀变速运动，相等时间内的速度变化量一定相同。"}],"pitfalls":["tan θ = 2 tan α 是正切关系，θ ≠ 2α。","位移偏角必须从抛出点算起，不能拿两位置之间的位移来算。","速度变化量是矢量，方向竖直向下，大小 g Δt；不是速率变化量。","频闪照片的第一个点一般不是抛出点，其竖直分速度不为零。"],"note":"三句话记推论：正切两倍、延长过中点、变化量竖直向下 g Δt。"},"9":{"n":9,"title":"斜面平抛角度推论","sub":"落斜面：位移沿斜面，速度方向只看倾角","tags":["平抛运动","斜面平抛","位移偏角","速度偏角","垂直打斜面"],"brief":"从斜面顶端水平抛出、落到斜面上，是最常见的平抛题型。它只有一个关键：落点在斜面上，所以位移方向就是斜面方向。由此推出时间和落点速度方向两条结论，再记住「垂直打到斜面」的角度条件。","concepts":[{"term":"关键：落到斜面上，位移就沿斜面","text":"从斜面**顶端**水平抛出、落到斜面上，位移矢量从顶端指向落点，正好沿着斜面。所以位移与水平方向的夹角等于斜面倾角 θ：$@tan θ = y / x$。把 $x = v_0 t$、$y = @frac{1}{2} g t^2$ 代入，就能解出落到斜面的时间。","ask":[{"q":"为什么从顶端抛出、落到斜面上时位移偏角一定等于斜面倾角？","a":"位移是从抛出点（顶端）指向落点的有向线段，两点都在斜面上，这条线段就沿斜面方向。"},{"q":"如果抛出点不在斜面顶端（从空中抛出落到斜面），还能用 $@tan θ = y / x$ 吗？","a":"不能直接用。此时抛出点与落点的连线不沿斜面，要改用「落点坐标满足斜面方程」来列式，或者先算出抛出点相对顶端的高度。"}]},{"term":"落到斜面的时间与初速度成正比","text":"由 $@tan θ = g t / (2 v_0)$ 解得 $t = 2 v_0 @tan θ / g$。时间只由初速度和斜面倾角决定，**与斜面高度无关**（前提是仍落在斜面上）：初速度加倍，时间加倍；倾角越大，时间越长。","ask":[{"q":"同一个球以更大速度从同一斜面顶端抛出，落到斜面上的时间更长还是更短？","a":"更长。$t$ 与 $v_0$ 成正比，速度加倍时间也加倍，落点更远。"},{"q":"以相同初速度从倾角更大的斜面顶端抛出，时间怎样变化？","a":"更长。$@tan θ$ 更大，$t = 2 v_0 @tan θ / g$ 更大。"}]},{"term":"落点速度方向只由倾角决定","text":"落到斜面时，速度偏角 φ 满足上一讲的推论 $@tan φ = 2 @tan α$，而位移偏角 α 等于斜面倾角 θ，所以 $@tan φ = 2 @tan θ$。这个式子里**没有初速度**：无论用多大的速度抛出，落到斜面时的速度方向都相同，只是落点位置不同。速度与斜面本身的夹角等于 φ - θ，也只由倾角决定。","ask":[{"q":"两次以不同初速度从同一斜面顶端抛出，落到斜面时速度方向相同吗？","a":"相同。都满足 $@tan φ = 2 @tan θ$，与初速度无关；不同的只是落点远近。"},{"q":"速度与水平方向的夹角 φ、速度与斜面的夹角，哪个大？","a":"φ 大。速度与斜面的夹角 = φ - θ，因为斜面本身已经向下倾斜了 θ。"}]}],"formulas":[{"name":"位移偏角 = 斜面倾角","f":"@tan θ = @frac{y}{x} = @frac{g t}{2 v_0}","cond":"从斜面顶端水平抛出，落到倾角为 θ 的斜面上。","pit":"位移必须从斜面顶端算起；抛出点不在顶端时，位移偏角不等于斜面倾角。","vars":{"θ":"斜面倾角（等于位移与水平方向的夹角）","y":"落点下落高度","x":"落点水平位移","t":"落到斜面的时间","v_0":"初速度"},"ask":[{"q":"落到斜面时，$y / x$ 的值由什么决定？","a":"只由斜面倾角决定，$y / x = @tan θ$，与初速度无关；初速度只改变落点远近。"},{"q":"倾角 45° 的斜面，落点的 y 与 x 有什么关系？","a":"$@tan 45°$ = 1，所以 y = x，落点在 y = x 这条直线上。"}]},{"name":"落到斜面的时间","f":"t = @frac{2 v_0 @tan θ}{g}","cond":"从斜面顶端水平抛出并落到斜面上（斜面足够长）。","pit":"时间与斜面高度无关，与初速度成正比；不要套用 $t = @sqrt{2h / g}$（h 未知）。","vars":{"t":"落到斜面的时间","v_0":"初速度","θ":"斜面倾角","g":"重力加速度"},"ask":[{"q":"初速度加倍，落到斜面的时间变为几倍？","a":"2 倍。$t$ 与 $v_0$ 成正比，其他量都不变。"},{"q":"倾角 45°、初速度 5 m/s（$g$ 取 10 m/s²），落到斜面需要多长时间？","a":"$t = 2 × 5 × 1 / 10$ s = 1 s；若初速度变为 10 m/s，时间就变为 2 s。"}]},{"name":"落点速度方向","f":"@tan φ = 2 @tan θ","cond":"φ 为落到斜面时速度与水平方向的夹角，θ 为斜面倾角。","pit":"φ 只由倾角决定，与初速度、斜面高度都无关；别与「速度与斜面的夹角 φ - θ」混淆。","vars":{"φ":"落到斜面时速度与水平方向的夹角","θ":"斜面倾角"},"ask":[{"q":"斜面倾角 37°（tan 37° = 0.75），落到斜面时速度与水平方向夹角的正切是多少？","a":"$@tan φ = 2 × 0.75$ = 1.5，φ ≈ 56°；无论初速度多大都是这个方向。"},{"q":"两次平抛落到同一斜面上，落点速度方向相同，那什么量不同？","a":"落点位置、飞行时间、速度大小都不同，它们都与初速度成正比（位移与初速度平方成正比）。"}]},{"name":"垂直打到斜面上的条件","f":"t = @frac{v_0}{g @tan θ}","cond":"落到斜面上时速度方向与斜面垂直（此时 φ = 90° - θ）。","pit":"条件是「速度垂直于斜面」，不是「位移垂直于斜面」；由 $@tan φ = 1 / @tan θ$ 推出。","vars":{"t":"垂直打到斜面的时间","v_0":"初速度","g":"重力加速度","θ":"斜面倾角"},"ask":[{"q":"垂直打到斜面上时，速度与水平方向的夹角 φ 和斜面倾角 θ 有什么关系？","a":"斜面向下倾斜 θ，与它垂直的方向和水平方向夹角为 90° - θ，所以 $@tan φ = 1 / @tan θ$。"},{"q":"倾角 45° 的斜面，要垂直打到斜面上，竖直分速度与初速度有什么关系？","a":"φ = 45°，$@tan φ$ = 1，所以 $v_y = v_0$，即 $g t = v_0$，$t = v_0 / g$。"}]}],"methods":[{"name":"落斜面两步法","steps":["位移沿斜面：$@tan θ = g t / (2 v_0)$，解出时间 $t = 2 v_0 @tan θ / g$。","求竖直分速度：$v_y = g t$。","求落点速度：$v = @sqrt{v_0^2 + v_y^2}$，方向 $@tan φ = 2 @tan θ$，再标「与水平方向成 φ 角斜向下」。"],"when":"从斜面顶端平抛、落到斜面上，求时间、落点或速度。","note":"先列位移方程求时间，是所有斜面平抛题的第一步。"},{"name":"角度条件的翻译","steps":["「落到斜面上」→ 位移偏角 = 斜面倾角，$@tan θ = y / x$。","「垂直打到斜面上」→ 速度垂直斜面，$@tan φ = 1 / @tan θ$，即 $t = v_0 / (g @tan θ)$。","「速度平行于斜面」→ $v_y / v_0 = @tan θ$，即 $t = v_0 @tan θ / g$（此时离斜面最远，见第 11 讲）。"],"when":"题目用文字给出几何条件，需要翻译成方程。","note":"先判断条件说的是位移还是速度，再选对应的正切式，不要混。"}],"examples":[{"q":"从倾角 37° 的斜面顶端以 10 m/s 水平抛出一个小球（$g$ 取 10 m/s²，tan 37° = 0.75）。求小球落到斜面的时间和落点速度的大小、方向。","keys":["位移沿斜面求时间","tan φ = 2 tan θ 定方向"],"ans":"由 $@tan θ = g t / (2 v_0)$ 得 $t = 2 × 10 × 0.75 / 10$ s = 1.5 s。落到斜面时 $v_y = g t$ = 15 m/s，$v = @sqrt{10^2 + 15^2}$ m/s = $@sqrt{325}$ m/s ≈ 18.0 m/s；$@tan φ = 2 × 0.75$ = 1.5，φ ≈ 56°，方向与水平方向成约 56° 角斜向下。"},{"q":"同一斜面（倾角 37°）顶端，先后以 5 m/s 和 10 m/s 水平抛出两个小球（$g$ 取 10 m/s²）。比较它们落到斜面的时间、水平位移和落点速度方向。","keys":["t ∝ $v_0$","x = $v_0$ t","落点方向只看倾角"],"ans":"时间：$t_1 = 2 × 5 × 0.75 / 10$ s = 0.75 s，$t_2$ = 1.5 s，后者是前者的 2 倍。水平位移：$x_1 = 5 × 0.75$ m = 3.75 m，$x_2$ = 10 × 1.5 m = 15 m，后者是前者的 4 倍。落点速度方向：都满足 $@tan φ$ = 1.5，方向相同，与初速度无关。"},{"q":"从倾角 53° 的斜面顶端以 20 m/s 水平抛出（$g$ 取 10 m/s²，tan 53° = 4/3）。经过多长时间小球垂直打到斜面上？","keys":["垂直斜面 → φ = 90° − θ","tan φ = 1 / tan θ"],"ans":"垂直打到斜面上时速度与水平方向夹角 φ = 90° - 53° = 37°，$@tan φ = 1 / @tan 53°$ = 3/4 = 0.75。又 $@tan φ = g t / v_0$，所以 $t = v_0 @tan φ / g$ = 20 × 0.75 / 10 s = 1.5 s（也可直接用 $t = v_0 / (g @tan θ)$）。"}],"pitfalls":["从顶端抛出落到斜面上，位移偏角才等于斜面倾角；从空中抛出不能直接用。","落到斜面的时间与初速度成正比，与斜面高度无关。","落点速度方向只由倾角决定（tan φ = 2 tan θ），与初速度无关。","「垂直打到斜面」是速度垂直斜面，对应 tan φ = 1 / tan θ，别和位移条件混淆。"],"note":"斜面平抛只记两件事：位移沿斜面求时间，速度方向 2 倍正切看倾角。"},"10":{"n":10,"title":"斜面平抛比例问题","sub":"目标只有一个：最快解题","tags":["平抛运动","斜面平抛","比例法","初速度加倍","落点间距"],"brief":"同一个斜面、两次不同的初速度，问时间、位移、速度各变为几倍？不用算具体数字，只要记住三条比例关系：时间与 $v_0$ 成正比，位移与 $v_0^2$ 成正比，落速大小与 $v_0$ 成正比而方向不变。","concepts":[{"term":"三条比例关系的来历","text":"从同一斜面顶端平抛、落到斜面上，时间 $t = 2 v_0 @tan θ / g$：倾角 θ 不变，所以 $t ∝ v_0$。再由 $x = v_0 t$、$y = @frac{1}{2} g t^2$，两个位移都含 $t^2$ 或 $v_0 t$，所以 $x ∝ v_0^2$、$y ∝ v_0^2$。落点速度 $v = @sqrt{v_0^2 + (g t)^2}$，括号里两项都与 $v_0^2$ 成正比，所以 $v ∝ v_0$，而方向由 $@tan φ = 2 @tan θ$ 决定、保持不变。","ask":[{"q":"为什么时间与初速度成正比，而不是与初速度平方成正比？","a":"由 $@tan θ = g t / (2 v_0)$ 得 $t = 2 v_0 @tan θ / g$，分子上只有一个 $v_0$，所以 $t ∝ v_0$。"},{"q":"水平位移为什么与初速度平方成正比？","a":"$x = v_0 t$，而 $t ∝ v_0$，所以 $x ∝ v_0 · v_0 = v_0^2$。"}]},{"term":"口诀：一倍、四倍、两倍","text":"初速度变为 2 倍时：时间变为 **2 倍**、位移变为 **4 倍**、落点速度大小变为 **2 倍**（方向不变）。初速度变为 3 倍时：时间 3 倍、位移 9 倍、速度 3 倍。沿斜面从顶端到落点的距离 $s = x / @cos θ$ 也与 $v_0^2$ 成正比。","ask":[{"q":"初速度变为 3 倍，落到斜面的位移变为几倍？两次落点相距多远？","a":"位移变为 9 倍，沿斜面的距离 s 也变为 9 倍；两次落点之间的距离是第一次落点距离的 9 - 1 = 8 倍。"},{"q":"初速度变为 2 倍，两次落点之间的距离是第一次落点距离的几倍？","a":"3 倍。第一次距顶端 s，第二次距顶端 4s，两落点相距是第一次距离的 4 - 1 = 3 倍。"}]},{"term":"换倾角：相同初速度比时间","text":"初速度相同时，$t = 2 v_0 @tan θ / g$，时间与倾角的正切成正比：$t_1 : t_2 = @tan θ_1 : @tan θ_2$。例如 37° 与 53° 的斜面（tan 37° = 0.75，tan 53° = 4/3），时间之比为 0.75 : 4/3 = 9 : 16。","ask":[{"q":"相同初速度，37° 和 53° 斜面，落到斜面的时间之比是多少？","a":"$t ∝ @tan θ$，所以 $t_{37} : t_{53} = 0.75 : 4/3 = 9 : 16$，倾角大的时间长。"},{"q":"相同初速度、不同倾角，落点速度方向相同吗？","a":"不同。$@tan φ = 2 @tan θ$，倾角不同则 φ 不同，倾角越大落点速度越陡。"}]}],"formulas":[{"name":"时间与初速度成正比","f":"t ∝ v_0","cond":"同一斜面（倾角 θ 不变），从顶端水平抛出落到斜面上。","pit":"是正比不是平方：t ∝ $v_0$；别和位移的 $v_0^2$ 记混。","vars":{"t":"落到斜面的时间","v_0":"初速度"},"ask":[{"q":"$v_0$ 变为 3 倍，落到斜面的时间变为几倍？","a":"3 倍。$t = 2 v_0 @tan θ / g$，倾角不变时 t 与 $v_0$ 成正比。"},{"q":"同一 $v_0$，斜面倾角越大，时间怎样变化？","a":"越长。$@tan θ$ 越大，$t = 2 v_0 @tan θ / g$ 越大。"}]},{"name":"位移与初速度平方成正比","f":["x = v_0 t ∝ v_0^2","y = @frac{1}{2} g t^2 ∝ v_0^2"],"cond":"同上；x 为落点水平位移，y 为落点下落高度。","pit":"水平位移、竖直位移、沿斜面位移三者都与 $v_0^2$ 成正比，不要只记其中一个。","vars":{"x":"落点水平位移","y":"落点下落高度","v_0":"初速度","t":"落到斜面的时间","g":"重力加速度"},"ask":[{"q":"$v_0$ 加倍，落点的水平位移、下落高度各变为几倍？","a":"都变为 4 倍：x ∝ $v_0^2$，y ∝ t² ∝ $v_0^2$。"},{"q":"$v_0$ 加倍后，第二次落点与第一次落点相距多远（用第一次的位移表示）？","a":"相距 4x - x = 3x（水平方向），竖直方向同样是 3y；沿斜面的距离相差 3s。"}]},{"name":"沿斜面的位移","f":"s = @frac{x}{@cos θ} ∝ v_0^2","cond":"s 为从斜面顶端沿斜面到落点的距离，x 为对应的水平位移。","pit":"s 是沿斜面的距离，x 是水平位移，两者只差一个 cos θ，不要混用。","vars":{"s":"沿斜面从顶端到落点的距离","x":"落点水平位移","θ":"斜面倾角","v_0":"初速度"},"ask":[{"q":"倾角 45° 时，沿斜面距离 s 是水平位移 x 的多少倍？","a":"$@cos 45°$ ≈ 0.707，s = x / 0.707 ≈ 1.41 x，即 $@sqrt{2}$ x。"},{"q":"为什么 s 与 $v_0^2$ 成正比？","a":"$x ∝ v_0^2$，而 $@cos θ$ 是常数，所以 $s = x / @cos θ$ 也与 $v_0^2$ 成正比。"}]},{"name":"落点速度大小与初速度成正比","f":"v ∝ v_0","cond":"落到同一斜面上，方向由 $@tan φ = 2 @tan θ$ 决定、保持不变。","pit":"只变大小不变方向；两次落速之比等于初速度之比，不能直接说速率差多少 m/s。","vars":{"v":"落到斜面时的速度大小","v_0":"初速度"},"ask":[{"q":"两次落速之比 $v_1$ : $v_2$ 等于什么？","a":"等于初速度之比 $v_{01} : v_{02}$，因为 $v = @sqrt{v_0^2 + (g t)^2}$ 中两项都与 $v_0^2$ 成正比。"},{"q":"为什么比较两次落速时可以只比大小、不比方向？","a":"落到同一斜面上，速度方向只由倾角决定（$@tan φ = 2 @tan θ$），两次方向相同。"}]}],"methods":[{"name":"比例法三步","steps":["写出各量与 $v_0$ 的关系：$t ∝ v_0$，$x ∝ v_0^2$，$y ∝ v_0^2$，$s ∝ v_0^2$，$v ∝ v_0$，方向不变。","把题目给的倍数代入（如 $v_0$ 变为 2 倍 → 时间 2 倍、位移 4 倍、速度 2 倍）。","求间距时用「后者减前者」：4 倍减 1 倍 = 3 倍；9 倍减 1 倍 = 8 倍。"],"when":"同一斜面、两次不同初速度，比较时间、位移、速度或求落点间距。","note":"比例法只在「同一斜面、从顶端抛出」时成立；倾角变了就要重新用 t = 2$v_0$ tan θ / g 算。"},{"name":"数值验证法","steps":["分别用两个初速度算出 $t = 2 v_0 @tan θ / g$。","再算 $x = v_0 t$、$s = x / @cos θ$，看比例是否与口诀一致。","最后用 $@tan φ = 2 @tan θ$ 确认两次方向相同。"],"when":"对比例法没把握，或题目本身给了具体数值。","note":"小数字时验证一遍只要几十秒，能有效防止把 $v_0$ 和 $v_0^2$ 记反。"}],"examples":[{"q":"从倾角 45° 的斜面顶端以 5 m/s 水平抛出，落到斜面上 A 点；改以 10 m/s 抛出，落到 B 点（$g$ 取 10 m/s²）。求两次落到斜面的时间和 A、B 之间的距离。","keys":["t = 2$v_0$ tan θ / g","s ∝ $v_0^2$，间距 = 4s − s"],"ans":"倾角 45°，$@tan 45°$ = 1：$t_A = 2 × 5 × 1 / 10$ s = 1 s，$t_B = 2 × 10 × 1 / 10$ s = 2 s，时间比为 1 : 2。水平位移 $x_A$ = 5 × 1 m = 5 m，$x_B$ = 10 × 2 m = 20 m；沿斜面距离 $s_A = 5 / @cos 45°$ m ≈ 7.1 m，$s_B ≈ 28.3$ m（比值 1 : 4）。A、B 相距 $s_B - s_A$ ≈ 28.3 - 7.1 m ≈ 21.2 m，正好是 $s_A$ 的 3 倍。"},{"q":"接上题，比较两次落到斜面时的速度大小之比，并求速度方向。","keys":["v ∝ $v_0$","tan φ = 2 tan θ"],"ans":"落到斜面时 $@tan φ = 2 @tan 45°$ = 2，φ ≈ 63°，两次方向相同。$v_A = @sqrt{5^2 + (10 × 1)^2}$ m/s ≈ 11.2 m/s，$v_B = @sqrt{10^2 + (10 × 2)^2}$ m/s ≈ 22.4 m/s，比值 1 : 2，等于初速度之比。"},{"q":"以相同的初速度分别从倾角 37° 和 53° 的斜面顶端水平抛出（tan 37° = 0.75，tan 53° = 4/3）。求两次落到斜面的时间之比。","keys":["t ∝ tan θ","0.75 : 4/3 = 9 : 16"],"ans":"初速度相同，$t = 2 v_0 @tan θ / g$ 与 $@tan θ$ 成正比，所以 $t_{37} : t_{53} = 0.75 : 4/3 = 9 : 16$。倾角大的斜面，小球飞行时间更长。"}],"pitfalls":["时间与 $v_0$ 成正比（不是平方），位移与 $v_0^2$ 成正比，别记反。","比例法只适用于同一斜面、从顶端抛出；倾角变了要重新用公式算。","落点速度只变大小、不变方向；比较时写「大小之比」而不是「速度相同」。","求两落点间距要用「后者减前者」，不是直接取第二次的位移。"],"note":"初速度翻倍：时间 2 倍、位移 4 倍、速度 2 倍、方向不变——记住这一句，比例题秒杀。"},"11":{"n":11,"title":"平抛临界","sub":"「恰好」两个字的翻译题","tags":["平抛运动","临界问题","恰好擦网","离斜面最远","范围问题"],"brief":"「恰好擦网」「恰好不出界」「恰好不碰」——临界题的关键只有一步：把「恰好」翻译成一个等式。这一课给出三类最常见的临界模型和统一的解题步骤。","concepts":[{"term":"什么叫临界：把「恰好」翻译成等式","text":"临界就是「再多一点就过不去、再少一点就碰上」的那个状态。例如「恰好擦网」= 球到网的位置时，球心高度**恰好等于**网高；「恰好不出界」= 落地点**恰好落在**界线上；「恰好不碰」= 球到障碍物处时下落的高度**恰好等于**允许的下落量。把这句话写成几何等式，临界题就变成了普通平抛题。","ask":[{"q":"「恰好擦网」对应什么几何关系？","a":"球运动到网所在的位置时，下落的高度恰好等于击球点高度与网高之差，即 $y = h - H$。"},{"q":"临界值解出来以后，题目问的是一个值还是一个范围？","a":"通常是范围：临界值只是边界，要再判断「比它大」还是「比它小」才满足要求，有时两端各有一个临界值。"}]},{"term":"越过障碍（过网 / 过墙）的两个条件","text":"从高处水平抛出要越过前方的网或墙，必须同时满足：①**过网**：球到网的水平位置 $x_{网}$ 时，下落量不超过 $h - H$，由此得到初速度的**下限**；②**不出界**：落地点到抛出点的水平距离 $x_{落} = v_0 @sqrt{2h / g}$ 不超过场地长度，由此得到初速度的**上限**。","ask":[{"q":"为什么「过网」给出的是初速度下限？","a":"初速度越大，到网所需时间越短、下落越少，越容易过网；恰好擦网时的速度就是能过网的最小速度。"},{"q":"击球点比网低时，还能用平抛过网吗？","a":"不能。水平抛出后球只会下落，低于网的位置不可能再高于网；此时必须向上击球（斜抛），不属于平抛问题。"}]},{"term":"离斜面最远：速度平行于斜面","text":"从斜面顶端水平抛出后，开始时速度接近水平、比斜面方向「平」，球离斜面越来越远；后来速度越来越陡、比斜面方向「陡」，球又开始靠近斜面。转折点就是**速度方向恰好与斜面平行**的时刻，此时球离斜面最远。","ask":[{"q":"离斜面最远的时刻，竖直分速度与初速度有什么关系？","a":"速度平行于斜面，$v_y / v_0 = @tan θ$，即 $g t = v_0 @tan θ$，$t = v_0 @tan θ / g$。"},{"q":"这个时刻与落到斜面的时间是什么关系？","a":"落到斜面的时间 $t' = 2 v_0 @tan θ / g$，所以离斜面最远的时刻恰好是落斜面时间的一半。"}]}],"formulas":[{"name":"恰好越过障碍的最小初速度","f":"v_{min} = x_{网} @sqrt{@frac{g}{2 (h - H)}}","cond":"抛出点高 $h$，距障碍物水平距离 $x_{网}$，障碍物高 $H$（$h > H$），球视为质点。","pit":"前提是抛出点高于障碍物；求出 $v_{min}$ 后还要检验会不会飞出界。","vars":{"v_min":"恰好越过障碍物的最小初速度","x_网":"抛出点到障碍物的水平距离","h":"抛出点高度","H":"障碍物高度","g":"重力加速度"},"ask":[{"q":"抛出点比障碍物低（$h < H$）时，这个公式还有意义吗？","a":"没有。$h - H$ 为负，根号里是负数；说明水平抛出不可能越过，必须向上抛。"},{"q":"障碍物越近，所需的初速度越大还是越小？","a":"越小。$v_{min}$ 与 $x_{网}$ 成正比，距离越近越容易越过。"}]},{"name":"落地点与「不出界」条件","f":"x_{落} = v_0 @sqrt{@frac{2h}{g}} ≤ L","cond":"落到与抛出点高度差为 $h$ 的水平面；$L$ 为抛出点到界线的水平距离。","pit":"判断出界看的是落地点，不是过障碍物的那个点；先由高度求时间，再乘初速度。","vars":{"x_落":"落地点到抛出点的水平距离","v_0":"初速度","h":"抛出点高度","g":"重力加速度","L":"抛出点到界线的水平距离"},"ask":[{"q":"「既过网又不出界」的初速度范围怎么求？","a":"过网给下限 $v_{min} = x_{网} @sqrt{g / 2(h - H)}$，不出界给上限 $v_{max} = L / @sqrt{2h / g}$，初速度取两者之间。"},{"q":"初速度越大，落地点越远还是越近？为什么？","a":"越远。落地时间由高度决定不变，$x_{落} = v_0 t$ 与初速度成正比。"}]},{"name":"离斜面最远的时刻与最远距离","f":["t = @frac{v_0 @tan θ}{g}","d_{max} = @frac{v_0^2 @sin θ @tan θ}{2 g}"],"cond":"从倾角为 θ 的斜面顶端水平抛出；速度方向平行于斜面时离斜面最远。","pit":"条件是「速度平行于斜面」，不是「竖直分速度最大」；最远距离是到斜面的垂直距离，不是竖直高度。","vars":{"t":"离斜面最远的时刻","d_max":"球到斜面的最远距离","v_0":"初速度","θ":"斜面倾角","g":"重力加速度"},"ask":[{"q":"此时球的速度方向与水平方向的夹角是多少？","a":"等于斜面倾角 $θ$，因为此时速度恰好与斜面平行；这个角度与初速度大小无关，只由斜面倾角决定。"},{"q":"最远时刻是落到斜面时间的多少？","a":"一半。落斜面时间 $2 v_0 @tan θ / g$，最远时刻 $v_0 @tan θ / g$。"}]}],"methods":[{"name":"临界问题三步法","steps":["找出临界事件：擦网、出界、相碰、离斜面最远……","把临界事件写成等式：几何关系（$y = h - H$、$x = L$）或速度关系（速度平行斜面）。","解出临界值，再判断题目要的是「大于」「小于」还是「介于两者之间」，必要时检验。"],"when":"题目出现「恰好」「刚好」「至少」「至多」「不碰」「不出界」等字眼。","note":"临界值只是边界，最终答案通常是一个范围，别忘了写清取值方向。"},{"name":"判断落在斜面上还是水平面上","steps":["先假设球落在斜面上，用 $t = 2 v_0 @tan θ / g$ 求出时间和下落高度 $y = @frac{1}{2} g t^2$。","把 $y$ 与斜面的高度 $h$ 比较：$y ≤ h$ 则确实落在斜面上。","若 $y > h$，说明球早已越过斜面底边，改为落到水平面：$t = @sqrt{2h / g}$，$x = v_0 t$。"],"when":"斜面顶端平抛，斜面高度有限，题目没有说明落在哪里。","note":"也可以比较水平位移与斜面底边长度：$x ≤ h / @tan θ$ 则落在斜面上。"}],"examples":[{"q":"从 5 m 高的平台边缘水平抛出一个小球，距抛出点 6 m 处有一堵高 4.8 m 的竖直墙（$g$ 取 10 m/s²）。要使球恰好越过墙，初速度至少多大？球落地点距墙多远？","keys":["到墙时下落量恰好等于 5 m − 4.8 m","落地时间由高度决定"],"ans":"恰好越过时，球到墙处下落 $h - H$ = 0.2 m。由 $@frac{1}{2} g t^2$ = 0.2 m 得 $t$ = 0.2 s，$v_{min} = x_{网} / t$ = 6 / 0.2 m/s = 30 m/s。落地时间 $t_{落} = @sqrt{2 × 5 / 10}$ s = 1 s，落地点距抛出点 $x_{落} = 30 × 1$ m = 30 m，距墙 30 - 6 m = 24 m。"},{"q":"从倾角 37° 的斜面顶端以 10 m/s 水平抛出一个小球（$g$ 取 10 m/s²，sin 37° = 0.6，cos 37° = 0.8，tan 37° = 0.75）。求球离斜面最远的时刻和最远距离。","keys":["最远时速度平行斜面","最远距离 $d = v_0^2 @sin θ @tan θ / (2 g)$"],"ans":"速度平行斜面时 $g t = v_0 @tan θ$，$t$ = 10 × 0.75 / 10 s = 0.75 s。最远距离 $d_{max} = v_0^2 @sin θ @tan θ / (2 g)$ = 100 × 0.6 × 0.75 / 20 m = 2.25 m。此时球离斜面 2.25 m（垂直于斜面方向的距离）。"},{"q":"斜面高 5 m、倾角 37°（tan 37° = 0.75），从顶端以 10 m/s 水平抛出小球（$g$ 取 10 m/s²）。小球落在斜面上还是水平地面上？落点距斜面底端多远？","keys":["先假设落在斜面上，算出 y 与斜面高比较","不成立则按落地重算"],"ans":"假设落在斜面上：$t = 2 v_0 @tan θ / g$ = 2 × 10 × 0.75 / 10 s = 1.5 s，下落 $y = @frac{1}{2} g t^2$ = 11.25 m，超过斜面高 5 m，假设不成立。球落到水平地面：$t = @sqrt{2 × 5 / 10}$ s = 1 s，$x = v_0 t$ = 10 m；斜面底边长 $h / @tan θ$ = 5 / 0.75 m ≈ 6.67 m，落点距斜面底端 10 - 6.67 m ≈ 3.3 m。"}],"pitfalls":["「恰好」先翻译成等式，再解；解出的临界值只是边界，答案往往是范围。","过障碍物给下限、不出界给上限，两个条件缺一不可，最后要检验。","离斜面最远的条件是速度平行斜面（不是竖直分速度最大），此时恰好是落斜面时间的一半。","斜面高度有限时，先验证「落在斜面上」的假设是否成立，再决定用哪个模型。"],"note":"临界题 = 翻译「恰好」+ 解边界 + 定范围；三类模型记牢：擦网、出界、离斜面最远。"},"12":{"n":12,"title":"类平抛","sub":"合力恒定、初速度垂直——把 g 换成 a","tags":["类平抛","匀变速曲线运动","光滑斜面","恒力","运动的分解"],"brief":"不是只有重力才能「抛」：只要物体受恒定的合力、且初速度与合力垂直，它的运动就和平抛一模一样——只是把 g 换成 a。这一课教你识别类平抛，并复用平抛的全部公式。","concepts":[{"term":"类平抛的两个条件","text":"**①合力恒定**（大小、方向都不变）；**②初速度与合力垂直**。两个条件同时满足，物体就做类平抛运动：加速度 $a = F_{合} / m$ 恒定、与初速度垂直，轨迹是抛物线，属于匀变速曲线运动。平抛只是合力恰好为重力的特例。","ask":[{"q":"合力恒定但初速度与合力不垂直（比如斜着抛出），还是类平抛吗？","a":"不是。那是斜抛类的运动，合力方向的分运动有初速度，不能套用类平抛公式。"},{"q":"合力大小不变、方向始终改变（比如匀速圆周运动），是类平抛吗？","a":"不是。类平抛要求加速度的大小和方向都恒定；圆周运动的加速度方向时刻在变。"}]},{"term":"处理方法：建系后把 g 换成 a","text":"沿初速度方向建 $x$ 轴、沿合力方向建 $y$ 轴。$x$ 方向不受力，做匀速直线运动；$y$ 方向初速度为零、受恒力，做初速度为零的匀加速直线运动。然后把平抛公式里的 $g$ 全部换成 $a$。","ask":[{"q":"类平抛在 $x$ 方向为什么是匀速直线运动？","a":"合力沿 $y$ 方向，$x$ 方向没有分力，分速度保持 $v_0$ 不变。"},{"q":"平抛的推论（$@tan θ = 2 @tan α$、中点推论）在类平抛里还成立吗？","a":"成立。这些推论只用到「一个方向匀速、垂直方向初速度为零的匀加速」，与加速度是不是 $g$ 无关。"}]},{"term":"两个常见模型","text":"**光滑斜面模型**：小球在光滑斜面上，以沿斜面水平方向（等高线方向）的初速度运动，重力沿斜面向下的分力 $mg @sin θ$ 恒定，加速度 $a = g @sin θ$，小球在斜面上做类平抛。**恒力模型**：物体在光滑水平面上受垂直于速度方向的恒力 $F$，加速度 $a = F / m$。","ask":[{"q":"光滑斜面上，小球的加速度为什么是 $g @sin θ$ 而不是 $g$？","a":"斜面对小球有支持力，抵消了重力垂直斜面的分力，只剩沿斜面向下的分力 $mg @sin θ$ 产生加速度。"},{"q":"斜面越陡（θ 越大），类平抛的加速度越大还是越小？","a":"越大。$a = g @sin θ$ 随倾角增大而增大，θ = 90° 时就变成自由落体式的 $g$。"}]}],"formulas":[{"name":"类平抛的加速度","f":"a = @frac{F_{合}}{m}","cond":"合力恒定且与初速度垂直。","pit":"$a$ 不一定是 $g$：斜面上 $a = g @sin θ$，恒力模型中 $a = F / m$。","vars":{"a":"加速度（沿合力方向）","F_合":"恒定的合力","m":"物体质量"},"ask":[{"q":"怎样判断一道题能不能用类平抛公式？","a":"两问：合力是否恒定？初速度是否与合力垂直？两问都是「是」，就能用，并把 $g$ 换成 $a = F_{合} / m$。"},{"q":"类平抛的加速度方向与合力方向有什么关系？","a":"相同，都沿 $y$ 轴（垂直于初速度）方向，由牛顿第二定律 $a = F_{合} / m$ 决定。"}]},{"name":"沿初速度方向：匀速直线","f":["x = v_0 t","v_x = v_0"],"cond":"x 轴沿初速度方向。","pit":"这个方向的分速度始终不变；不要把合力方向的加速度也算进来。","vars":{"x":"沿初速度方向的位移","v_0":"初速度","v_x":"沿初速度方向的分速度","t":"运动时间"},"ask":[{"q":"2 s 内沿初速度方向的位移与 1 s 内的位移之比是多少？","a":"2 : 1。初速度方向不受力，分速度保持 $v_0$ 不变，位移与时间成正比。"},{"q":"类平抛的「飞行时间」由什么决定？","a":"由合力方向的位移决定（例如斜面沿斜面向下的长度），$y = @frac{1}{2} a t^2$，与平抛中由高度决定时间是一回事。"}]},{"name":"沿合力方向：初速度为零的匀加速","f":["y = @frac{1}{2} a t^2","v_y = a t"],"cond":"y 轴沿合力方向，该方向初速度为零。","pit":"用 $a$ 而不是 $g$；若题目给的是斜面，先算 $a = g @sin θ$。","vars":{"y":"沿合力方向的位移","a":"加速度","t":"运动时间","v_y":"沿合力方向的分速度"},"ask":[{"q":"类平抛的轨迹方程是什么？","a":"消去 $t$：$y = a x^2 / (2 v_0^2)$，与平抛的轨迹方程形式相同，只是 $g$ 换成 $a$。"},{"q":"某时刻速度大小怎么求？","a":"$v = @sqrt{v_0^2 + (a t)^2}$，方向由 $@tan θ = a t / v_0$ 决定，θ 为速度与初速度方向的夹角。"}]},{"name":"光滑斜面上的类平抛","f":"a = g @sin θ","cond":"光滑斜面，小球初速度沿斜面的水平方向（等高线方向）。","pit":"不是 $g$，也不是 $g @cos θ$；只有重力沿斜面的分力产生加速度。","vars":{"a":"沿斜面向下的加速度","g":"重力加速度","θ":"斜面倾角"},"ask":[{"q":"倾角 37° 的光滑斜面上（sin 37° = 0.6），小球的加速度多大（$g$ 取 10 m/s²）？","a":"$a = g @sin 37°$ = 10 × 0.6 m/s² = 6 m/s²，方向沿斜面向下。"},{"q":"若斜面粗糙（有摩擦），还能用 $a = g @sin θ$ 吗？","a":"不能。摩擦力会改变合力的大小，合力仍沿斜面时 $a = g @sin θ - μ g @cos θ$，需要另算。"}]}],"methods":[{"name":"类平抛识别两问","steps":["问一：物体受的合力是否恒定（大小、方向都不变）？","问二：初速度是否与合力垂直？","两问都是「是」→ 建系（$x$ 沿初速度、$y$ 沿合力），套平抛公式，把 $g$ 换成 $a$。"],"when":"题目出现斜面上的曲线运动、恒力作用下的曲线运动。","note":"只要有一个方向不受力、垂直方向受恒力，就是类平抛。"},{"name":"求离开斜面（或到达边界）时的速度","steps":["由合力方向的位移求时间：$y = @frac{1}{2} a t^2$。","分别求两个分速度：$v_x = v_0$，$v_y = a t$。","合成：$v = @sqrt{v_x^2 + v_y^2}$，方向 $@tan θ = v_y / v_x$。"],"when":"小球从斜面边缘滑出、物体从平台边界飞出等「到边界」的问题。","note":"时间由合力方向的位移决定，与平抛「高度决定时间」完全对应。"}],"examples":[{"q":"倾角 37° 的光滑斜面（sin 37° = 0.6），小球以 8 m/s 沿斜面水平方向（等高线方向）滑上斜面（$g$ 取 10 m/s²）。求 1 s 内沿斜面向下的位移、沿初速度方向的位移以及 1 s 末的速度。","keys":["$a = g @sin θ$","两个方向分别用匀速和匀加速公式"],"ans":"加速度 $a = g @sin 37°$ = 6 m/s²，沿斜面向下。1 s 内沿斜面向下 $y = @frac{1}{2} a t^2$ = 3 m，沿初速度方向 $x = v_0 t$ = 8 m。1 s 末 $v_x$ = 8 m/s，$v_y = a t$ = 6 m/s，$v = @sqrt{8^2 + 6^2}$ m/s = 10 m/s，方向与初速度方向夹角的正切为 6 / 8，约 37°。"},{"q":"质量 2 kg 的物体在光滑水平面上以 4 m/s 的速度运动，从某时刻起受到一个大小为 8 N、方向始终垂直于初速度方向的恒力（力的方向不变）。求 2 s 末的速度大小和 2 s 内的位移大小。","keys":["$a = F / m$","位移 = 两个方向位移的矢量和"],"ans":"加速度 $a = F / m$ = 8 / 2 m/s² = 4 m/s²，方向与初速度垂直。2 s 内 $x = v_0 t$ = 8 m，$y = @frac{1}{2} a t^2$ = 8 m，位移大小 $s = @sqrt{8^2 + 8^2}$ m ≈ 11.3 m；2 s 末 $v_x$ = 4 m/s，$v_y = a t$ = 8 m/s，$v = @sqrt{4^2 + 8^2}$ m/s ≈ 8.9 m/s。"},{"q":"倾角 37° 的光滑斜面沿斜面向下长 3 m（sin 37° = 0.6，$g$ 取 10 m/s²），小球以 6 m/s 沿等高线方向从上边缘进入斜面。求小球滑离斜面（到达下边缘）的时间和离开时的速度。","keys":["沿斜面向下 $y = @frac{1}{2} a t^2$ 决定时间","离开时速度 = 两个分速度合成"],"ans":"$a = g @sin 37°$ = 6 m/s²。沿斜面向下 $@frac{1}{2} a t^2$ = 3 m，即 $3 t^2$ = 3，$t$ = 1 s。离开时 $v_x = v_0$ = 6 m/s，$v_y = a t$ = 6 m/s，$v = @sqrt{6^2 + 6^2}$ m/s = $6@sqrt{2}$ m/s ≈ 8.5 m/s，方向与初速度方向成 45° 角。"}],"pitfalls":["类平抛需要两个条件同时满足：合力恒定，且初速度与合力垂直。","加速度不是 $g$：斜面上是 $g @sin θ$，恒力模型是 $F / m$。","先建系再套公式：$x$ 轴沿初速度方向，$y$ 轴沿合力方向。","「飞行时间」由合力方向的位移决定，与平抛中由高度决定时间是一回事。"],"note":"类平抛 = 平抛的公式 + 换一个加速度；先问「合力恒定吗、初速度垂直吗」，是就大胆套。"},"13":{"n":13,"title":"斜抛","sub":"斜着抛：水平匀速 + 竖直上抛","tags":["斜抛运动","速度分解","射高","射程","对称性"],"brief":"斜抛运动把初速度分解成水平和竖直两份：水平方向匀速直线，竖直方向竖直上抛。利用对称性，上升时间、最大高度、射程都能一步写出。","concepts":[{"term":"斜抛的分解","text":"以初速度 $v_0$ 与水平方向成 $θ$ 角斜向上抛出，只受重力。把初速度分解：水平分速度 $v_0 @cos θ$、竖直分速度 $v_0 @sin θ$。于是水平方向做**匀速直线运动**，竖直方向做**竖直上抛运动**，两个方向同时进行、用时间 $t$ 联系。","ask":[{"q":"斜抛和类平抛的本质区别是什么？","a":"斜抛的初速度与重力不垂直，竖直方向有初速度 $v_0 @sin θ$；类平抛的竖直方向初速度为零。"},{"q":"斜抛运动在水平方向的分速度会变小吗？","a":"不会。忽略空气阻力时水平方向不受力，$v_x = v_0 @cos θ$ 始终不变。"}]},{"term":"最高点与对称性","text":"上升到最高点时竖直分速度为零，但**加速度仍是 $g$**（方向竖直向下），速度不为零（等于 $v_0 @cos θ$）。斜抛的轨迹关于最高点对称：上升时间等于下落时间；落回同一高度时速度大小等于初速度、方向与水平方向的夹角仍为 $θ$（斜向下）。","ask":[{"q":"最高点的速度和加速度各是多少？","a":"速度等于水平分速度 $v_0 @cos θ$，方向水平；加速度仍是 $g$，方向竖直向下，不为零。"},{"q":"从抛出到最高点和从最高点落回同一高度，哪段时间更长？","a":"一样长。由对称性，两段的时间都等于 $v_0 @sin θ / g$。"}]},{"term":"射程与射高：取决于初速度和角度","text":"**射高**（上升的最大高度）由竖直分速度决定；**射程**（落回同一高度的水平距离）由水平分速度和飞行时间共同决定。同一初速度下，$θ$ = 45° 时射程最大；两个角度互余（如 30° 与 60°）时射程相同。","ask":[{"q":"为什么 45° 抛出射程最远？","a":"射程 $X = 2 v_0^2 @sin θ @cos θ / g$，$@sin θ @cos θ$ 在 $θ$ = 45° 时最大（等于 1/2），所以射程最大，为 $v_0^2 / g$。"},{"q":"30° 和 60° 抛出，射程为什么相同？","a":"$@sin 30° @cos 30°$ = 0.5 × 0.866，$@sin 60° @cos 60°$ = 0.866 × 0.5，乘积相等，射程相同；但 60° 的射高更大、时间更长。"}]}],"formulas":[{"name":"初速度的分解","f":["v_x = v_0 @cos θ","v_{y0} = v_0 @sin θ"],"cond":"初速度 $v_0$ 与水平方向成 $θ$ 角斜向上。","pit":"$θ$ 是初速度与水平方向的夹角；分解的是初速度，不是重力。","vars":{"v_x":"水平分速度（始终不变）","v_0":"初速度","θ":"初速度与水平方向的夹角","v_y0":"竖直分速度的初始值"},"ask":[{"q":"初速度 20 m/s、与水平方向成 37°（cos 37° = 0.8，sin 37° = 0.6），水平、竖直分速度各多大？","a":"$v_x$ = 20 × 0.8 m/s = 16 m/s，$v_{y0}$ = 20 × 0.6 m/s = 12 m/s。"},{"q":"角度越大，水平分速度越大还是越小？","a":"越小。$@cos θ$ 随 $θ$ 增大而减小；但竖直分速度变大，飞得更高、时间更长。"}]},{"name":"上升时间与最大高度（射高）","f":["t_{上} = @frac{v_0 @sin θ}{g}","H = @frac{(v_0 @sin θ)^2}{2 g}"],"cond":"从抛出到最高点；忽略空气阻力。","pit":"用的是竖直分速度 $v_0 @sin θ$，不是初速度 $v_0$；射高与水平分速度无关。","vars":{"t_上":"上升时间（抛出到最高点）","H":"射高（最大高度）","v_0":"初速度","θ":"初速度与水平方向的夹角","g":"重力加速度"},"ask":[{"q":"初速度加倍、角度不变，射高变为几倍？","a":"4 倍。射高 $H = (v_0 @sin θ)^2 / (2 g)$ 与 $v_0^2$ 成正比，初速度加倍时平方后变为 4 倍。"},{"q":"角度 90°（竖直上抛）时，射高和上升时间各是多少？","a":"$@sin 90°$ = 1，$H = v_0^2 / (2 g)$，$t_{上} = v_0 / g$，退化为竖直上抛运动。"}]},{"name":"飞行时间与射程","f":["T = @frac{2 v_0 @sin θ}{g}","X = @frac{2 v_0^2 @sin θ @cos θ}{g}"],"cond":"落回与抛出点相同的高度。","pit":"射程公式只在「落回同一高度」时成立；从高处抛出落到低处时要用位移公式重算。","vars":{"T":"总飞行时间","X":"射程（落回同一高度的水平距离）","v_0":"初速度","θ":"初速度与水平方向的夹角","g":"重力加速度"},"ask":[{"q":"为什么总时间恰好是上升时间的 2 倍？","a":"由对称性，下落时间等于上升时间，$T = 2 t_{上}$。"},{"q":"同一初速度，45° 抛出的最大射程是多少？","a":"$@sin 45° @cos 45°$ = 1/2，$X = 2 v_0^2 × 1/2 / g = v_0^2 / g$，这是所有角度中最大的射程。"}]},{"name":"任意时刻的速度与高度","f":["v_y = v_0 @sin θ - g t","y = v_0 @sin θ t - @frac{1}{2} g t^2"],"cond":"以抛出点为原点，竖直向上为正方向。","pit":"符号：$v_y$ 为正表示上升、为负表示下降；$y$ 可以为负（落到抛出点以下）。","vars":{"v_y":"t 时刻的竖直分速度","y":"t 时刻相对抛出点的高度","v_0":"初速度","θ":"初速度与水平方向的夹角","g":"重力加速度","t":"运动时间"},"ask":[{"q":"什么时候 $v_y$ 为负？","a":"$t > v_0 @sin θ / g$ 之后，即过了最高点，小球开始下降，竖直分速度为负。"},{"q":"落回抛出点高度时 $y$ 等于多少？","a":"等于零。令 $y = 0$ 解得 $t = 2 v_0 @sin θ / g$，就是总飞行时间。"}]}],"methods":[{"name":"斜抛三步法","steps":["分解初速度：$v_x = v_0 @cos θ$，$v_{y0} = v_0 @sin θ$。","水平方向匀速：$x = v_0 @cos θ · t$；竖直方向竖直上抛：$y = v_{y0} t - @frac{1}{2} g t^2$。","用时间 $t$ 联立：求最高点令 $v_y = 0$，求落回同高度令 $y = 0$。"],"when":"所有斜抛运动的定量计算。","note":"求「最高」想 $v_y = 0$，求「落地」想 $y$ 等于高度差，这是两把钥匙。"},{"name":"用对称性省一半计算","steps":["先算上升段：$t_{上} = v_0 @sin θ / g$，$H = (v_0 @sin θ)^2 / (2 g)$。","下落段直接照抄：下落时间等于 $t_{上}$，落回同高度时速度大小等于 $v_0$。","射程 $X = v_0 @cos θ × 2 t_{上}$。"],"when":"落回同一高度的斜抛（标准斜抛问题）。","note":"对称性只对「落回同一高度」成立；落点比抛出点低时，下落时间更长，要单独算。"}],"examples":[{"q":"以 20 m/s 的初速度、与水平方向成 37° 角斜向上抛出一个小球（$g$ 取 10 m/s²，sin 37° = 0.6，cos 37° = 0.8）。求上升时间、最大高度、总飞行时间和射程。","keys":["先分解初速度","最高点 $v_y$ = 0，落回同高度 $y$ = 0"],"ans":"$v_x$ = 16 m/s，$v_{y0}$ = 12 m/s。上升时间 $t_{上} = v_{y0} / g$ = 1.2 s；最大高度 $H = v_{y0}^2 / (2 g)$ = 144 / 20 m = 7.2 m；总时间 $T = 2 t_{上}$ = 2.4 s；射程 $X = v_x T$ = 16 × 2.4 m = 38.4 m。"},{"q":"以 10 m/s 的初速度分别沿 30°、45°、60° 方向斜向上抛出小球（$g$ 取 10 m/s²）。求三种情况的射程，并比较最大高度。","keys":["射程 $X = 2 v_0^2 @sin θ @cos θ / g$","互余角射程相同"],"ans":"射程 $X = 2 v_0^2 @sin θ @cos θ / g$ = 20 × $@sin θ @cos θ$ m：30° 时 $@sin 30° @cos 30°$ ≈ 0.433，X ≈ 8.7 m；45° 时等于 0.5，X = 10 m；60° 时 ≈ 0.433，X ≈ 8.7 m。所以 45° 射程最大，30° 与 60° 射程相同。最大高度 $H = (v_0 @sin θ)^2 / (2 g)$：30° 为 1.25 m，45° 为 2.5 m，60° 为 3.75 m，角度越大越高。"},{"q":"斜抛运动的小球经过最高点时，速度和加速度各是怎样的？若初速度为 20 m/s、抛射角 37°，最高点的速度多大？","keys":["最高点竖直分速度为零","加速度始终为 $g$"],"ans":"最高点竖直分速度为零，速度等于水平分速度，方向水平；加速度仍是重力加速度 $g$，方向竖直向下，不为零。最高点速度 $v = v_0 @cos 37°$ = 20 × 0.8 m/s = 16 m/s，方向水平。"}],"pitfalls":["斜抛分解的是初速度：水平 $v_0 @cos θ$ 匀速，竖直 $v_0 @sin θ$ 上抛。","最高点速度不为零（等于 $v_0 @cos θ$），加速度仍为 $g$。","射程公式只对「落回同一高度」成立；落点更低时要重算时间。","45° 射程最大；互余角射程相同，但射高和时间不同。"],"note":"斜抛 = 水平匀速 + 竖直上抛；最高点想 $v_y = 0$，落回同高想 $y = 0$，对称性帮你省一半。"}}};
+</script>
+<script>
+/* tex.js — 极简公式排版：把公式串渲染成“按物理量着色”的 HTML。
+   语法对 JSON 友好（不必写反斜杠，也兼容 TeX 命令）：
+     @frac{a}{b}（或 @f{a}{b}）      分式
+     @sqrt{x}                         根号
+     @vec{v}                          矢量箭头
+     @bar{v}                          平均值横线
+     @text{...}                       正体文字
+     v_0  t^2  x_{AB}  F_{合}          下标、上标
+     θ μ Δ λ α β ≤ ≥ ≠ ≈ ± ⇒ → √     直接用 Unicode 字符
+   同样识别：\frac \sqrt \vec \bar \text \theta \mu \Delta \cdot \times \le \ge \approx \pm
+*/
+(function (global) {
+  'use strict';
+
+  // 物理量 → 颜色族（颜色在 CSS 变量里定义）
+  const COLOR = {
+    v: 'c-v',
+    a: 'c-a', g: 'c-a',
+    x: 'c-x', s: 'c-x', d: 'c-x', h: 'c-x', H: 'c-x', l: 'c-x', L: 'c-x', r: 'c-x', R: 'c-x',
+    t: 'c-t',
+    F: 'c-F', f: 'c-F', N: 'c-F', T: 'c-F', G: 'c-F',
+    m: 'c-m', M: 'c-m',
+    k: 'c-k',
+    theta: 'c-th', alpha: 'c-th', beta: 'c-th', gamma: 'c-th', lambda: 'c-th', phi: 'c-th', varphi: 'c-th', psi: 'c-th',
+    mu: 'c-k',
+  };
+  const GREEK = {
+    theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', lambda: 'λ', mu: 'μ', pi: 'π', omega: 'ω',
+    phi: 'φ', varphi: 'φ', psi: 'ψ', Delta: 'Δ', infty: '∞',
+  };
+  const FN = /^(sin|cos|tan|cot|sec|csc|ln|log|max|min)(?![a-zA-Z])/;
+  const CMD = {
+    frac: 'frac', f: 'frac', dfrac: 'frac', tfrac: 'frac',
+    sqrt: 'sqrt', vec: 'vec', bar: 'bar', overline: 'bar',
+    text: 'text', mathrm: 'text', textrm: 'text', operatorname: 'text',
+    cdot: '·', times: '×', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠',
+    approx: '≈', pm: '±', mp: '∓', Rightarrow: '⇒', Leftrightarrow: '⇔', to: '→', propto: '∝', infty: '∞',
+    quad: '\u2003', qquad: '\u2003\u2003', ',': '\u2009', ';': '\u2005', '!': '',
+    sin: 'sin', cos: 'cos', tan: 'tan', cot: 'cot', ln: 'ln', log: 'log', max: 'max', min: 'min',
+    left: 'left', right: 'right',
+  };
+  const OP_CHARS = '=+-<>±×·≤≥≠≈→⇔⇒∝~';
+  const PAR_CHARS = '()[]|{}';
+
+  function esc(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function colorOf(letter) {
+    return COLOR[letter] || '';
+  }
+
+  /** 把公式串编译成 HTML。syms（可选数组）会按出现顺序收集符号的纯文本键，如 "v_0"。 */
+  function compile(src, syms) {
+    const s = String(src);
+    let i = 0;
+
+    function readName() {
+      let j = i;
+      while (j < s.length && /[a-zA-Z]/.test(s[j])) j++;
+      const n = s.slice(i, j);
+      i = j;
+      return n;
+    }
+    function rawGroup() {
+      if (s[i] !== '{') return s[i] === undefined ? '' : s[i++];
+      let depth = 0;
+      let j = i + 1;
+      for (; j < s.length; j++) {
+        if (s[j] === '{') depth++;
+        else if (s[j] === '}') {
+          if (depth === 0) break;
+          depth--;
+        }
+      }
+      const r = s.slice(i + 1, j);
+      i = j + 1;
+      return r;
+    }
+    function group() {
+      if (s[i] === '{') {
+        i++;
+        const r = seq('}');
+        if (s[i] === '}') i++;
+        return r;
+      }
+      return atom();
+    }
+    // 读取 _x / ^x / _{..}：返回 {html, plain}
+    function script() {
+      if (s[i] === '{') {
+        const raw = rawGroup();
+        return { html: compile(raw), plain: raw.replace(/[{}]/g, '') };
+      }
+      const c = s[i];
+      if (c === '@' || c === '\\') {
+        const start = i;
+        i++;
+        const name = readName();
+        const plain = GREEK[name] || CMD[name] || name;
+        i = start;
+        return { html: atom(), plain };
+      }
+      i++;
+      return { html: esc(c), plain: c };
+    }
+    // 读取紧跟其后的 _x / ^x / _{..}（可连续多个）：返回 {sub, sup}
+    function scripts(state) {
+      const r = state || { sub: null, sup: null };
+      while (s[i] === '_' || s[i] === '^') {
+        const which = s[i++];
+        const x = script();
+        if (which === '_') r.sub = x;
+        else r.sup = x;
+      }
+      return r;
+    }
+    function renderSymbol(ch, color, decor, sc) {
+      // 矢量、平均值也收进 syms，这样 vars 里写的“v_合：合速度”才能显示
+      if (syms) syms.push((decor === 'bar' ? ch + '\u0304' : ch) + (sc.sub ? '_' + sc.sub.plain : '') + (sc.sup ? '^' + sc.sup.plain : ''));
+      return (
+        `<span class="sym ${color}${decor ? ' ' + decor : ''}">${esc(ch)}` +
+        (sc.sub ? `<sub>${sc.sub.html}</sub>` : '') +
+        (sc.sup ? `<sup>${sc.sup.html}</sup>` : '') +
+        '</span>'
+      );
+    }
+    // 调用前 i 必须已越过 ch（否则会原地死循环）
+    function symbolBase(ch, color, decor) {
+      return renderSymbol(ch, color, decor, scripts());
+    }
+    function atom() {
+      const c = s[i];
+      if (c === undefined) return '';
+      if (c === '@' || c === '\\') {
+        i++;
+        if (c === '\\' && s[i] === '\\') {
+          i++;
+          return '<br>';
+        }
+        const name = readName();
+        const kind = CMD[name];
+        if (kind === 'frac') {
+          const a = group();
+          const b = group();
+          return `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`;
+        }
+        if (kind === 'sqrt') {
+          if (s[i] === '[') {
+            while (s[i] !== ']' && i < s.length) i++;
+            if (s[i] === ']') i++;
+          }
+          const a = group();
+          return `<span class="sqrt"><span class="rad">√</span><span class="rq">${a}</span></span>`;
+        }
+        if (kind === 'vec' || kind === 'bar') {
+          const braced = s[i] === '{';
+          if (braced) i++;
+          // 单字母（后面紧跟 } 或角标）走单符号路径；@vec{AB}、@vec{OA} 这类多字母走下方的整体箭头
+          if (/^[a-zA-Z]/.test(s[i]) && !FN.test(s.slice(i)) && (!braced || /^[}_^]/.test(s[i + 1] || ''))) {
+            const letter = s[i++];
+            const sc = scripts();                       // @vec{v_0}：括号内的角标
+            if (braced && s[i] === '}') i++;
+            scripts(sc);                                 // @vec{v}_{合}、@vec{v}^2：括号外的角标
+            return renderSymbol(letter, colorOf(letter), kind, sc);
+          }
+          if (braced) {
+            const inner = seq('}');
+            if (s[i] === '}') i++;
+            const sc = scripts();                           // @vec{AB}^2、@vec{AB}_1：括号外的角标
+            return `<span class="${kind}-wrap">${inner}</span>` + (sc.sub ? `<sub>${sc.sub.html}</sub>` : '') + (sc.sup ? `<sup>${sc.sup.html}</sup>` : '');
+          }
+          const inner = atom();
+          return `<span class="${kind}-wrap">${inner}</span>`;
+        }
+        if (kind === 'text') return `<span class="txt">${esc(rawGroup())}</span>`;
+        if (kind === 'left' || kind === 'right') {
+          let d = s[i];
+          if (d === '\\') {
+            i++;
+            d = readName() === '{' ? '{' : '}';
+          } else if (d !== undefined) i++;
+          return `<span class="par">${esc(d)}</span>`;
+        }
+        if (name === 'Delta') {
+          // Δx / Δv / Δt：与后面的物理量同色，并合并为一个符号
+          let ch = 'Δ';
+          let color = '';
+          if (/^[a-zA-Z]/.test(s[i]) && !FN.test(s.slice(i))) {
+            const letter = s[i++];
+            ch += letter;
+            color = colorOf(letter);
+          }
+          return symbolBase(ch, color);
+        }
+        if (GREEK[name]) {
+          const plain = GREEK[name];
+          const color = COLOR[name] || '';
+          // θ、μ 等按希腊字母本身着色
+          return symbolBase(plain, color);
+        }
+        if (kind) return `<span class="${/[a-z]{2,}/.test(kind) ? 'fn' : 'op'}">${esc(kind)}</span>`;
+        return `<span class="txt">${esc(name)}</span>`;
+      }
+      if (/[0-9]/.test(c)) {
+        let j = i;
+        while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        const n = s.slice(i, j);
+        i = j;
+        // 数字后跟 ^2 / _1：如 5^2、3^2，要排成上标而不是普通字符
+        if (s[i] === '^' || s[i] === '_') {
+          const sc = scripts();
+          return `<span class="num">${n}${sc.sub ? `<sub>${sc.sub.html}</sub>` : ''}${sc.sup ? `<sup>${sc.sup.html}</sup>` : ''}</span>`;
+        }
+        return `<span class="num">${n}</span>`;
+      }
+      if (/[a-zA-Z]/.test(c)) {
+        const m = FN.exec(s.slice(i));
+        if (m) {
+          i += m[1].length;
+          return `<span class="fn">${m[1]}</span>`;
+        }
+        i++;                                             // 先越过字母，再读角标
+        return symbolBase(c, colorOf(c));
+      }
+      // 直接写的希腊字母与 Δ：按物理量着色；Δv / Δt 合并为一个符号
+      const gk = Object.keys(GREEK).find((k) => k !== 'Delta' && GREEK[k] === c);
+      if (gk) {
+        i++;
+        return symbolBase(c, COLOR[gk] || '');
+      }
+      if (c === 'Δ') {
+        let ch = 'Δ';
+        let color = '';
+        i++;                                             // 先越过 Δ 本身
+        if (/^[a-zA-Z]/.test(s[i]) && !FN.test(s.slice(i))) {
+          const letter = s[i++];
+          ch += letter;
+          color = colorOf(letter);
+        }
+        return symbolBase(ch, color);
+      }
+      if (c === ' ' || c === '~') {
+        i++;
+        return '\u2009';
+      }
+      if (c === '(') {
+        // 括号整体可带角标：(v_0 sin θ)^2 → (v₀ sin θ)²；嵌套括号由 atom 递归处理
+        i++;
+        const inner = seq(')');
+        if (s[i] === ')') i++;
+        const sc = scripts();
+        return `<span class="par">(</span>${inner}<span class="par">)</span>` + (sc.sub ? `<sub>${sc.sub.html}</sub>` : '') + (sc.sup ? `<sup>${sc.sup.html}</sup>` : '');
+      }
+      if (PAR_CHARS.includes(c)) {
+        i++;
+        return `<span class="par">${esc(c)}</span>`;
+      }
+      i++;
+      if (OP_CHARS.includes(c)) return `<span class="op">${esc(c)}</span>`;
+      return `<span class="txt">${esc(c)}</span>`;
+    }
+    function seq(stop) {
+      let out = '';
+      while (i < s.length && s[i] !== stop) out += atom();
+      return out;
+    }
+    return seq();
+  }
+
+  /** 行内公式：$...$ 里的内容。返回 HTML。 */
+  function inline(text) {
+    return String(text)
+      .replace(/\$([^$]+)\$/g, (_, m) => `<span class="im">${compile(m)}</span>`)
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  /** 把公式串转成纯文本（用于搜索、alt、校验）。 */
+  function plain(src) {
+    return String(src)
+      .replace(/@(frac|f)\{([^{}]*)\}\{([^{}]*)\}/g, '($2)/($3)')
+      .replace(/@(sqrt)\{([^{}]*)\}/g, '√($2)')
+      .replace(/\\(frac|dfrac|tfrac)\{([^{}]*)\}\{([^{}]*)\}/g, '($2)/($3)')
+      .replace(/@(vec|bar|text)\{|\\(vec|bar|text|mathrm)\{/g, '{')
+      .replace(/[{}]/g, '')
+      .trim();
+  }
+
+  global.Tex = { compile, inline, plain, COLOR, GREEK };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* app.js — 必修一公式手册：路由、侧栏导航、搜索、进度、渲染 */
+(function () {
+  'use strict';
+  const C = window.COURSE;
+  const META = C.lessons || [];
+  const CONTENT = C.content || {};
+  const CHAPTERS = C.chapters || [];
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const strip = (t) => String(t == null ? '' : t).replace(/\$([^$]+)\$/g, '$1').replace(/\*\*/g, '');
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
+  };
+  const K = { done: 'wxy1.done', theme: 'wxy1.theme', closed: 'wxy1.closed' };
+
+  const state = {
+    n: 0, // 0 = 总览
+    done: new Set(store.get(K.done, [])),
+    closed: new Set(store.get(K.closed, [])),
+    query: '',
+  };
+
+  /* ---------- 文本 → HTML：$...$ 行内公式、**粗体** ---------- */
+  function md(text) {
+    if (!text) return '';
+    return String(text).split(/\$([^$]+)\$/g).map((part, i) => (i % 2 ? `<span class="im">${Tex.compile(part)}</span>` : esc(part))).join('').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  }
+
+  /* ---------- 变量含义表 ---------- */
+  const MEAN = {
+    v: '速度', 'v̄': '平均速度', v_0: '初速度', v_t: 't 时刻的速度', v_max: '最大速度', v_共: '共同速度', v_1: '速度（第 1 个阶段）', v_2: '速度（第 2 个阶段）',
+    a: '加速度', a_max: '最大加速度', a_1: '加速度（第 1 个阶段）', a_2: '加速度（第 2 个阶段）',
+    g: '重力加速度',
+    x: '位移', x_0: '初始位移/初始长度', x_1: '位移（第 1 段）', x_2: '位移（第 2 段）', x_max: '最大距离（位移最大值）', x_共: '达到共速前的位移', x_相: '相对位移',
+    s: '路程/位移', d: '距离', h: '高度', H: '总高度', L: '长度', l: '长度', r: '半径', R: '半径', x_m: '最大形变量',
+    t: '时间', t_0: '初始时刻', t_1: '时间（第 1 个阶段）', t_2: '时间（第 2 个阶段）', t_总: '总时间', t_共: '达到共同速度所用时间', T: '绳的拉力（张力）',
+    F: '力（合力）', F_N: '支持力（正压力）', N: '支持力（正压力）', F_f: '摩擦力', f: '摩擦力', f_m: '最大静摩擦力', G: '重力', F_合: '合力', F_T: '绳的拉力', F_内: '内力', F_弹: '弹力',
+    m: '质量', M: '质量',
+    k: '劲度系数',
+    θ: '角度', α: '角度', β: '角度', λ: '摩擦角',
+    μ: '动摩擦因数', 'Δv': '速度变化量', 'Δx': '位移差', 'Δt': '时间间隔', 'Δh': '高度差', 'Δl': '长度变化量',
+  };
+  function normKey(k) { return String(k).replace(/[{}]/g, '').replace(/\\(theta|alpha|beta|gamma|lambda|mu|Delta)/g, (_, n) => Tex.GREEK[n]).replace(/@(theta|alpha|beta|gamma|lambda|mu|Delta)/g, (_, n) => Tex.GREEK[n]).replace(/\s+/g, ''); }
+  function meaningOf(key, overrides) {
+    if (overrides && overrides[key] != null) return overrides[key];
+    const noSup = key.replace(/\^[^_]*$/, '');           // v_船^2 先按 v_船 找 vars 里的解释
+    if (overrides && noSup !== key && overrides[noSup] != null) return overrides[noSup];
+    const base = key.replace(/[₀-₉0-9]+$/g, '').replace(/_[^_]*$/g, '').replace(/\^[^*]*$/g, '').replace(/[\u0304]/g, '');
+    return MEAN[key] != null ? MEAN[key] : MEAN[base] != null ? MEAN[base] : null;
+  }
+  function varsHTML(syms, overrides) {
+    const keys = [];
+    for (const k of syms) {                                // 只差上标的符号（v 与 v^2）在图例里合并为一条
+      const kk = k.replace(/\^[^_]*$/, '');
+      if (!keys.includes(kk)) keys.push(kk);
+    }
+    const ov = {};
+    if (overrides) for (const k of Object.keys(overrides)) ov[normKey(k)] = overrides[k];
+    const shown = keys.filter((k) => /^[\u0370-\u03ffA-Za-zΔ\u0304]/.test(k)).map((k) => ({ k, m: meaningOf(k, ov) })).filter((o) => o.m);
+    if (!shown.length) return '';
+    const brace = (k) => k.replace(/_(?!\{)([^\s_^{}]+)(?=\^|$)/, '_{$1}');   // 图例里 v_min、v_y0 这类多字符下标要整体进下标
+    return `<div class="fvars">${shown.map((o) => `<span><i>${Tex.compile(brace(o.k))}</i>${esc(o.m)}</span>`).join('')}</div>`;
+  }
+
+  /* ---------- 工具 ---------- */
+  const byN = {};
+  META.forEach((m) => { byN[m.n] = m; });
+  const chapOf = (n) => CHAPTERS.find((c) => n >= c.from && n <= c.to) || CHAPTERS[0];
+  const fmtTime = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); const m = Math.floor(sec / 60); const s = sec % 60; return `${m}:${String(s).padStart(2, '0')}`; };
+  const fmtDur = (sec) => { const m = Math.round((sec || 0) / 60); return `${Math.floor(m / 60) ? Math.floor(m / 60) + ' 小时 ' : ''}${m % 60} 分钟`; };
+  const videoURL = (bvid, t) => `https://www.bilibili.com/video/${bvid}/${t ? '?t=' + Math.floor(t) : ''}`;
+  function tsHTML(ts, n) {
+    if (ts == null) return '';
+    const m = byN[n];
+    return `<div class="tlink"><a href="${videoURL(m.bvid, ts)}" target="_blank" rel="noopener">老师在 ${fmtTime(ts)} 讲到这里</a></div>`;
+  }
+
+  /* ---------- 侧栏 ---------- */
+  function renderNav() {
+    const q = state.query.trim().toLowerCase();
+    const nav = $('#nav');
+    if (q) { nav.innerHTML = resultsHTML(q); return; }
+    nav.innerHTML = `<div class="nav-home${state.n ? '' : ' active'}" data-go="home">${C.contentMissing ? '📖' : '📖'} 公式总览</div>` + CHAPTERS.map((c, ci) => {
+      const items = META.filter((m) => m.n >= c.from && m.n <= c.to);
+      const done = items.filter((m) => state.done.has(m.n)).length;
+      return `<div class="chap${state.closed.has(ci) ? ' closed' : ''}" style="--chc:var(--ch${ci + 1})">
+        <button class="chead" data-chap="${ci}"><span class="caret">▼</span><span class="cn">第${'一二三四五六'[ci]}章</span><span>${esc(c.name)}</span><span class="cc">${done}/${items.length}</span></button>
+        <div class="items">${items.map((m) => `<div class="litem${state.n === m.n ? ' active' : ''}${state.done.has(m.n) ? ' done' : ''}" data-n="${m.n}" title="${esc(m.title)}${m.sub ? ' · ' + esc(m.sub) : ''}"><span class="no">${m.n}</span><span class="tt">${esc(m.title)}</span><span class="dn">${state.done.has(m.n) ? '✓' : ''}</span></div>`).join('')}</div>
+      </div>`;
+    }).join('');
+  }
+  function renderProgress() {
+    const d = state.done.size;
+    $('#progress > i').style.width = (META.length ? (d / META.length) * 100 : 0) + '%';
+    $('#progtext span').textContent = `已掌握 ${d} / ${META.length} 课`;
+  }
+
+  /* ---------- 搜索 ---------- */
+  const INDEX = [];
+  function buildIndex() {
+    META.forEach((m) => {
+      const c = CONTENT[m.n];
+      if (!c) return;
+      INDEX.push({ n: m.n, kind: '课题', title: m.title, text: `${m.title} ${m.sub || ''} ${(c.tags || []).join(' ')} ${strip(c.brief)}`, anchor: '' });
+      (c.concepts || []).forEach((x) => INDEX.push({ n: m.n, kind: '概念', title: x.term, text: x.term + ' ' + strip(x.text), anchor: '' }));
+      (c.formulas || []).forEach((f, i) => {
+        const lines = Array.isArray(f.f) ? f.f : [f.f];
+        INDEX.push({ n: m.n, kind: '公式', title: f.name, text: `${f.name} ${lines.map(Tex.plain).join(' ')} ${strip(f.cond || '')} ${strip(f.pit || '')}`, anchor: `f-${i + 1}` });
+        (f.ask || []).forEach((a, j) => INDEX.push({ n: m.n, kind: '提问', title: strip(a.q), text: strip(a.q) + ' ' + strip(a.a), anchor: `f-${i + 1}-q${j + 1}` }));
+      });
+      (c.methods || []).forEach((x, i) => INDEX.push({ n: m.n, kind: '方法', title: x.name, text: `${x.name} ${strip(x.when || '')} ${(x.steps || []).map(strip).join(' ')} ${strip(x.note || '')}`, anchor: `m-${i + 1}` }));
+      (c.pitfalls || []).forEach((p, i) => INDEX.push({ n: m.n, kind: '易错', title: '易错点', text: strip(p), anchor: `pit-${i}` }));
+      (c.examples || []).forEach((x, i) => INDEX.push({ n: m.n, kind: '例题', title: '课堂例题', text: strip(x.q), anchor: `ex-${i}` }));
+    });
+  }
+  function hl(text, q) {
+    return esc(text).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), (m) => `<mark>${m}</mark>`);
+  }
+  function resultsHTML(q) {
+    const words = q.split(/\s+/).filter(Boolean);
+    const hits = [];
+    for (const it of INDEX) {
+      const hay = (it.title + ' ' + it.text + ' 第' + it.n + '课').toLowerCase();
+      if (!words.every((w) => hay.includes(w))) continue;
+      hits.push(it);
+      if (hits.length >= 80) break;
+    }
+    if (!hits.length) return `<div id="results"><div class="rh">没有找到“${esc(q)}”</div><div class="empty">试试物理量、公式名或课名，例如“动量”“摩擦力”“v_t”</div></div>`;
+    return `<div id="results"><div class="rh">${hits.length >= 80 ? '80+' : hits.length} 条结果 · 点击跳转</div>${hits.map((it) => {
+      const c = chapOf(it.n);
+      let snip = it.text;
+      const pos = snip.toLowerCase().indexOf(words[0]);
+      if (pos > 40) snip = '…' + snip.slice(pos - 20);
+      snip = snip.slice(0, 110) + (snip.length > 110 ? '…' : '');
+      return `<div class="res" data-n="${it.n}" data-anchor="${it.anchor}" style="--chc:var(--ch${CHAPTERS.indexOf(c) + 1})"><div class="rt"><em>${it.n}</em>${hl(it.title.slice(0, 40), q)}<span class="kind">${it.kind}</span></div><div class="rs">${hl(snip, q)}</div></div>`;
+    }).join('')}</div>`;
+  }
+
+  /* ---------- 课内各段 ---------- */
+  function askHTML(a, j, id) {
+    return `<details class="ask" id="${id}-q${j + 1}"><summary><span class="qn">问 ${j + 1}</span><span class="qt">${md(a.q)}</span><span class="cv">▶</span></summary><div class="ans"><span class="lb">思路</span>${md(a.a)}</div></details>`;
+  }
+  function formulaHTML(f, i, n) {
+    const syms = [];
+    const lines = (Array.isArray(f.f) ? f.f : [f.f]).map((line) => Tex.compile(String(line).split(/\s*@\s*$/).join(''), syms));
+    const body = lines.map((l) => `<span class="line">${l}</span>`).join('');
+    const asks = (f.ask || []).map((a, j) => askHTML(a, j, `f-${i + 1}`)).join('');
+    return `<article class="fcard" id="f-${i + 1}">
+      <div class="fhead"><span class="fidx">公式 ${i + 1}</span><span class="fname">${esc(f.name)}</span>${f.unit ? `<span class="unit">单位：<b>${esc(f.unit)}</b></span>` : ''}</div>
+      <div class="fml">${body}</div>
+      ${varsHTML(syms, f.vars)}
+      ${f.cond ? `<p class="fcond"><b>适用条件</b>${md(f.cond)}</p>` : ''}
+      ${asks ? `<div class="asks"><div class="ah">苏格拉底之问</div>${asks}</div>` : ''}
+      ${f.pit ? `<p class="pit"><b>易错</b>${md(f.pit)}</p>` : ''}
+      ${tsHTML(f.ts, n)}
+    </article>`;
+  }
+  function methodHTML(x, i, n) {
+    return `<div class="method" id="m-${i + 1}"><h3>${esc(x.name)}${x.src ? `<span class="src">${esc(x.src)}</span>` : ''}</h3>${x.when ? `<div class="when">${md(x.when)}</div>` : ''}${x.steps && x.steps.length ? `<ol>${x.steps.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.note ? `<div class="note">${md(x.note)}</div>` : ''}${tsHTML(x.ts, n)}</div>`;
+  }
+  function exampleHTML(x, i, n) {
+    return `<details class="ex" id="ex-${i + 1}"><summary><span>例 ${i + 1}</span><span class="cv">▶</span></summary>${x.q ? `<div class="q">${md(x.q)}</div>` : ''}${x.keys && x.keys.length ? `<ol class="keys">${x.keys.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.ans ? `<div class="fa"><b>答案</b>${md(x.ans)}</div>` : ''}${tsHTML(x.ts, n)}</details>`;
+  }
+
+  /* ---------- 课程页 ---------- */
+  function lessonHTML(n) {
+    const m = byN[n];
+    const c = CONTENT[n];
+    const cI = CHAPTERS.indexOf(chapOf(n));
+    if (!m) return '<div class="wrap"><p>没有这一课。</p></div>';
+    const head = `<header class="lhead" style="--chc:var(--ch${cI + 1})">
+      <div class="crumbs"><span class="chip">第${'一二三四五六'[cI]}章 ${esc(chapOf(n).name)}</span><span class="chip plain">视频时长 ${fmtDur(m.duration)}</span></div>
+      <h1><span class="lnum">第 ${n} 课</span>${esc(m.title)}${m.sub ? `<small style="font-size:15px;font-weight:500;color:var(--ink-2)">${esc(m.sub)}</small>` : ''}</h1>
+      <div class="lmeta">${(c && c.tags ? c.tags : []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}<span class="sp"></span>
+        <a class="tbtn" href="${videoURL(m.bvid)}" target="_blank" rel="noopener">▶ 去 B 站看原视频</a>
+        <button class="tbtn" data-act="player">页内播放</button>
+        <label class="donebox" title="标记后会记录在本浏览器里"><input type="checkbox" data-act="done" ${state.done.has(n) ? 'checked' : ''}>已掌握</label>
+      </div>
+      <div class="player" hidden><iframe title="课程视频" src="https://player.bilibili.com/player.html?bvid=${m.bvid}&page=1&autoplay=0&high_quality=1&danmaku=0" allowfullscreen></iframe></div>
+      ${c && c.brief ? `<p class="brief">${md(c.brief)}</p>` : ''}
+    </header>`;
+    if (!c) {
+      return `<div class="wrap" style="--chc:var(--ch${cI + 1})">${head}<div class="missing">这一课的公式笔记还没有整理进来。可以先看原视频，其余课程正在陆续补全。</div>${pagerHTML(n)}</div>`;
+    }
+    const fs = c.formulas || [];
+    return `<div class="wrap" style="--chc:var(--ch${cI + 1})">${head}
+      ${c.concepts && c.concepts.length ? `<section class="sec"><h2>核心概念</h2><div class="concepts">${c.concepts.map((x) => `<div class="concept"><b>${esc(x.term)}</b><span>${md(x.text)}</span></div>`).join('')}</div></section>` : ''}
+      ${fs.length ? `<section class="sec" id="sec-f"><h2>公式与结论<span class="cnt">共 ${fs.length} 条 · 每条配 ${Math.min(...fs.map((f) => (f.ask || []).length))}–${Math.max(...fs.map((f) => (f.ask || []).length))} 个问题</span></h2>${fs.map((f, i) => formulaHTML(f, i, n)).join('')}</section>` : ''}
+      ${c.methods && c.methods.length ? `<section class="sec" id="sec-m"><h2>方法与套路</h2>${c.methods.map((x, i) => methodHTML(x, i, n)).join('')}</section>` : ''}
+      ${c.examples && c.examples.length ? `<section class="sec" id="sec-e"><h2>课堂例题<span class="cnt">数值按老师口述整理，以视频为准</span></h2>${c.examples.map((x, i) => exampleHTML(x, i, n)).join('')}</section>` : ''}
+      ${c.pitfalls && c.pitfalls.length ? `<section class="sec" id="sec-p"><h2>易错点</h2><div class="pits"><ul>${c.pitfalls.map((p, i) => `<li id="pit-${i}">${md(p)}</li>`).join('')}</ul></div></section>` : ''}
+      ${c.moments && c.moments.length ? `<section class="sec" id="sec-t"><h2>视频关键时间点</h2><div class="moments">${c.moments.map((x) => `<a class="moment" href="${videoURL(m.bvid, x.t)}" target="_blank" rel="noopener"><b>${fmtTime(x.t)}</b>${esc(x.label)}</a>`).join('')}</div></section>` : ''}
+      ${c.note ? `<p class="warn">${md(c.note)}</p>` : ''}
+      ${pagerHTML(n)}
+    </div>`;
+  }
+  function pagerHTML(n) {
+    const prev = byN[n - 1];
+    const next = byN[n + 1];
+    return `<nav class="pager">
+      <a href="#L${n - 1}" class="${prev ? '' : 'disabled'}"><span class="dir">← 上一课</span><span class="pt">${prev ? '第 ' + prev.n + ' 课 · ' + esc(prev.title) : '已经是第一课'}</span></a>
+      <a href="#L${n + 1}" class="next ${next ? '' : 'disabled'}"><span class="dir">下一课 →</span><span class="pt">${next ? '第 ' + next.n + ' 课 · ' + esc(next.title) : '已经是最后一课'}</span></a>
+    </nav>`;
+  }
+
+  /* ---------- 总览页 ---------- */
+  function legendHTML() {
+    const rows = [['v', '速度 v', '速度、初速度 v₀'], ['a', '加速度 a、g', '加速度、重力加速度'], ['x', '位移 x、s、h、L', '位移、路程、长度、高度'], ['t', '时间 t', '时间、时刻间隔'], ['F', '力 F、f、N、T、G', '各种力'], ['m', '质量 m', '质量'], ['k', '系数 k、μ', '劲度系数、摩擦因数'], ['th', '角度 θ、λ', '夹角、摩擦角']];
+    return `<div class="lg-grid">${rows.map(([k, a, b]) => `<div><span class="sym c-${k}">${k === 'th' ? 'θ' : k === 'k' ? 'k' : k}</span><div>${a}<small>${b}</small></div></div>`).join('')}</div>`;
+  }
+  function overviewHTML() {
+    const stats = [META.length, '节课', countAll('formulas'), '条公式', countAll('ask'), '个问题', state.done.size, '已掌握'];
+    const tableRows = CHAPTERS.map((c, ci) => {
+      const ms = META.filter((m) => m.n >= c.from && m.n <= c.to);
+      const rows = ms.filter((m) => CONTENT[m.n]).map((m) => (CONTENT[m.n].formulas || []).map((f, i) => `<tr data-n="${m.n}" data-anchor="f-${i + 1}"><td class="no">${m.n}</td><td class="nm">${esc(f.name)}</td><td class="f">${Tex.compile(String(Array.isArray(f.f) ? f.f[0] : f.f))}${Array.isArray(f.f) && f.f.length > 1 ? ' …' : ''}</td><td class="cnt">${(f.ask || []).length} 问</td></tr>`).join('')).join('');
+      return `<section class="sec" style="--chc:var(--ch${ci + 1})"><h2>第${'一二三四五六'[ci]}章 ${esc(c.name)}<span class="cnt">第 ${c.from}–${c.to} 课</span></h2><table class="tbl"><thead><tr><th>课</th><th>公式 / 结论</th><th>表达式</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="4" style="color:var(--ink-3)">整理中</td></tr>'}</tbody></table></section>`;
+    }).join('');
+    return `<div class="wrap">
+      <div class="hero">
+        <div class="kicker" style="font-size:12px;letter-spacing:.14em;color:var(--ink-3);font-weight:600">高中物理 · 必修第二册</div>
+        <h1>必修一公式手册</h1>
+        <p>把 ${esc(C.author)} 的《${esc(C.course)}》${META.length} 节课整理成“公式 + 苏格拉底之问”：每个知识点先看彩色公式，再回答两三个问题，答得上来才算掌握。</p>
+        <div class="src">来源：<a href="${esc(C.source)}" target="_blank" rel="noopener">B 站合集 · ${esc(C.collection)}</a> · 公式与讲法以视频为准，本手册仅做学习整理</div>
+        <div class="stats">${[0, 1, 2, 3].map((i) => `<div class="stat"><b>${stats[i * 2]}</b><span>${stats[i * 2 + 1]}</span></div>`).join('')}</div>
+      </div>
+      <section class="sec"><h2>怎么用</h2><div class="howto">
+        <div class="card"><b>① 先记颜色</b>同一个物理量在所有公式里永远是同一种颜色：速度永远红、加速度永远蓝、位移永远绿…… 看到颜色就知道公式里“有谁、没谁”。</div>
+        <div class="card"><b>② 公式 → 提问</b>每条公式下面有两三个问题。先遮住答案自己想，想不出来再看“思路”。答对了，再给这一课打勾。</div>
+        <div class="card"><b>③ 随机抽问</b>点右上角“随机一问”，从全部公式里随机抽一条。看公式名，自己默写公式，再回答问题。</div>
+        <div class="card"><b>④ 回到视频</b>每条公式下方有“老师在 mm:ss 讲到这里”，点开直达 B 站对应时间点。</div>
+      </div></section>
+      <section class="sec"><h2>颜色图例</h2>${legendHTML()}</section>
+      <section class="sec"><h2>四章速览</h2><div class="chcard">${CHAPTERS.map((c, ci) => `<a href="#L${c.from}" style="--chc:var(--ch${ci + 1})"><b>第${'一二三四五六'[ci]}章 ${esc(c.name)}</b><span>第 ${c.from}–${c.to} 课 · 已掌握 ${META.filter((m) => m.n >= c.from && m.n <= c.to && state.done.has(m.n)).length} / ${c.to - c.from + 1}</span></a>`).join('')}</div></section>
+      <section class="sec"><h2>公式速查<span class="cnt">点击任意一行跳到对应讲解</span></h2><p class="lead">全手册共 ${countAll('formulas')} 条公式与结论、${countAll('ask')} 个问题。</p></section>
+      ${tableRows}
+    </div>`;
+  }
+  function countAll(key) {
+    let k = 0;
+    Object.keys(CONTENT).forEach((n) => {
+      if (key === 'ask') (CONTENT[n].formulas || []).forEach((f) => { k += (f.ask || []).length; });
+      else k += (CONTENT[n][key] || []).length;
+    });
+    return k;
+  }
+
+  /* ---------- 路由 ---------- */
+  function render() {
+    const main = $('#main');
+    const layout = $('#layout');
+    const hash = location.hash.replace(/^#\/?/, '');
+    const mm = /^L(\d+)(?:\/([a-z0-9-]+))?$/i.exec(hash);
+    if (!hash || hash === 'home') state.n = 0;
+    else if (mm && byN[+mm[1]]) state.n = +mm[1];
+    else { state.n = 0; }
+    const cI = state.n ? CHAPTERS.indexOf(chapOf(state.n)) : 1;
+    layout.style.setProperty('--chc', `var(--ch${cI + 1})`);
+    main.innerHTML = state.n ? lessonHTML(state.n) : overviewHTML();
+    $('#where').textContent = state.n ? `第 ${state.n} 课 · ${byN[state.n].title}` : '公式总览';
+    $('#rand').hidden = !INDEX.some((x) => x.kind === '公式');
+    renderNav();
+    renderProgress();
+    document.title = state.n ? `第 ${state.n} 课 ${byN[state.n].title} · 必修一公式手册` : '必修一公式手册';
+    document.body.classList.remove('nav-open');
+    const anchor = mm && mm[2] ? document.getElementById(mm[2]) : null;
+    if (anchor) { requestAnimationFrame(() => { anchor.scrollIntoView({ block: 'center' }); anchor.classList.add('flash'); setTimeout(() => anchor.classList.remove('flash'), 1700); if (anchor.tagName === 'DETAILS') anchor.open = true; }); }
+    else window.scrollTo(0, 0);
+    // 展开全部答案的状态延续
+    $$('.ask', main).forEach((d) => { d.open = state.openAll; });
+  }
+  function go(n, anchor) {
+    location.hash = anchor ? `#L${n}/${anchor}` : n ? `#L${n}` : '#home';
+    if (state.n === n && anchor) render();
+  }
+
+  /* ---------- 随机一问 ---------- */
+  function randomAsk() {
+    const pool = [];
+    META.forEach((m) => (CONTENT[m.n] && CONTENT[m.n].formulas || []).forEach((f, i) => { if ((f.ask || []).length) pool.push({ n: m.n, f, i }); }));
+    if (!pool.length) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const modal = $('#modal');
+    $('.box', modal).innerHTML = `<div class="bar"><button class="tbtn" data-act="rand">换一题</button><button class="tbtn" data-go="lesson" data-n="${pick.n}" data-anchor="f-${pick.i + 1}">去看第 ${pick.n} 课</button><button class="tbtn" data-act="close">关闭</button></div>${formulaHTML(pick.f, pick.i, pick.n)}`;
+    $$('.ask', modal).forEach((d) => { d.open = false; });
+    modal.classList.add('show');
+  }
+
+  /* ---------- 事件 ---------- */
+  function bind() {
+    $('#nav').addEventListener('click', (e) => {
+      const chead = e.target.closest('.chead');
+      if (chead) { const ci = +chead.dataset.chap; state.closed.has(ci) ? state.closed.delete(ci) : state.closed.add(ci); store.set(K.closed, [...state.closed]); renderNav(); return; }
+      const item = e.target.closest('.litem, .res');
+      if (item) { state.query = ''; $('#q').value = ''; go(+item.dataset.n, item.dataset.anchor || ''); return; }
+      const home = e.target.closest('.nav-home');
+      if (home) go(0);
+    });
+    let timer = 0;
+    $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.query = e.target.value; renderNav(); }, 120); });
+    $('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; state.query = ''; renderNav(); e.target.blur(); } });
+    $('#main').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-act]');
+      if (b) {
+        const act = b.dataset.act;
+        if (act === 'player') { const p = $('.player'); p.hidden = !p.hidden; b.textContent = p.hidden ? '页内播放' : '收起播放器'; return; }
+        if (act === 'rand') { randomAsk(); return; }
+        if (act === 'close') { $('#modal').classList.remove('show'); return; }
+        if (act === 'expand') { const open = (state.openAll = !state.openAll); $$('.ask').forEach((d) => { d.open = open; }); b.textContent = open ? '收起全部答案' : '展开全部答案'; return; }
+        if (act === 'theme') { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set(K.theme, t); b.textContent = t === 'dark' ? '☀ 浅色' : '☾ 深色'; return; }
+        if (act === 'print') { window.print(); return; }
+      }
+      const done = e.target.closest('input[data-act="done"]');
+      if (done) { done.checked ? state.done.add(state.n) : state.done.delete(state.n); store.set(K.done, [...state.done]); renderNav(); renderProgress(); return; }
+      const row = e.target.closest('tr[data-n]');
+      if (row) go(+row.dataset.n, row.dataset.anchor || '');
+    });
+    $('#modal').addEventListener('click', (e) => {
+      const g = e.target.closest('[data-go]');
+      if (g) { $('#modal').classList.remove('show'); go(+g.dataset.n, g.dataset.anchor || ''); return; }
+      if (e.target.id === 'modal') $('#modal').classList.remove('show');
+    });
+    $('#menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+    $('#scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
+    window.addEventListener('hashchange', render);
+    window.addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', window.scrollY > 4), { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      if ($('#modal').classList.contains('show')) { if (e.key === 'Escape') $('#modal').classList.remove('show'); return; }
+      if (e.key === 'ArrowRight' && state.n && byN[state.n + 1]) go(state.n + 1);
+      else if (e.key === 'ArrowLeft' && state.n > 1) go(state.n - 1);
+      else if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
+      else if (e.key === 'r' || e.key === 'R') randomAsk();
+    });
+    let beforePrint = [];
+    window.addEventListener('beforeprint', () => { beforePrint = $$('#main details').map((d) => d.open); $$('#main details').forEach((d) => { d.open = true; }); });
+    window.addEventListener('afterprint', () => { $$('#main details').forEach((d, i) => { d.open = beforePrint[i]; }); });
+  }
+
+  function init() {
+    buildIndex();
+    bind();
+    const t = store.get(K.theme, null);
+    const dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.dataset.theme = 'dark';
+    $('#theme').textContent = dark ? '☀ 浅色' : '☾ 深色';
+    render();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>

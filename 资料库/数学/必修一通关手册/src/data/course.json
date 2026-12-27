@@ -1,0 +1,344 @@
+{
+ "author": "三科提分资料工程",
+ "course": "苏教版 必修第一册",
+ "collection": "高一数学通关手册",
+ "title": "必修一通关手册",
+ "source": "https://space.bilibili.com/14229967",
+ "chapters": [
+  {
+   "name": "初高衔接",
+   "from": 1,
+   "to": 2
+  },
+  {
+   "name": "第1章 集合",
+   "from": 3,
+   "to": 5
+  },
+  {
+   "name": "第2章 常用逻辑用语",
+   "from": 6,
+   "to": 6
+  },
+  {
+   "name": "第3章 不等式",
+   "from": 7,
+   "to": 10
+  },
+  {
+   "name": "第4章 指数与对数",
+   "from": 11,
+   "to": 12
+  },
+  {
+   "name": "第5章 函数概念与性质",
+   "from": 13,
+   "to": 16
+  },
+  {
+   "name": "第6章 幂函数、指数函数和对数函数",
+   "from": 17,
+   "to": 19
+  },
+  {
+   "name": "第7章 三角函数",
+   "from": 20,
+   "to": 25
+  },
+  {
+   "name": "第8章 函数应用",
+   "from": 26,
+   "to": 27
+  },
+  {
+   "name": "期末串讲",
+   "from": 28,
+   "to": 28
+  }
+ ],
+ "lessons": [
+  {
+   "n": 1,
+   "title": "初高衔接①：等式变形与因式分解",
+   "sub": "配方法、十字相乘——高中计算的地基",
+   "bvid": "BV1p14y1d7PV",
+   "duration": 2082
+  },
+  {
+   "n": 2,
+   "title": "初高衔接②：解不等式",
+   "sub": "高次、分式不等式与根的分布",
+   "bvid": "BV1bc411c73k",
+   "duration": 1753,
+   "extra": [
+    {
+     "bvid": "BV1fX4y1L7ih",
+     "title": "根的分布问题",
+     "dur": 1448
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "1.1 集合的概念与表示",
+   "sub": "元素与集合、列举法、描述法",
+   "bvid": "BV11P411s7dd",
+   "duration": 1509
+  },
+  {
+   "n": 4,
+   "title": "1.2 子集、全集、补集",
+   "sub": "包含关系、真子集、补集",
+   "bvid": "BV1Lp4y1E7ir",
+   "duration": 2390
+  },
+  {
+   "n": 5,
+   "title": "1.3 交集、并集",
+   "sub": "集合的运算与数轴",
+   "bvid": "BV15a411A73y",
+   "duration": 1409,
+   "extra": [
+    {
+     "bvid": "BV1ky4y1k76e",
+     "title": "集合「月考必考」大题",
+     "dur": 788
+    },
+    {
+     "bvid": "BV1ch4y1v7VE",
+     "title": "集合易错大盘点",
+     "dur": 1676
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "2.1–2.3 常用逻辑用语",
+   "sub": "命题、充分必要条件、全称与存在量词",
+   "bvid": "BV1NN411H79R",
+   "duration": 2728
+  },
+  {
+   "n": 7,
+   "title": "3.1 不等式的基本性质",
+   "sub": "作差比较与四条性质",
+   "bvid": "BV1VQ4y1o7Dw",
+   "duration": 1450
+  },
+  {
+   "n": 8,
+   "title": "3.2 基本不等式",
+   "sub": "a + b ≥ 2√(ab) 与配凑",
+   "bvid": "BV1Qp4y1w7Fw",
+   "duration": 2260
+  },
+  {
+   "n": 9,
+   "title": "3.2 拓展：基本不等式的进阶题型",
+   "sub": "一数「进阶方法」全梳理",
+   "bvid": "BV13C4y1o76F",
+   "duration": 3139
+  },
+  {
+   "n": 10,
+   "title": "3.3 一元二次方程与一元二次不等式",
+   "sub": "三个二次、含参讨论",
+   "bvid": "BV13t411E7Nn",
+   "duration": 1604
+  },
+  {
+   "n": 11,
+   "title": "4.1 指数",
+   "sub": "根式、分数指数幂、运算性质",
+   "bvid": "BV1Bp4y1t7S3",
+   "duration": 972
+  },
+  {
+   "n": 12,
+   "title": "4.2–4.3 对数",
+   "sub": "对数概念与运算性质",
+   "bvid": "BV1HG41197X4",
+   "duration": 2506
+  },
+  {
+   "n": 13,
+   "title": "5.1 函数的概念和图象",
+   "sub": "定义域、对应关系、图象",
+   "bvid": "BV1o841117AL",
+   "duration": 1473,
+   "extra": [
+    {
+     "bvid": "BV16Q4y1W7ZK",
+     "title": "函数三要素",
+     "dur": 2344
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "5.1 拓展：函数的表示与值域",
+   "sub": "分段函数、复合函数、分式值域",
+   "bvid": "BV1D4411m7iD",
+   "duration": 1426,
+   "extra": [
+    {
+     "bvid": "BV1dv411y7cd",
+     "title": "分式函数求值域",
+     "dur": 2299
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "5.2 函数的单调性",
+   "sub": "定义法、图象法、复合函数",
+   "bvid": "BV1Ca4y1s7yB",
+   "duration": 2632,
+   "extra": [
+    {
+     "bvid": "BV1bNyRBCEFd",
+     "title": "同增异减：复合函数单调性",
+     "dur": 819
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "5.3 函数的奇偶性",
+   "sub": "定义、图象特征、与单调性综合",
+   "bvid": "BV1ev411775j",
+   "duration": 2301,
+   "extra": [
+    {
+     "bvid": "BV1xk1WYaEkw",
+     "title": "单调性奇偶性复习",
+     "dur": 3022
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "6.1 幂函数",
+   "sub": "五个幂函数的图象与性质",
+   "bvid": "BV1xv411L77D",
+   "duration": 1175
+  },
+  {
+   "n": 18,
+   "title": "6.2 指数函数",
+   "sub": "图象、性质、底数分类",
+   "bvid": "BV1LU4y1h7z5",
+   "duration": 1285,
+   "extra": [
+    {
+     "bvid": "BV16f1mB7EHa",
+     "title": "指数函数 + 幂函数重点难点",
+     "dur": 2869
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "title": "6.3 对数函数",
+   "sub": "图象、性质、比大小",
+   "bvid": "BV1Gh411D7vY",
+   "duration": 1330,
+   "extra": [
+    {
+     "bvid": "BV1xmSKBEEwz",
+     "title": "比大小技巧全梳理",
+     "dur": 2737
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "title": "7.1 任意角与弧度制",
+   "sub": "任意角、弧度制、弧长与扇形面积",
+   "bvid": "BV12B4y1K7Fa",
+   "duration": 1197,
+   "extra": [
+    {
+     "bvid": "BV1FA41137gu",
+     "title": "弧度制",
+     "dur": 1059
+    },
+    {
+     "bvid": "BV1R64y167qG",
+     "title": "弧长与面积",
+     "dur": 1025
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "title": "7.2 三角函数的概念",
+   "sub": "单位圆定义、符号、特殊值",
+   "bvid": "BV1KC4y1A7vC",
+   "duration": 2658
+  },
+  {
+   "n": 22,
+   "title": "7.2 诱导公式",
+   "sub": "奇变偶不变，符号看象限",
+   "bvid": "BV1GN41177c8",
+   "duration": 2074
+  },
+  {
+   "n": 23,
+   "title": "7.3 三角函数的图象与性质",
+   "sub": "周期、单调、奇偶、最值",
+   "bvid": "BV1F64y1L7tL",
+   "duration": 3218,
+   "extra": [
+    {
+     "bvid": "BV1oj411p7ws",
+     "title": "三角函数小技巧",
+     "dur": 1653
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "title": "7.4 y = Asin(ωx + φ) 的图象",
+   "sub": "平移伸缩变换",
+   "bvid": "BV18A411u7eZ",
+   "duration": 902,
+   "extra": [
+    {
+     "bvid": "BV1rV411o75s",
+     "title": "参数 A、ω、φ 的含义",
+     "dur": 649
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "title": "7.4 拓展：整体代换",
+   "sub": "求单调区间、对称轴、最值",
+   "bvid": "BV1fE411A7iz",
+   "duration": 1761
+  },
+  {
+   "n": 26,
+   "title": "8.1–8.2 零点与二分法",
+   "sub": "零点存在定理、二分法求近似解",
+   "bvid": "BV1tY411J77h",
+   "duration": 1915
+  },
+  {
+   "n": 27,
+   "title": "8.3 函数模型及其应用",
+   "sub": "几类增长模型、建模解题",
+   "bvid": "",
+   "duration": 0
+  },
+  {
+   "n": 28,
+   "title": "期末串讲",
+   "sub": "高一期末考点全梳理",
+   "bvid": "BV1F64y1T7FQ",
+   "duration": 3108
+  }
+ ]
+}

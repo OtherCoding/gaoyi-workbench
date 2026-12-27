@@ -1,0 +1,42 @@
+#!/bin/bash
+# 幂等发布到 GitHub Pages（定时任务每轮末尾调用；手动也可以跑）。
+#   1. Markdown 文档 → 同名 HTML（pandoc），Pages 上可直接阅读
+#   2. 刷新 index.html 的进度数据（tools/gen.cjs）
+#   3. git 提交；gh 已登录时：仓库不存在就创建、推送、首次开启 Pages
+# 首次需要人工做一次：gh auth login（或网页建仓库 + 开 Pages），之后全自动。
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ROOT="$(pwd)"
+OWNER="OtherCoding"
+REPO="gaoyi-workbench"
+
+PANDOC="$(command -v pandoc || echo /Users/format/.zcode/preinstalled-tools/production/bin/pandoc)"
+for f in README 01-英语执行手册 02-数学执行手册 03-物理执行手册 04-资源库; do
+  if [ -f "$f.md" ]; then
+    title="${f#*-}"; [ "$f" = "README" ] && title="总说明"
+    "$PANDOC" -f gfm -t html5 -s --metadata title="$title" --metadata lang=zh-CN -c doc.css -o "$f.html" "$f.md"
+  fi
+done
+
+node tools/gen.cjs
+
+if [ ! -d .git ]; then
+  git init -q -b main
+  git remote add origin "git@github.com:$OWNER/$REPO.git"
+fi
+git add -A
+git commit -q -m "更新 $(date '+%m-%d %H:%M')" || echo "没有变化，无需提交"
+
+if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+  if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; then
+    gh repo create "$REPO" --public --description "高一三科提分工作台：物理公式手册、数学通关手册、英语词表、错题本" >/dev/null
+  fi
+  git pull --rebase -q origin main 2>/dev/null || true
+  git push -q -u origin main
+  if ! gh api "repos/$OWNER/$REPO/pages" >/dev/null 2>&1; then
+    gh api -X POST "repos/$OWNER/$REPO/pages" -f build_type=legacy -f "source[branch]=main" -f "source[path]=/" >/dev/null
+  fi
+  echo "已发布：https://$OWNER.github.io/$REPO/  （Pages 首次开启后约 1–2 分钟生效）"
+else
+  echo "gh 未登录：已本地提交，跳过推送。登录一次即可：gh auth login"
+fi

@@ -1,0 +1,10 @@
+# 自动化锁与缓存
+.cron.lock
+.cache/
+**/.cron.lock
+# 系统与工具
+.DS_Store
+.v2c/
+.video_agent/
+# 教材原书（版权）永远不进仓库
+人教版必修2.pdf

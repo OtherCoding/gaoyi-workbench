@@ -1,0 +1,502 @@
+# 高考词汇去重索引（每行一词，小写）——生成器自动重建，勿手改
+# ---- 高频 ----
+able
+about
+above all
+accept
+achieve
+achievement
+active
+actually
+affect
+afraid
+after all
+again
+air
+almost
+alone
+also
+although
+always
+angry
+area
+arrive
+art
+as
+as a result
+as well
+ask
+at
+attractive
+avoid
+bad
+bank
+beautiful
+because
+become
+bed
+begin
+believe
+besides
+between
+beyond
+big
+body
+book
+boy
+brave
+break down
+break out
+break up
+bring
+bring about
+bring up
+build
+business
+busy
+by
+call
+car
+careful
+careless
+carry out
+case
+celebration
+certainly
+change
+child
+choose
+city
+class
+clear
+come
+come across
+come out
+come up with
+comfortable
+common
+community
+company
+competition
+complete
+confident
+consequently
+consider
+continue
+correct
+country
+cover
+create
+creative
+curious
+dangerous
+day
+decide
+decision
+deep
+describe
+despite
+develop
+development
+difference
+different
+difficult
+disagree
+disappear
+dishonest
+door
+during
+early
+easy
+education
+effective
+encourage
+encouragement
+end
+end up
+enjoy
+enjoyable
+entirely
+environmental
+equipment
+especially
+even
+eventually
+exactly
+excellent
+excited
+expect
+explain
+extremely
+eye
+face
+fact
+fairly
+family
+famous
+father
+feel
+few
+field
+finally
+find
+find out
+finish
+first
+floor
+follow
+food
+for example
+fortunately
+free
+friend
+friendly
+from
+full
+furthermore
+game
+garden
+get
+get along with
+get down to
+get over
+get rid of
+get through
+girl
+give
+give away
+give in
+give out
+give up
+glad
+global
+go
+go over
+go through
+go wrong
+good
+government
+gradually
+great
+group
+grow
+hand
+happen
+happily
+happy
+hard
+hardly
+harmful
+head
+health
+hear
+heavy
+help
+helpful
+high
+highly
+hold
+home
+homeless
+honest
+hope
+hopeless
+hospital
+house
+however
+human
+idea
+if
+imagination
+immediately
+impatient
+importance
+important
+impossible
+improve
+improvement
+in
+in addition
+in fact
+in other words
+in short
+incorrect
+indeed
+independence
+independent
+informal
+information
+instead
+interested
+international
+invention
+invitation
+it
+just
+keep
+kind
+know
+large
+last
+late
+lead
+learn
+leave
+let
+level
+library
+life
+light
+like
+line
+little
+live
+local
+long
+look
+look down on
+look forward to
+look into
+look through
+look up
+look up to
+lose
+love
+low
+lucky
+main
+mainly
+major
+make
+make sense
+make up
+make use of
+man
+mean
+meanwhile
+meet
+mind
+modern
+moment
+money
+moreover
+mother
+mountain
+move
+music
+name
+natural
+nearly
+necessary
+need
+nervous
+never
+nevertheless
+new
+next
+night
+north
+now
+number
+obviously
+offer
+office
+often
+old
+on
+on the contrary
+on the other hand
+only
+open
+organization
+otherwise
+over
+own
+parent
+park
+part
+partly
+patience
+patient
+pay
+people
+perfect
+performance
+perhaps
+personal
+physical
+pick up
+picture
+place
+play
+point
+pollution
+popular
+positive
+possible
+prepare
+probably
+problem
+produce
+program
+protect
+proud
+provide
+public
+put
+put forward
+put off
+put on
+put out
+put up with
+question
+quiet
+quite
+raise
+rather
+reach
+read
+ready
+real
+really
+receive
+recent
+reduce
+remember
+research
+responsible
+result
+rich
+right
+river
+road
+room
+run
+safe
+same
+say
+school
+see
+seem
+serious
+seriously
+service
+set
+set off
+set up
+share
+short
+show
+side
+simple
+simply
+since
+sit
+slowly
+small
+smart
+so
+social
+something
+spend
+stand
+start
+state
+station
+still
+stop
+story
+street
+strict
+strong
+student
+successful
+suddenly
+suggestion
+sun
+support
+sure
+surprised
+system
+table
+take
+take in
+take off
+take on
+take over
+take up
+talk
+teach
+team
+tell
+terrible
+than
+that
+then
+therefore
+thing
+think
+this
+though
+through
+thus
+time
+too
+traditional
+tree
+true
+truly
+try
+turn
+turn down
+turn out
+turn to
+turn up
+unable
+understand
+unfortunately
+unhappy
+unless
+until
+unusual
+use
+useful
+useless
+valuable
+various
+very
+visit
+voice
+walk
+wall
+want
+water
+way
+weather
+week
+what
+what's more
+when
+whether
+which
+while
+who
+whole
+whose
+widely
+win
+window
+wise
+with
+without
+wonderful
+word
+work
+work out
+world
+worried
+write
+wrong
+year
+yet
+young

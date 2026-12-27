@@ -1,0 +1,51 @@
+# Day 10 · 语法填空高频派生词 Top 50（名词 20 / 形容词 15 / 副词 5 / 否定前缀 10）
+achievement|n.|成就；成绩|make great achievements / a sense of achievement|achieve（实现）+ ment（名词后缀）
+development|n.|发展；开发；研制|with the development of / the development of|develop（发展）+ ment（名词后缀）
+encouragement|n.|鼓励；激励|give sb encouragement / words of encouragement|encourage（鼓励）+ ment（名词后缀）
+equipment|n.|设备；器材（不可数）|a piece of equipment / sports equipment|equip（装备）+ ment（名词后缀）
+improvement|n.|改进；改善|make improvements / room for improvement|improve（改善）+ ment（名词后缀）
+invitation|n.|邀请；请柬|accept an invitation / at the invitation of|invite（邀请）去 e + ation（名词后缀）
+invention|n.|发明；发明物|the invention of the telephone|invent（发明）+ ion（名词后缀）
+education|n.|教育；培养|receive a good education|educate（教育）去 e + ion（名词后缀）
+pollution|n.|污染|air pollution / environmental pollution|pollute（污染）去 e + ion（名词后缀）
+celebration|n.|庆祝；庆典|in celebration of / hold a celebration|celebrate（庆祝）去 e + ion（名词后缀）
+decision|n.|决定；果断|make a decision / the decision to do|decide（决定）→ decision（de + cis 切）
+competition|n.|比赛；竞争|in competition with / enter a competition|compete（竞争）→ competition
+imagination|n.|想象力；想象|beyond imagination / fire the imagination|imagine（想象）→ imagination
+organization|n.|组织；机构|a non-profit organization|organize（组织）→ organization
+suggestion|n.|建议；暗示|make a suggestion / at the suggestion of|suggest（建议）+ ion（名词后缀）
+difference|n.|差异；不同；差别|make a difference / the difference between|different（不同的）→ difference（去 t 加 ce）
+independence|n.|独立；自主|gain independence / independence from|independent（独立的）→ independence（去 t 加 ce）
+importance|n.|重要性|the importance of / of great importance|important（重要的）→ importance（去 t 加 ce）
+performance|n.|表演；表现；性能|give a performance / performance in|perform（表演）+ ance（名词后缀）
+patience|n.|耐心；忍耐|with patience / lose patience with|patient（耐心的）→ patience（去 t 加 ce）
+harmful|adj.|有害的|be harmful to / harmful chemicals|harm（伤害）+ ful（充满……的）
+careless|adj.|粗心的；不小心的|a careless mistake / be careless about|care（在意）+ less（没有……的）
+hopeless|adj.|绝望的；无望的|a hopeless situation|hope（希望）+ less（没有……的）
+useless|adj.|无用的；无效的|It is useless to do …|use（用）+ less（没有……的）
+homeless|adj.|无家可归的|homeless people / the homeless|home（家）+ less（没有……的）
+helpful|adj.|有帮助的；有益的|be helpful to / It is helpful to do|help（帮助）+ ful（充满……的）
+various|adj.|各种各样的；不同的|various kinds of / for various reasons|vary（变化）+ ous（形容词后缀）
+creative|adj.|有创造力的；创造的|creative thinking / be creative in|create（创造）+ ive（倾向于……的）
+attractive|adj.|有吸引力的；诱人的|be attractive to sb|attract（吸引）+ ive（形容词后缀）
+effective|adj.|有效的；实际的|effective ways / be effective in doing|effect（效果）+ ive（形容词后缀）
+global|adj.|全球的；全面的|global warming / on a global scale|globe（地球）去 e + al（形容词后缀）
+personal|adj.|个人的；私人的|personal information / in person（亲自）|person（人）+ al（形容词后缀）
+valuable|adj.|宝贵的；有价值的|valuable advice / be valuable to|value（价值）+ able（可……的）
+enjoyable|adj.|令人愉快的|an enjoyable trip|enjoy（喜爱）+ able（可……的）
+responsible|adj.|负责的；有责任的|be responsible for|response（回应）+ ible（可……的）
+slowly|adv.|缓慢地|drive slowly / slowly but surely|slow（慢的）+ ly（副词后缀）
+happily|adv.|高兴地；幸福地|live happily ever after|happy 去 y 变 i + ly（副词后缀）
+truly|adv.|真正地；确实|truly sorry / a truly great|true 去 e + ly（副词后缀）
+fortunately|adv.|幸运地|Fortunately, …|fortunate（幸运的）+ ly（副词后缀）
+highly|adv.|高度地；非常|highly valued / speak highly of|high（高的）+ ly（副词后缀）
+unable|adj.|不能的；不会的|be unable to do|un（不）+ able（能够的）
+unhappy|adj.|不高兴的；不幸福的|feel unhappy about|un（不）+ happy（高兴的）
+unusual|adj.|不寻常的；独特的|It is unusual for sb to do …|un（不）+ usual（通常的）
+impatient|adj.|不耐烦的；没有耐心的|be impatient with / be impatient to do|im（不，用于 p 前）+ patient（耐心的）
+impossible|adj.|不可能的|It is impossible to do … / Nothing is impossible.|im（不，用于 p 前）+ possible（可能的）
+incorrect|adj.|不正确的；错误的|incorrect answers|in（不）+ correct（正确的）
+informal|adj.|非正式的；随意的|informal occasions / informal speech|in（非）+ formal（正式的）
+dishonest|adj.|不诚实的|a dishonest man|dis（不）+ honest（诚实的）
+disagree|v.|不同意；意见不一致|disagree with sb / disagree on|dis（不）+ agree（同意）
+disappear|v.|消失；不见|disappear from view|dis（离开）+ appear（出现）

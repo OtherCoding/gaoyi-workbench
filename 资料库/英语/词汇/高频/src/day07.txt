@@ -1,0 +1,51 @@
+# Day 07 · 高频形容词 第 51–100 个
+easy|adj.|容易的；舒适的；随和的|It is easy to do … / take it easy / easy-going|ease（舒适）+ y → 不费力的
+sure|adj. / adv.|确信的；一定的；当然|be sure to do / make sure (that) … / for sure|se（离开）+ ure（关心）→ 不用担心的 → 确信的
+ready|adj.|准备好的；乐意的；现成的|be ready to do / get ready for / ready-made|整体记（ready-made 现成的）
+busy|adj.|忙的；繁忙的；（电话）占线的|be busy with / be busy doing / the busy line|单音节词，整体记（名词 business）
+quiet|adj. / n. / v.|安静的；平静的；使安静|keep quiet / a quiet evening / quietly|qui（静，休息）+ et → 静的
+heavy|adj.|重的；大量的；沉重的|heavy rain / heavy traffic / a heavy heart|单音节词，整体记
+deep|adj. / adv.|深的；深刻的；深陷的|deep in thought / deep into the night / deeply moved|单音节词，整体记
+low|adj. / adv.|低的；低沉的；低下地|low price / in a low voice / low-carbon|单音节词，整体记
+short|adj.|短的；矮的；缺乏的|in short / be short of / a short cut|单音节词，整体记
+beautiful|adj.|美丽的；美好的|beautiful scenery / a beautiful mind / breathtakingly beautiful|beaut（美）+ i + ful（多……的）→ 美的（名词 beauty）
+friendly|adj.|友好的；环保的；好用的|be friendly to / environmentally friendly / user-friendly|friend（朋友）+ ly（形容词后缀）→ 朋友般的
+brave|adj.|勇敢的|brave enough to do / It is brave of sb to do … / a brave act|单音节词，整体记（名词 bravery）
+smart|adj.|聪明的；时髦的；智能的|smart phones / a smart choice / smartly dressed|单音节词，整体记
+wise|adj.|明智的；有智慧的|a wise decision / It is wise of sb to do … / wise advice|单音节词，整体记（名词 wisdom）
+strict|adj.|严格的；严谨的|be strict with sb / be strict in sth / strictly speaking|strict（束紧）→ 严格的
+patient|adj. / n.|耐心的；病人|be patient with / patient with sb / patience|pat（忍受）+ ient（人）→ 能忍受的人
+honest|adj.|诚实的；坦诚的|to be honest / an honest mistake / honestly|hon（荣誉）+ est → 有名誉的
+active|adj.|积极的；主动的；活跃的|take an active part in / be active in / actively|act（做）+ ive（倾向于……的）→ 行动的
+careful|adj.|小心的；仔细的|be careful with / careful about / carefully|care（在意）+ ful（充满……的）
+useful|adj.|有用的；有益的|be useful to / useful information / It is useful to do …|use（用）+ ful（多……的）
+successful|adj.|成功的|be successful in / a successful career / successfully|success（成功）+ ful（多……的）
+lucky|adj.|幸运的；吉利的|lucky for sb / good luck / luckily|luck（运气）+ y
+glad|adj.|高兴的；乐意的|be glad to do / glad about / I'm glad that …|单音节词，整体记
+angry|adj.|生气的；愤怒的|be angry with sb / be angry at sth / angrily|anger（愤怒）的形容词 → 生气的
+excited|adj.|兴奋的；激动的|be excited about / be excited to do / exciting|excite（使兴奋）+ ed（感到……的）
+nervous|adj.|紧张的；神经的|be nervous about / feel nervous / nervously|nerv（神经）+ ous（具有……的）
+worried|adj.|担心的；焦虑的|be worried about / a worried look / worry（动词）|worry（担心）+ ed（感到……的）
+surprised|adj.|感到惊讶的|be surprised at / to one's surprise / in surprise|surprise（使惊讶）+ ed（感到……的）
+interested|adj.|感兴趣的|be interested in / an interested look / interesting|interest（使感兴趣）+ ed（感到……的）
+terrible|adj.|可怕的；糟糕的；极坏的|feel terrible / a terrible dream / terribly|terr（使惊恐）+ ible → 令人恐惧的
+wonderful|adj.|精彩的；极好的|have a wonderful time / It's wonderful that … / wonderfully|wonder（惊奇）+ ful（充满……的）
+excellent|adj.|优秀的；极好的|be excellent at / in excellent condition / excellence|ex（出）+ cell（升起）+ ent → 升出来的 → 杰出的
+perfect|adj. / v.|完美的；完全的；使完美|perfect for / practice makes perfect / perfectly|per（完全）+ fect（做）→ 完全做好的
+comfortable|adj.|舒适的；自在的|comfortable with / a comfortable life / comfortably|comfort（安慰）+ able（能……的）→ 能给人安慰的
+dangerous|adj.|危险的|It is dangerous to do … / a dangerous animal / in danger（名词）|danger（危险）+ ous（具有……的）
+safe|adj. / n.|安全的；保险箱|safe and sound / be safe from / safely|单音节词，整体记
+wrong|adj. / adv.|错误的；不对的；失常的|go wrong / What's wrong with …? / do wrong|单音节词，整体记
+correct|adj. / v.|正确的；改正|correct sb / the correct answer / correct mistakes|cor（加强）+ rect（正）→ 完全正的
+whole|adj. / n.|整个的；完整的；整体|the whole family / on the whole / a whole lot|单音节词，整体记
+serious|adj.|严重的；严肃的；认真的|be serious about / a serious problem / seriously|ser（严肃）+ ious（具有……的）
+natural|adj.|自然的；天生的|natural resources / It is natural that … / naturally|natur（自然，出生）+ al → 出生即有的
+traditional|adj.|传统的|traditional culture / traditional skills / tradition|tradition（传统）+ al（形容词后缀）
+international|adj.|国际的|international trade / an international language|inter（之间）+ nation（国家）+ al → 国家之间的
+physical|adj.|身体的；物质的；物理的|physical health / physical education / physically|phys（自然，身体）+ ical → 身体的
+environmental|adj.|环境的|environmental protection / environmentally friendly|environ（包围）+ ment + al → 周围环境的
+social|adj.|社会的；社交的|social media / social skills / society|soci（同伴，社会）+ al → 群居的
+positive|adj.|积极的；确定的；正的|a positive attitude / positive effect / positively|posit（放置）+ ive → 明确放定的
+confident|adj.|自信的；确信的|be confident of / confident about / confidence|con（加强）+ fid（信任）+ ent → 完全信任的
+independent|adj.|独立的；自主的；无偏见的|independent of / an independent country / independence|in（不）+ depend（依靠）+ ent → 不依赖他人的
+curious|adj.|好奇的；奇特的|be curious about / curious to know / curiosity|cur（关心）+ ious → 十分在意的

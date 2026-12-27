@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>错题本模板 · 三科通用（A4 打印）</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#1f2933;--ink2:#52606d;--ink3:#9aa5b1;--line:#e4e8ee;--accent:#1d6fd8;
+  --en:#c96a0c;--ma:#1d6fd8;--ph:#0e8f86;--red:#c0392b;--blue:#1d6fd8;--green:#1a9a4a;--soft:#fbfcfd}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#e9ecef;color:var(--ink);font:14px/1.55 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;overflow:hidden;margin:10px auto;background:var(--panel);padding:13mm 15mm 10mm;position:relative;page-break-after:always}
+.page:last-child{page-break-after:auto}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff}.page{margin:0;box-shadow:none}}
+.top{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:14px}
+.top h1{font-size:20px;margin:0;letter-spacing:.02em}
+.top .k{font-size:11px;letter-spacing:.14em;color:var(--ink3);font-weight:600;margin-bottom:2px}
+.top .r{text-align:right;font-size:12px;color:var(--ink2)}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;color:#fff;margin-left:4px;vertical-align:middle}
+.pill.en{background:var(--en)}.pill.ma{background:var(--ma)}.pill.ph{background:var(--ph)}
+h2{font-size:15px;margin:16px 0 8px;padding-left:9px;border-left:3px solid var(--accent)}
+h2:first-of-type{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--ink);color:#fff;font-weight:600;text-align:left;padding:6px 9px}
+td{padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.steps{counter-reset:s;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding-left:30px;min-height:38px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;text-align:center;line-height:22px}
+.steps b{display:block}
+.steps span{color:var(--ink2);font-size:13px}
+.note{font-size:12px;color:var(--ink2);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1.2px solid var(--ink);border-radius:4px;padding:7px 12px 6px;height:117mm;display:flex;flex-direction:column;page-break-inside:avoid;margin-bottom:6mm}
+.card .hd{flex:none;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:12.5px;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:3px}
+.card .hd .t{font-weight:700;font-size:13.5px;margin-right:auto}
+.box{flex:none;border:1px solid var(--line);border-radius:3px;padding:3px 8px 0;margin-top:2px}
+.lab{flex:none;font-size:11.5px;line-height:1.35;color:var(--ink2);font-weight:600;letter-spacing:.04em;margin-top:2px}
+.rules{background:repeating-linear-gradient(to bottom,transparent 0,transparent 8mm,var(--line) 8mm,var(--line) calc(8mm + 1px))}
+.r1{height:11mm}.r2{height:18mm}.r3{height:33mm}
+.chk{font-family:-apple-system,"PingFang SC",sans-serif}
+.foot{flex:none;display:flex;gap:18px;align-items:center;margin-top:auto;border-top:1px dashed var(--line);padding-top:4px;font-size:12.5px}
+.foot .ok{margin-left:auto;color:var(--ink2)}
+.grid td{height:8.6mm;padding:4px 9px}
+.grid td.c{text-align:center}
+@media print and (max-height:0){}
+</style>
+</head>
+<body>
+
+<!-- 第 1 页：使用说明 -->
+<section class="page">
+  <div class="top">
+    <div><div class="k">高一三科提分工程 · 启动周工具包</div><h1>错题本 · 三科通用模板</h1></div>
+    <div class="r">英语<span class="pill en">橙</span> 数学<span class="pill ma">蓝</span> 物理<span class="pill ph">青</span><br>第 2–3 页为错题卡，可按需复印</div>
+  </div>
+
+  <h2>一张错题卡，只写五件事</h2>
+  <ol class="steps">
+    <li><b>题目</b><span>抄关键条件或剪贴题干，不抄全题。</span></li>
+    <li><b>我的错解 · 错在哪</b><span>一句话写清“我当时怎么想的、错在哪一步”。</span></li>
+    <li><b>正确思路</b><span>只写突破口（例如“先隔离法画受力图”），不抄答案。</span></li>
+    <li><b>同类变式 · 下次提醒</b><span>这题属于哪个模型？下次见到什么条件要想起它？</span></li>
+    <li><b>重做记录</b><span>3 天后、7 天后、考前各重做一次，<b>不看答案</b>。做对打 ✓，做错重新排队。</span></li>
+  </ol>
+
+  <h2>错因三色法（决定这道题怎么补）</h2>
+  <table>
+    <tr><th style="width:12%">颜色</th><th style="width:16%">错因</th><th style="width:36%">典型表现</th><th>怎么补</th></tr>
+    <tr><td><span class="dot" style="background:var(--red)"></span>红</td><td>不会</td><td>概念 / 公式记不住；模型认不出；没有思路</td><td>回到教材与公式手册，重学该知识点，再做 3 道同类基础题</td></tr>
+    <tr><td><span class="dot" style="background:var(--blue)"></span>蓝</td><td>算错</td><td>思路对但运算错、移项错、单位错、漏负号</td><td>当周计算专项加练 10 分钟；重做时逐步写清，不跳步</td></tr>
+    <tr><td><span class="dot" style="background:var(--green)"></span>绿</td><td>看错</td><td>漏条件、看错“正确 / 不正确”、抄错数</td><td>读题时圈关键字；做完先回头核对条件再对答案</td></tr>
+  </table>
+
+  <h2>每周节奏</h2>
+  <table>
+    <tr><th style="width:18%">时段</th><th>动作</th><th style="width:30%">数量标准</th></tr>
+    <tr><td>周一 – 周五</td><td>当天作业与练习里的错题，<b>当天</b>进错题本</td><td>数学 ≥ 3 条 / 天 · 物理 ≥ 2 条 / 天 · 英语 ≥ 2 条 / 天</td></tr>
+    <tr><td>周日 30 分钟</td><td>错题重做（合上答案），填「周重做清单」（第 4 页）</td><td>重做正确率目标 ≥ 80%</td></tr>
+    <tr><td>每月最后一个周日</td><td>把已连续 3 次 ✓ 的题划掉；仍红的题整理成“月度短板清单”</td><td>短板清单 ≤ 5 个知识点</td></tr>
+  </table>
+
+  <h2>家长只看 3 件事（每周日，5 分钟）</h2>
+  <table>
+    <tr><th style="width:6%"> </th><th style="width:34%">看什么</th><th>合格标准</th></tr>
+    <tr><td class="c">1</td><td>本周新增条数</td><td>数学 ≥ 15 · 物理 ≥ 10 · 英语 ≥ 10</td></tr>
+    <tr><td class="c">2</td><td>周日重做记录</td><td>重做过的题都有 ✓ 或“重新排队”标记，没有空白</td></tr>
+    <tr><td class="c">3</td><td>红 / 蓝 / 绿 比例</td><td>红色（不会）占比下降即有效；蓝色多 = 先练计算；绿色多 = 先练审题</td></tr>
+  </table>
+  <p class="note">原则：错题本是用来<b>重做</b>的，不是用来抄的。一条错题写不超过 3 分钟；重做比抄写重要十倍。</p>
+</section>
+
+<!-- 第 2 页：错题卡 ×2 -->
+<section class="page">
+  <div class="top">
+    <div><div class="k">错题卡 · 每页两张 · 复印使用 · 第 2 页起</div><h1 style="font-size:16px">错题卡</h1></div>
+    <div class="r">写法：五件事 · 每条 ≤ 3 分钟</div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><span class="t">错题卡</span>日期 ______ <span>科目 □<b style="color:var(--en)">英语</b> □<b style="color:var(--ma)">数学</b> □<b style="color:var(--ph)">物理</b></span> 章节 / 知识点 ______________ <span>错因 □<b style="color:var(--red)">不会</b> □<b style="color:var(--blue)">算错</b> □<b style="color:var(--green)">看错</b></span></div>
+    <div class="lab">① 题目（抄关键条件或剪贴）</div><div class="box rules r3"></div>
+    <div class="lab">② 我的错解 · 错在哪（一句话）</div><div class="box rules r2"></div>
+    <div class="lab">③ 正确思路（只写突破口，不抄答案）</div><div class="box rules r2"></div>
+    <div class="lab">④ 同类变式 · 下次提醒</div><div class="box rules r1"></div>
+    <div class="foot"><span>⑤ 重做记录（不看答案）</span><span class="chk">3 天后 □</span><span class="chk">7 天后 □</span><span class="chk">考前 □</span><span class="ok">做对 ✓ · 做错 → 重新排队</span></div>
+  </div>
+
+  <div class="card">
+    <div class="hd"><span class="t">错题卡</span>日期 ______ <span>科目 □<b style="color:var(--en)">英语</b> □<b style="color:var(--ma)">数学</b> □<b style="color:var(--ph)">物理</b></span> 章节 / 知识点 ______________ <span>错因 □<b style="color:var(--red)">不会</b> □<b style="color:var(--blue)">算错</b> □<b style="color:var(--green)">看错</b></span></div>
+    <div class="lab">① 题目（抄关键条件或剪贴）</div><div class="box rules r3"></div>
+    <div class="lab">② 我的错解 · 错在哪（一句话）</div><div class="box rules r2"></div>
+    <div class="lab">③ 正确思路（只写突破口，不抄答案）</div><div class="box rules r2"></div>
+    <div class="lab">④ 同类变式 · 下次提醒</div><div class="box rules r1"></div>
+    <div class="foot"><span>⑤ 重做记录（不看答案）</span><span class="chk">3 天后 □</span><span class="chk">7 天后 □</span><span class="chk">考前 □</span><span class="ok">做对 ✓ · 做错 → 重新排队</span></div>
+  </div>
+</section>
+
+<!-- 第 3 页：周重做清单 -->
+<section class="page">
+  <div class="top">
+    <div><div class="k">每周日 30 分钟 · 不看答案</div><h1 style="font-size:18px">周重做清单</h1></div>
+    <div class="r">第 ____ 周 &nbsp; ____ 月 ____ 日 – ____ 月 ____ 日</div>
+  </div>
+  <table class="grid">
+    <tr><th style="width:6%">#</th><th style="width:12%">日期</th><th style="width:9%">科目</th><th style="width:20%">知识点 / 模型</th><th style="width:17%">错因（红 / 蓝 / 绿）</th><th style="width:9%">重做结果</th><th style="width:14%">卡在哪一步</th><th>下次动作</th></tr>
+    <tr><td>1</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>2</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>3</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>4</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>5</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>6</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>7</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>8</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>9</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>10</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>11</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>12</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>13</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+    <tr><td>14</td><td></td><td></td><td></td><td></td><td>□✓ □✗</td><td></td><td></td></tr>
+  </table>
+  <h2 style="margin-top:12px">本周小结（填完再合上）</h2>
+  <table>
+    <tr><th style="width:30%">项目</th><th>记录</th></tr>
+    <tr><td>重做正确率</td><td>____ / ____ = ______ %（目标 ≥ 80%）</td></tr>
+    <tr><td>红色（不会）最多的知识点</td><td style="height:9mm"></td></tr>
+    <tr><td>下周只改一处</td><td style="height:9mm"></td></tr>
+  </table>
+</section>
+
+</body>
+</html>

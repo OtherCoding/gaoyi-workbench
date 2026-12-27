@@ -1,0 +1,464 @@
+{
+ "author": "北大学长跳跳",
+ "course": "高中物理必修2系统课",
+ "collection": "必修二系统课",
+ "source": "https://space.bilibili.com/439177375/lists/203806?type=season",
+ "chapters": [
+  {
+   "name": "抛体运动",
+   "from": 1,
+   "to": 13
+  },
+  {
+   "name": "圆周运动",
+   "from": 14,
+   "to": 24
+  },
+  {
+   "name": "万有引力与宇宙航行",
+   "from": 25,
+   "to": 42
+  },
+  {
+   "name": "机械能及其守恒定律",
+   "from": 43,
+   "to": 62
+  }
+ ],
+ "lessons": [
+  {
+   "n": 1,
+   "title": "曲线运动",
+   "sub": "恭喜你，发现宝藏！",
+   "bvid": "BV17F411E7sj",
+   "duration": 2063
+  },
+  {
+   "n": 2,
+   "title": "运动的合成与分解",
+   "sub": "掰开揉碎讲",
+   "bvid": "BV16m4y1d7qT",
+   "duration": 1595
+  },
+  {
+   "n": 3,
+   "title": "两直线运动的合成",
+   "sub": "",
+   "bvid": "BV1ka411k7k9",
+   "duration": 1349
+  },
+  {
+   "n": 4,
+   "title": "小船过河",
+   "sub": "一角法套路小船渡河问题",
+   "bvid": "BV1oY411V7Bw",
+   "duration": 2012
+  },
+  {
+   "n": 5,
+   "title": "关联速度问题",
+   "sub": "三个步骤彻底拿捏",
+   "bvid": "BV1wa411C76L",
+   "duration": 1849
+  },
+  {
+   "n": 6,
+   "title": "平抛运动",
+   "sub": "用Geogebra彻底理解平抛",
+   "bvid": "BV1mL411K7Bb",
+   "duration": 1016
+  },
+  {
+   "n": 7,
+   "title": "平抛轨迹比较",
+   "sub": "一个口诀搞定比大小",
+   "bvid": "BV1NT4y1Q7CM",
+   "duration": 1145
+  },
+  {
+   "n": 8,
+   "title": "平抛重要推论",
+   "sub": "做题必会！",
+   "bvid": "BV14L411K7iS",
+   "duration": 935
+  },
+  {
+   "n": 9,
+   "title": "斜面平抛角度推论",
+   "sub": "",
+   "bvid": "BV1Qr4y167eW",
+   "duration": 1013
+  },
+  {
+   "n": 10,
+   "title": "斜面平抛比例问题",
+   "sub": "目标只有一个：最快解题",
+   "bvid": "BV12m4y197A3",
+   "duration": 1184
+  },
+  {
+   "n": 11,
+   "title": "平抛临界",
+   "sub": "",
+   "bvid": "BV1mb4y1s711",
+   "duration": 1635
+  },
+  {
+   "n": 12,
+   "title": "类平抛",
+   "sub": "",
+   "bvid": "BV1Z34y1r7dw",
+   "duration": 768
+  },
+  {
+   "n": 13,
+   "title": "斜抛",
+   "sub": "斜抛奶奶级详细讲解",
+   "bvid": "BV1RZ4y1k7jk",
+   "duration": 1390
+  },
+  {
+   "n": 14,
+   "title": "圆周运动",
+   "sub": "给你整得明明白白的",
+   "bvid": "BV1DL4y1g7qA",
+   "duration": 2109
+  },
+  {
+   "n": 15,
+   "title": "列表法解传动问题",
+   "sub": "小而美的方法",
+   "bvid": "BV1Eq4y147vJ",
+   "duration": 1478
+  },
+  {
+   "n": 16,
+   "title": "圆周运动多解问题",
+   "sub": "",
+   "bvid": "BV1WZ4y1C77E",
+   "duration": 983
+  },
+  {
+   "n": 17,
+   "title": "向心力",
+   "sub": "全网最欢乐版本",
+   "bvid": "BV1Xi4y1y7J1",
+   "duration": 2282
+  },
+  {
+   "n": 18,
+   "title": "向心加速度",
+   "sub": "超多高考真题的一节",
+   "bvid": "BV1Tq4y1474E",
+   "duration": 1199
+  },
+  {
+   "n": 19,
+   "title": "圆锥摆",
+   "sub": "圆锥摆题型最全总结",
+   "bvid": "BV14L411N7uG",
+   "duration": 1858
+  },
+  {
+   "n": 20,
+   "title": "圆盘模型",
+   "sub": "学模型要抓核心！",
+   "bvid": "BV1EZ4y1r7MQ",
+   "duration": 2219
+  },
+  {
+   "n": 21,
+   "title": "火车转弯",
+   "sub": "本质居然是圆锥摆！",
+   "bvid": "BV1Yu411Q7T4",
+   "duration": 1175
+  },
+  {
+   "n": 22,
+   "title": "竖直圆绳模型",
+   "sub": "",
+   "bvid": "BV13T4y1D7QY",
+   "duration": 1861
+  },
+  {
+   "n": 23,
+   "title": "拱桥模型",
+   "sub": "",
+   "bvid": "BV1H44y1K7X3",
+   "duration": 1551
+  },
+  {
+   "n": 24,
+   "title": "竖直圆杆模型",
+   "sub": "",
+   "bvid": "BV1RS4y1S7vt",
+   "duration": 1901
+  },
+  {
+   "n": 25,
+   "title": "开普勒三定律",
+   "sub": "天体部分开始喽",
+   "bvid": "BV1ob4y1H7W4",
+   "duration": 1868
+  },
+  {
+   "n": 26,
+   "title": "万有引力定律",
+   "sub": "",
+   "bvid": "BV1M44y1T7WM",
+   "duration": 1534
+  },
+  {
+   "n": 27,
+   "title": "割补法与球壳模型",
+   "sub": "",
+   "bvid": "BV1UL4y1T7Hk",
+   "duration": 1271
+  },
+  {
+   "n": 28,
+   "title": "万有引力与重力的关系",
+   "sub": "最通透讲解",
+   "bvid": "BV1db4y1p7gr",
+   "duration": 1397
+  },
+  {
+   "n": 29,
+   "title": "天体核心物理量计算",
+   "sub": "内含超强估算技巧",
+   "bvid": "BV1nL4y1M7jZ",
+   "duration": 1683
+  },
+  {
+   "n": 30,
+   "title": "天体比例问题求解技巧",
+   "sub": "",
+   "bvid": "BV1oL411P7GK",
+   "duration": 1498
+  },
+  {
+   "n": 31,
+   "title": "卫星比较问题超强口诀",
+   "sub": "",
+   "bvid": "BV1TS4y1U7u8",
+   "duration": 918
+  },
+  {
+   "n": 32,
+   "title": "黄金代换",
+   "sub": "像黄金一样重要的必会技巧！",
+   "bvid": "BV1Jr4y1q7v6",
+   "duration": 1885
+  },
+  {
+   "n": 33,
+   "title": "天体+抛体综合",
+   "sub": "",
+   "bvid": "BV1RL4y1j7j4",
+   "duration": 1270
+  },
+  {
+   "n": 34,
+   "title": "天体质量密度计算",
+   "sub": "大题很爱考呦",
+   "bvid": "BV1LZ4y1B7aS",
+   "duration": 1873
+  },
+  {
+   "n": 35,
+   "title": "可求解问题",
+   "sub": "高考很爱考的题型",
+   "bvid": "BV1XY411E76Y",
+   "duration": 891
+  },
+  {
+   "n": 36,
+   "title": "拉格朗日点",
+   "sub": "",
+   "bvid": "BV1pZ4y1B7EX",
+   "duration": 472
+  },
+  {
+   "n": 37,
+   "title": "卫星追及相遇+冲日问题",
+   "sub": "",
+   "bvid": "BV1994y1Z7rW",
+   "duration": 1854
+  },
+  {
+   "n": 38,
+   "title": "双星模型",
+   "sub": "",
+   "bvid": "BV1jF411W7HR",
+   "duration": 1435
+  },
+  {
+   "n": 39,
+   "title": "宇宙速度",
+   "sub": "",
+   "bvid": "BV1xP4y1M7wX",
+   "duration": 1126
+  },
+  {
+   "n": 40,
+   "title": "近地卫星与同步卫星",
+   "sub": "",
+   "bvid": "BV1oP4y1N74r",
+   "duration": 1140
+  },
+  {
+   "n": 41,
+   "title": "三兄弟比较问题",
+   "sub": "",
+   "bvid": "BV1XP4y1N7Bc",
+   "duration": 885
+  },
+  {
+   "n": 42,
+   "title": "卫星变轨",
+   "sub": "天体部分完结撒花~",
+   "bvid": "BV1Bq4y1Y792",
+   "duration": 1808
+  },
+  {
+   "n": 43,
+   "title": "做功的全网最细讲解",
+   "sub": "超多例子，彻底掌握",
+   "bvid": "BV1T44y1P7u9",
+   "duration": 2134
+  },
+  {
+   "n": 44,
+   "title": "重力做功和摩擦力做功",
+   "sub": "",
+   "bvid": "BV1DS4y1m7MY",
+   "duration": 1738
+  },
+  {
+   "n": 45,
+   "title": "等效法解斜面摩擦力做功",
+   "sub": "",
+   "bvid": "BV1nP4y1K7xK",
+   "duration": 496
+  },
+  {
+   "n": 46,
+   "title": "功率",
+   "sub": "",
+   "bvid": "BV1aF41137sk",
+   "duration": 1482
+  },
+  {
+   "n": 47,
+   "title": "机车启动",
+   "sub": "",
+   "bvid": "BV1AS4y127bY",
+   "duration": 2674
+  },
+  {
+   "n": 48,
+   "title": "重力势能与弹性势能",
+   "sub": "",
+   "bvid": "BV1Wq4y1a79x",
+   "duration": 1354
+  },
+  {
+   "n": 49,
+   "title": "动能和动能定理",
+   "sub": "",
+   "bvid": "BV1nS4y1P7Co",
+   "duration": 1739
+  },
+  {
+   "n": 50,
+   "title": "动能定理搞定变力做功",
+   "sub": "",
+   "bvid": "BV1k44y1V73n",
+   "duration": 2302
+  },
+  {
+   "n": 51,
+   "title": "动能定理搞定多过程问题",
+   "sub": "",
+   "bvid": "BV1K34y1v7p4",
+   "duration": 2129
+  },
+  {
+   "n": 52,
+   "title": "动能定理搞定竖直圆",
+   "sub": "",
+   "bvid": "BV1Y3411J7Fc",
+   "duration": 1617
+  },
+  {
+   "n": 53,
+   "title": "动能-位移图像",
+   "sub": "",
+   "bvid": "BV1ri4y1U7i8",
+   "duration": 1137
+  },
+  {
+   "n": 54,
+   "title": "机械能",
+   "sub": "",
+   "bvid": "BV13Y4y1p7Ye",
+   "duration": 849
+  },
+  {
+   "n": 55,
+   "title": "功能关系",
+   "sub": "",
+   "bvid": "BV1Xr4y1n7YE",
+   "duration": 2284
+  },
+  {
+   "n": 56,
+   "title": "机械能守恒定律",
+   "sub": "",
+   "bvid": "BV1SA4y1Q7PS",
+   "duration": 1392
+  },
+  {
+   "n": 57,
+   "title": "小球落弹簧能量分析",
+   "sub": "",
+   "bvid": "BV1b5411m7qu",
+   "duration": 1743
+  },
+  {
+   "n": 58,
+   "title": "多物体机械能守恒",
+   "sub": "",
+   "bvid": "BV1H94y1o7jn",
+   "duration": 2525
+  },
+  {
+   "n": 59,
+   "title": "非质点机械能守恒",
+   "sub": "",
+   "bvid": "BV155411m7XM",
+   "duration": 969
+  },
+  {
+   "n": 60,
+   "title": "能量守恒定律",
+   "sub": "认知升级时刻！",
+   "bvid": "BV1uF411u7XL",
+   "duration": 1314
+  },
+  {
+   "n": 61,
+   "title": "板块能量分析",
+   "sub": "",
+   "bvid": "BV1rS4y1a7dz",
+   "duration": 1729
+  },
+  {
+   "n": 62,
+   "title": "传送带能量分析",
+   "sub": "必修二完结撒花",
+   "bvid": "BV1KY411N7gf",
+   "duration": 2027
+  }
+ ]
+}

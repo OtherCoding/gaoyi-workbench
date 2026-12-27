@@ -1,0 +1,178 @@
+// build.js — 校验内容并打包成单文件 HTML。
+//   node build.js            校验 + 打包（输出到上级目录的 必修一通关手册.html）
+//   node build.js --check    只校验
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = __dirname;
+const DATA = path.join(ROOT, 'data');
+const LESSONS = path.join(DATA, 'lessons');
+const args = process.argv.slice(2);
+
+/* 元数据：course.json 手工维护（苏教版章节 × 一数视频，含 extra 加餐），不再用 --meta 生成 */
+
+/* ---------- 校验 ---------- */
+const KNOWN = new Set(['frac', 'f', 'dfrac', 'tfrac', 'sqrt', 'vec', 'bar', 'overline', 'text', 'mathrm', 'textrm', 'operatorname', 'cdot', 'times', 'le', 'leq', 'ge', 'geq', 'ne', 'neq', 'approx', 'pm', 'mp', 'Rightarrow', 'Leftrightarrow', 'to', 'propto', 'infty', 'quad', 'qquad', 'sin', 'cos', 'tan', 'cot', 'ln', 'log', 'max', 'min', 'left', 'right', 'Delta', 'theta', 'alpha', 'beta', 'gamma', 'lambda', 'mu', 'pi', 'omega', 'phi', 'varphi', 'psi']);
+const STR = (v) => typeof v === 'string' && v.trim().length > 0;
+const isStrArr = (v) => Array.isArray(v) && v.length > 0 && v.every(STR);
+const BAD_HTML = /<\/?[a-zA-Z][^>]*>/;
+
+function checkFormula(src, where, errs, warns) {
+  const lines = Array.isArray(src) ? src : [src];
+  if (!Array.isArray(src) && !STR(src)) { errs.push(`${where}: f 必须是非空字符串或字符串数组`); return; }
+  lines.forEach((line) => {
+    if (!STR(line)) errs.push(`${where}: f 中有空行`);
+    let depth = 0;
+    for (const ch of line) { if (ch === '{') depth++; else if (ch === '}') depth--; if (depth < 0) break; }
+    if (depth !== 0) errs.push(`${where}: 花括号不配对 → ${line}`);
+    const cmdRe = /[@\\]([a-zA-Z]+)/g;
+    let m;
+    while ((m = cmdRe.exec(line))) if (!KNOWN.has(m[1])) errs.push(`${where}: 未知命令 @${m[1]} → ${line}`);
+    if (BAD_HTML.test(line)) errs.push(`${where}: 公式里不要写 HTML 标签 → ${line}`);
+    if (/_\s|\^\s/.test(line.replace(/_\{|\^\{/g, ''))) warns.push(`${where}: 下标/上标后面有空格，建议写成 v_0 或 x_{AB} → ${line}`);
+  });
+}
+function checkProse(text, where, errs) {
+  const s = String(text);
+  const n = (s.match(/\$/g) || []).length;
+  if (n % 2) errs.push(`${where}: 行内公式 $ 不成对 → ${s.slice(0, 60)}`);
+  if (BAD_HTML.test(s)) errs.push(`${where}: 不要写 HTML 标签 → ${s.slice(0, 60)}`);
+  if (/\\(frac|times|cdot|le|ge|theta|mu|Delta|sqrt|vec|bar)\b/.test(s)) errs.push(`${where}: 出现了单反斜杠命令（JSON 里会被转义），请改用 @frac、Unicode 字符 ≤ θ μ Δ 等 → ${s.slice(0, 60)}`);
+}
+function checkAsk(ask, where, errs, warns) {
+  if (!Array.isArray(ask) || ask.length < 2) { errs.push(`${where}: 需要 2–3 个问题（ask）`); return; }
+  if (ask.length > 3) warns.push(`${where}: 问题超过 3 个`);
+  ask.forEach((a, j) => {
+    if (!a || !STR(a.q) || !STR(a.a)) errs.push(`${where}: 第 ${j + 1} 问缺少 q 或 a`);
+    else { checkProse(a.q, `${where} 问${j + 1}`, errs); checkProse(a.a, `${where} 答${j + 1}`, errs); if (String(a.a).length < 25) warns.push(`${where} 答${j + 1} 太短（${String(a.a).length} 字）`); if (/^(什么|为什么|怎么|如何|哪|是否|如果|若|能不能|可不可以|当)/.test(a.q.trim()) === false && !/[？?]$/.test(a.q.trim())) warns.push(`${where} 问${j + 1} 不像问句 → ${String(a.q).slice(0, 30)}`); }
+  });
+}
+
+function loadCourse() {
+  const course = JSON.parse(fs.readFileSync(path.join(DATA, 'course.json'), 'utf8'));
+  const content = {};
+  (course.lessons || []).forEach((m) => (m.extra || []).forEach((v, i) => { if (!v || !STR(v.bvid) || !STR(v.title)) errs.push(`第 ${m.n} 讲 extra[${i}]: 加餐视频需要 bvid 和 title`); }));
+  const errs = [];
+  const warns = [];
+  const files = fs.existsSync(LESSONS) ? fs.readdirSync(LESSONS).filter((f) => /^\d{2}\.json$/.test(f)).sort() : [];
+  for (const file of files) {
+    const n = parseInt(file, 10);
+    const where0 = `L${String(n).padStart(2, '0')}`;
+    let c;
+    try { c = JSON.parse(fs.readFileSync(path.join(LESSONS, file), 'utf8')); }
+    catch (e) { errs.push(`${where0}: JSON 解析失败 → ${e.message}`); continue; }
+    if (c.n !== n) errs.push(`${where0}: 文件里的 n=${c.n} 与文件名不一致`);
+    if (!STR(c.title)) errs.push(`${where0}: 缺少 title`);
+    if (!isStrArr(c.tags) || c.tags.length > 5) warns.push(`${where0}: tags 建议写 1–5 个知识点`);
+    if (!STR(c.brief)) warns.push(`${where0}: 建议写 brief（一两句话说明本课解决什么问题）`);
+    (c.concepts || []).forEach((x, i) => {
+      if (!x || !STR(x.term) || !STR(x.text)) errs.push(`${where0} concepts[${i}]: 需要 term 和 text`);
+      else checkProse(x.text, `${where0} concepts[${i}]`, errs);
+      if (x && x.ask) checkAsk(x.ask, `${where0} concepts[${i}]`, errs, warns);
+    });
+    const fs_ = c.formulas || [];
+    if (!Array.isArray(fs_)) errs.push(`${where0}: formulas 必须是数组`);
+    fs_.forEach((f, i) => {
+      const w = `${where0} 公式${i + 1}「${f && f.name}」`;
+      if (!f || !STR(f.name)) errs.push(`${where0} 公式${i + 1}: 缺少 name`);
+      checkFormula(f && f.f, w, errs, warns);
+      if (!f.cond) warns.push(`${w}: 建议写 cond（适用条件/使用要点）`);
+      else checkProse(f.cond, `${w} cond`, errs);
+      if (f.pit) checkProse(f.pit, `${w} pit`, errs);
+      if (f.ts != null && !(Number.isFinite(f.ts) && f.ts >= 0)) errs.push(`${w}: ts 必须是秒数`);
+      if (f.vars && typeof f.vars === 'object') Object.values(f.vars).forEach((v) => { if (!STR(v)) errs.push(`${w}: vars 的值必须是非空字符串`); });
+      checkAsk(f.ask, w, errs, warns);
+      if (!f.vars) warns.push(`${w}: 数学手册请写 vars（每个符号的含义）`);
+    });
+    (c.methods || []).forEach((x, i) => {
+      const w = `${where0} 方法${i + 1}`;
+      if (!x || !STR(x.name)) errs.push(`${w}: 缺少 name`);
+      if (!isStrArr(x.steps)) errs.push(`${w}: steps 必须是非空字符串数组`);
+      else x.steps.forEach((s) => checkProse(s, `${w} step`, errs));
+      if (x.when) checkProse(x.when, `${w} when`, errs);
+      if (x.note) checkProse(x.note, `${w} note`, errs);
+    });
+    (c.examples || []).forEach((x, i) => {
+      const w = `${where0} 例题${i + 1}`;
+      if (!x || !STR(x.q)) errs.push(`${w}: 缺少 q`);
+      else checkProse(x.q, `${w}`, errs);
+      (x.keys || []).forEach((s) => checkProse(s, `${w} key`, errs));
+      if (!STR(x.ans)) errs.push(`${w}: 缺少 ans`);
+      else checkProse(x.ans, `${w} ans`, errs);
+    });
+    (c.pitfalls || []).forEach((p, i) => { if (!STR(p)) errs.push(`${where0} pitfalls[${i}]: 必须是非空字符串`); else checkProse(p, `${where0} pitfalls[${i}]`, errs); });
+    (c.moments || []).forEach((x, i) => { if (!x || !STR(x.label) || !Number.isFinite(x.t)) errs.push(`${where0} moments[${i}]: 需要 label 和数值 t（秒）`); });
+    if (c.note) checkProse(c.note, `${where0} note`, errs);
+    if (!fs_.length && !(c.concepts || []).length) errs.push(`${where0}: formulas 和 concepts 至少要有一个`);
+    if (!(c.formulas || []).some((f) => f.ask) && !(c.concepts || []).some((x) => x.ask)) errs.push(`${where0}: 没有任何苏格拉底提问`);
+    if (c.brief) checkProse(c.brief, `${where0} brief`, errs);
+    content[n] = c;
+  }
+  return { course, content, errs, warns, files };
+}
+
+const { course, content, errs, warns, files } = loadCourse();
+
+/* ---------- 公式编译自检：每条公式与每个 $…$ 都必须能在 tex.js 里限时编译 ----------
+   tex.js 曾对普通字母 / 希腊字母死循环，页面在浏览器里直接卡死，而构建仍报 0 错误。 */
+{
+  const ctx = { console };
+  ctx.window = ctx; ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'tex.js'), 'utf8'), ctx);
+  const probe = (where, src) => {
+    try {
+      const html = vm.runInContext(`Tex.compile(${JSON.stringify(String(src))})`, ctx, { timeout: 1000 });
+      if (typeof html !== 'string' || !html.trim()) errs.push(`${where}: 编译结果为空 → ${String(src).slice(0, 40)}`);
+      else if (html.length > 60 * String(src).length + 200) errs.push(`${where}: 编译结果异常膨胀（疑似死循环）→ ${String(src).slice(0, 40)}`);
+    } catch (e) { errs.push(`${where}: 公式编译失败（${e.message}）→ ${String(src).slice(0, 40)}`); }
+  };
+  for (const n of Object.keys(content)) {
+    const c = content[n];
+    const L = `L${String(n).padStart(2, '0')}`;
+    (c.formulas || []).forEach((f, i) => (Array.isArray(f.f) ? f.f : [f.f]).forEach((line, k) => probe(`${L} 公式${i + 1} 第 ${k + 1} 行`, line)));
+    const texts = [];
+    (c.concepts || []).forEach((x) => { texts.push(x.term, x.text); (x.ask || []).forEach((a) => texts.push(a.q, a.a)); });
+    (c.formulas || []).forEach((x) => { texts.push(x.cond || '', x.pit || ''); (x.ask || []).forEach((a) => texts.push(a.q, a.a)); });
+    (c.methods || []).forEach((x) => texts.push(...(x.steps || []), x.when || '', x.note || ''));
+    (c.examples || []).forEach((x) => texts.push(x.q, x.ans, ...(x.keys || [])));
+    texts.push(...(c.pitfalls || []), c.note || '', c.brief || '');
+    texts.forEach((t) => { for (const m of String(t).matchAll(/\$([^$]+)\$/g)) probe(`${L} 行内公式`, m[1]); });
+  }
+}
+if (errs.length) { console.error(`\n✗ ${errs.length} 个错误：`); errs.forEach((e) => console.error('  - ' + e)); }
+if (warns.length) { console.warn(`\n⚠ ${warns.length} 个提醒：`); warns.forEach((w) => console.warn('  - ' + w)); }
+const missing = course.lessons.filter((l) => !content[l.n]).map((l) => l.n);
+console.log(`\n课程 ${course.lessons.length} 课，已收录 ${files.length} 课${missing.length ? `，缺：${missing.join(',')}` : ''}`);
+const stats = { formulas: 0, ask: 0 };
+Object.values(content).forEach((c) => { stats.formulas += (c.formulas || []).length; (c.formulas || []).forEach((f) => { stats.ask += (f.ask || []).length; }); (c.concepts || []).forEach((x) => { stats.ask += (x.ask || []).length; }); });
+console.log(`公式 ${stats.formulas} 条，提问 ${stats.ask} 个`);
+if (errs.length) process.exitCode = 1;
+if (args.includes('--check') || errs.length) { if (args.includes('--check')) process.exit(process.exitCode || 0); }
+
+/* ---------- 打包 ---------- */
+if (!args.includes('--check') && !errs.length) {
+  const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const tpl = read('template.html');
+  const html = tpl
+    .replace('{{SOURCE}}', course.source)
+    .replace('{{AUTHOR}}', course.author)
+    .replace('{{COURSE}}', course.course)
+    .replace('{{COUNT}}', String(course.lessons.length))
+    .replace('/*{{CSS}}*/', () => read('style.css'))
+    .replace('/*{{COURSE}}*/', () => 'window.COURSE = ' + JSON.stringify({ ...course, content }) + ';')
+    .replace('/*{{TEX}}*/', () => read('tex.js'))
+    .replace('/*{{APP}}*/', () => read('app.js'));
+  /* 打包后自检：每个 <script> 块必须能通过语法编译（原管线 app.js 曾有多余括号，页面只剩空壳而构建仍报 0 错误） */
+  const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const scriptErrs = [];
+  blocks.forEach((code, i) => { try { new vm.Script(code, { filename: `script#${i + 1}` }); } catch (e) { scriptErrs.push(`script#${i + 1}: ${e.message}`); } });
+  if ((html.match(/<\/script/g) || []).length !== (tpl.match(/<\/script/g) || []).length) scriptErrs.push('脚本内容里出现了 </script，会把 HTML 截断');
+  if (scriptErrs.length) { console.error(`\n✗ ${scriptErrs.length} 个脚本语法错误（未写出文件）：`); scriptErrs.forEach((e) => console.error('  - ' + e)); process.exitCode = 1; }
+  else {
+  const out = path.join(ROOT, '..', '必修一通关手册.html');
+  fs.writeFileSync(out, html);
+  console.log(`已生成 ${out}（${(Buffer.byteLength(html) / 1024).toFixed(0)} KB）· 脚本 ${blocks.length} 块语法通过`);
+  }
+}

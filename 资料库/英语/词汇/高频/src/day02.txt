@@ -1,0 +1,51 @@
+# Day 02 · 高频名词 Top 50
+time|n. 时间；次数；时代 v. 计时|save time / at the same time / on time|tim（时间）+ e
+people|n. 人们；民族|people from all walks of life / the Chinese people|单音节词，整体记
+way|n. 方法；路；方面|in this way / on the way / by the way / in no way|单音节词，整体记
+year|n. 年；年份；年级|year after year / year by year / a five-year plan|单音节词，整体记
+man|n. 男人；人类 v. 操作；给…配备人员|a young man / man-made / man the desk|单音节词，整体记
+school|n. 学校；上学；学派|go to school / at school / after school|单音节词，整体记
+student|n. 学生；研究者|a college student / student union|stud（学习）+ ent（人）
+world|n. 世界；领域|all over the world / in the world / the natural world|单音节词，整体记
+life|n. 生活；生命；一生|daily life / all one's life / come to life|liv（活）+ e
+day|n. 天；白天；时代|day after day / some day / the other day|单音节词，整体记
+child|n. 孩子（复数 children）|child labour / a child's play|单音节词，整体记
+part|n. 部分；角色；零件 v. 分开|take part in / play a part in / in part|单音节词，整体记
+place|n. 地方；名次 v. 放置|take place / take the place of / in place of|单音节词，整体记
+case|n. 情况；案例；箱子；病例|in case / in this case / in any case|cas（落下）+ e → 落下来的事
+week|n. 周；星期|last week / week after week|单音节词，整体记
+system|n. 系统；体制|the education system / a transport system|syn（共同）+ stem（建立）→ 建在一起
+program|n. 节目；程序；计划 v. 编程|a TV program / a training program|pro（向前）+ gram（写）→ 先写出来的东西
+question|n. 问题 v. 询问；质疑|out of the question / beyond question|quest（寻求）+ ion（名词后缀）
+government|n. 政府；治理|the local government / government policy|govern（统治）+ ment（名词后缀）
+company|n. 公司；陪伴；宾客|keep sb company / in company with|com（共同）+ pan（面包）+ y → 一起分面包的人
+number|n. 数字；号码 v. 编号|a number of / the number of|numb（数）+ er
+group|n. 组；群 v. 分组|a group of / group work|单音节词，整体记
+problem|n. 问题；难题|solve the problem / no problem|pro（向前）+ blem（投掷）→ 抛在面前的东西
+fact|n. 事实；真相|in fact / as a matter of fact|fact（做）→ 已做成的事
+hand|n. 手；帮助 v. 交；递|give sb a hand / on the one hand / hand in hand|单音节词，整体记
+home|n. 家 adv. 在家；到家|at home / go home / feel at home|单音节词，整体记
+water|n. 水 v. 浇水|fresh water / by water / hold water（说得通）|water（水）
+mother|n. 母亲；根源|Mother's Day / mother tongue|单音节词，整体记
+area|n. 地区；面积；领域|in the area of / cover an area of|area（区域）
+money|n. 钱；款项|save money / make money / pocket money|单音节词，整体记
+story|n. 故事；楼层；报道|tell a story / a success story|stor（历史）+ y
+book|n. 书 v. 预订|book a ticket / a reference book|单音节词，整体记
+word|n. 单词；话语；消息|have a word with sb / in a word / keep one's word|单音节词，整体记
+business|n. 商业；生意；事务|on business / none of your business|busy（忙）+ ness（名词后缀）→ 忙的事
+night|n. 夜晚|at night / day and night / night shift|单音节词，整体记
+point|n. 点；要点；分数 v. 指向|point out / to the point / on the point of|单音节词，整体记
+family|n. 家庭；家族；科（生物分类）|family tree / a close family|单音节词，整体记
+friend|n. 朋友；支持者|make friends with / a friend of mine|与 free 同源 → 自由地相待的人
+house|n. 房子 v. 容纳；收藏|the White House / house the homeless|单音节词，整体记
+service|n. 服务；公共服务 v. 检修|customer service / at your service|serv（服务）+ ice
+eye|n. 眼睛；眼光 v. 注视|keep an eye on / eye-catching / in the eyes of|单音节词，整体记
+head|n. 头；负责人 v. 朝…前进|head for / at the head of / keep one's head|单音节词，整体记
+name|n. 名字；名声 v. 命名；说出|in the name of / name … after …|单音节词，整体记
+team|n. 团队；队 v. 协作|team spirit / work as a team|单音节词，整体记
+food|n. 食物；养料|fast food / food for thought|food（食物）
+country|n. 国家；乡村；地区|all over the country / the countryside|coun（相对）+ try（地区）→ 对面的土地
+city|n. 城市；全市居民|the city center / a big city|city（城市）
+community|n. 社区；社群；共同体|community service / the local community|com（共同）+ mun（义务）+ ity → 共担义务的群体
+information|n. 信息；情报（不可数）|a piece of information / information about|in（进）+ form（形成）+ ation → 在心里成形的东西
+research|n./v. 研究；调查|do research on / research into|re（再）+ search（寻找）

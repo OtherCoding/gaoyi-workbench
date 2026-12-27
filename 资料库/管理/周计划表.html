@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>周计划表 · A4 横向打印</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#1f2933;--ink2:#52606d;--ink3:#9aa5b1;--line:#e4e8ee;--accent:#1d6fd8;
+  --en:#c96a0c;--ma:#1d6fd8;--ph:#0e8f86;--soft:#fbfcfd;--we:#f3f6fa}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#e9ecef;color:var(--ink);font:13px/1.5 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:297mm;height:210mm;overflow:hidden;margin:10px auto;background:var(--panel);padding:9mm 11mm 7mm;page-break-after:always}
+@page{size:A4 landscape;margin:0}
+@media print{html,body{background:#fff}.page{margin:0;box-shadow:none}}
+.top{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:5px;margin-bottom:8px}
+.top h1{font-size:19px;margin:0}
+.top .k{font-size:11px;letter-spacing:.14em;color:var(--ink3);font-weight:600;margin-bottom:2px}
+.top .r{font-size:12.5px;color:var(--ink2)}
+.top .r b{color:var(--ink);font-weight:600}
+.goal{display:flex;gap:14px;align-items:center;margin-bottom:7px;font-size:12.5px}
+.goal .bx{flex:1;border-bottom:1.5px solid var(--ink);height:18px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:3px 6px;vertical-align:top;line-height:1.35}
+th{background:var(--ink);color:#fff;font-weight:600;text-align:center;font-size:12px;padding:5px 4px}
+th.we{background:#33414f}
+td.slot{width:17%;font-weight:600;font-size:12.5px;background:var(--soft)}
+td.slot small{display:block;font-weight:400;color:var(--ink2);font-size:11px;margin-top:1px}
+td.act{width:12%;background:var(--soft);font-size:12.5px}
+td.act b{display:inline-block;padding:0 6px;border-radius:999px;color:#fff;font-size:11px;margin-bottom:2px}
+td.act small{display:block;color:var(--ink2);font-size:11px}
+td.c{height:14.5mm;font-size:11.5px}
+td.c .cb{display:inline-block;width:11px;height:11px;border:1.3px solid var(--ink2);border-radius:2px;vertical-align:-1.5px;margin-right:5px}
+td.c .cb.ma{border-color:var(--ma)}td.c.cb-p{border-left:3px solid var(--en)}td.c.cb-m{border-left:3px solid var(--ma)}td.c.cb-p2{border-left:3px solid var(--ph)}
+tr.we td{background:var(--we)}
+td.none{color:var(--ink3);text-align:center}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.sum .s{border:1px solid var(--line);border-radius:4px;padding:5px 9px;font-size:11.5px;background:var(--soft)}
+.sum .s b{display:block;font-size:12px;margin-bottom:3px}
+.sum .s span{color:var(--ink2)}
+.ln{display:inline-block;border-bottom:1px solid var(--ink2);min-width:34px;text-align:center;color:var(--ink)}
+.legend{margin-top:8px;font-size:11.5px;color:var(--ink2)}
+.pill{display:inline-block;padding:0 7px;border-radius:999px;color:#fff;font-size:11px;margin-right:4px}
+.pill.en{background:var(--en)}.pill.ma{background:var(--ma)}.pill.ph{background:var(--ph)}
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="top">
+    <div><div class="k">高一三科提分工程 · 启动周工具包</div><h1>周计划表</h1></div>
+    <div class="r">第 <b>____</b> 周 &nbsp; <b>____</b> 月 <b>____</b> 日 – <b>____</b> 月 <b>____</b> 日</div>
+  </div>
+
+  <div class="goal">本周唯一目标：<div class="bx"></div>上周遗留的一件事：<div class="bx"></div></div>
+
+  <table>
+    <tr>
+      <th style="width:12%">时段 · 动作</th>
+      <th>周一</th><th>周二</th><th>周三</th><th>周四</th><th>周五</th><th class="we">周六</th><th class="we">周日</th>
+    </tr>
+    <tr>
+      <td class="slot">早读 · 词汇<small>20 分钟</small></td>
+      <td class="c cb-p"><span class="cb"></span>30 个新词 + Anki 清零（出声读）</td>
+      <td class="c cb-p"><span class="cb"></span>30 个新词 + Anki 清零（出声读）</td>
+      <td class="c cb-p"><span class="cb"></span>30 个新词 + Anki 清零（出声读）</td>
+      <td class="c cb-p"><span class="cb"></span>30 个新词 + Anki 清零（出声读）</td>
+      <td class="c cb-p"><span class="cb"></span>30 个新词 + Anki 清零（出声读）</td>
+      <td class="c cb-p"><span class="cb"></span>30 个新词 + Anki 清零</td>
+      <td class="c cb-p"><span class="cb"></span>30 个新词 + Anki 清零 + <b>自测 100 词</b></td>
+    </tr>
+    <tr>
+      <td class="slot">午间 / 晚 · 精听<small>15 分钟</small></td>
+      <td class="c cb-p"><span class="cb"></span>精听 1 篇：盲听 → 对原文 → 跟读</td>
+      <td class="c cb-p"><span class="cb"></span>精听 1 篇</td>
+      <td class="c cb-p"><span class="cb"></span>精听 1 篇</td>
+      <td class="c cb-p"><span class="cb"></span>精听 1 篇</td>
+      <td class="c cb-p"><span class="cb"></span>精听 1 篇</td>
+      <td class="c cb-p"><span class="cb"></span>精听 1 篇</td>
+      <td class="c cb-p"><span class="cb"></span>精听 1 篇</td>
+    </tr>
+    <tr>
+      <td class="slot">晚 · 数学<small>30 分钟</small></td>
+      <td class="c cb-m"><span class="cb ma"></span>3 基础 + 1 中档（限时 25 分）→ 错题本</td>
+      <td class="c cb-m"><span class="cb ma"></span>3 基础 + 1 中档 → 错题本</td>
+      <td class="c cb-m"><span class="cb ma"></span>3 基础 + 1 中档 → 错题本</td>
+      <td class="c cb-m"><span class="cb ma"></span>3 基础 + 1 中档 → 错题本</td>
+      <td class="c cb-m"><span class="cb ma"></span>3 基础 + 1 中档 → 错题本</td>
+      <td class="c cb-m"><span class="cb ma"></span>章节回炉 1.5 h（看 → 默 → 做）+ 中档题 30 分</td>
+      <td class="c cb-m"><span class="cb ma"></span>计算专项 10 分 + <b>选填专项 45 分</b> + 错题重做 30 分</td>
+    </tr>
+    <tr>
+      <td class="slot">晚 · 物理<small>30 分钟</small></td>
+      <td class="c cb-p2"><span class="cb"></span>1 个模型 3 题 + 公式默写</td>
+      <td class="c cb-p2"><span class="cb"></span>1 个模型 3 题 + 公式默写</td>
+      <td class="c cb-p2"><span class="cb"></span>1 个模型 3 题 + 公式默写</td>
+      <td class="c cb-p2"><span class="cb"></span>1 个模型 3 题 + 公式默写</td>
+      <td class="c cb-p2"><span class="cb"></span>1 个模型 3 题 + 公式默写</td>
+      <td class="c cb-p2"><span class="cb"></span>模型 2 个（6 题）+ 系统课 1–2 讲</td>
+      <td class="c cb-p2"><span class="cb"></span><b>限时 45 分</b>（选填或 1 道计算）+ 公式默写</td>
+    </tr>
+    <tr>
+      <td class="slot">睡前 · 英语<small>10 分钟</small></td>
+      <td class="c cb-p"><span class="cb"></span>1 篇阅读（限时 7 分）</td>
+      <td class="c cb-p"><span class="cb"></span>1 节语法 + 15 题</td>
+      <td class="c cb-p"><span class="cb"></span>1 篇阅读（限时 7 分）</td>
+      <td class="c cb-p"><span class="cb"></span>1 节语法 + 15 题</td>
+      <td class="c cb-p"><span class="cb"></span>1 篇阅读 + 长难句 2 句</td>
+      <td class="c cb-p"><span class="cb"></span>语法 1 h + 阅读 2 篇</td>
+      <td class="c cb-p"><span class="cb"></span>写作 1 h（应用文 / 读后续写交替）</td>
+    </tr>
+    <tr>
+      <td class="act"><b style="background:var(--ma)">数学</b>计算专项<small>10 分钟 × 3</small></td>
+      <td class="c cb-m"><span class="cb ma"></span>方程 / 不等式</td>
+      <td class="none">—</td>
+      <td class="c cb-m"><span class="cb ma"></span>指对运算</td>
+      <td class="none">—</td>
+      <td class="c cb-m"><span class="cb ma"></span>三角恒等变换 / 向量</td>
+      <td class="none">—</td>
+      <td class="none">—</td>
+    </tr>
+    <tr>
+      <td class="act"><b style="background:var(--ph)">物理</b>实验 / 公式<small>周末</small></td>
+      <td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td>
+      <td class="c cb-p2"><span class="cb"></span>1 个实验（原理 / 步骤 / 误差）</td>
+      <td class="c cb-p2"><span class="cb"></span>当章公式默写（含适用条件）</td>
+    </tr>
+    <tr>
+      <td class="act"><b style="background:var(--accent)">复盘</b>周日 30 分钟</td>
+      <td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td>
+      <td class="c"><span class="cb"></span>错题重做 → 填「周复盘」表 → 写下周计划</td>
+    </tr>
+    <tr>
+      <td class="act"><b style="background:#33414f">家长</b>5 分钟</td>
+      <td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td><td class="none">—</td>
+      <td class="c"><span class="cb"></span>看 3 件事：Anki 清零 · 错题本新增与重做 · 周测正确率</td>
+    </tr>
+  </table>
+
+  <div class="sum">
+    <div class="s"><b>本周打勾</b><span class="ln">&nbsp;</span> / <span class="ln">&nbsp;</span> 项（目标 ≥ 85%）</div>
+    <div class="s"><b>英语</b>Anki 清零 <span class="ln">&nbsp;</span> / 7 天 · 精听 <span class="ln">&nbsp;</span> / 7 天 · 周测正确率 <span class="ln">&nbsp;</span> %</div>
+    <div class="s"><b>数学 · 物理</b>错题新增 数 <span class="ln">&nbsp;</span> 物 <span class="ln">&nbsp;</span> · 重做正确率 <span class="ln">&nbsp;</span> % · 选填专项 <span class="ln">&nbsp;</span> / 73</div>
+    <div class="s"><b>下周只改一处</b><div style="border-bottom:1px solid var(--ink2);height:16px"></div></div>
+  </div>
+
+  <div class="legend">颜色 = 科目：<span class="pill en">英语</span><span class="pill ma">数学</span><span class="pill ph">物理</span>。工作日约 105 分钟雷打不动；周六、周日为加强项。每周打印一张，贴在书桌前；完成后把数字填进《成绩追踪表.xlsx》的「周复盘」。</div>
+</section>
+</body>
+</html>

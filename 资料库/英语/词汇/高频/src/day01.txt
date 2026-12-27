@@ -1,0 +1,51 @@
+# Day 01 · 高频动词 Top 50
+make|v.|制造；做；使；使得|make a decision / make sb do sth / be made of|单音节词，整体记
+know|v.|知道；认识；了解|know about / be known as / as far as I know|单音节词，整体记
+think|v.|想；认为；思考|think about / think of / think highly of|单音节词，整体记
+take|v.|拿走；花费（时间）；乘坐；接受|take part in / take place / it takes sb time to do sth|单音节词，整体记
+come|v.|来；出现；成为|come true / come up with / come across|单音节词，整体记
+go|v.|去；进行；变得|go over / go through / go wrong|单音节词，整体记
+get|v.|得到；到达；变得|get along with / get over / get rid of|单音节词，整体记
+give|v.|给；提供；举行|give up / give away / give rise to|单音节词，整体记
+see|v.|看见；理解；会见|see off / see through / as you can see|单音节词，整体记
+look|v. / n.|看；显得；表情；外表|look forward to / look up to / take a look at|单音节词，整体记
+find|v.|找到；发现；认为|find out / find it adj. to do sth|单音节词，整体记
+use|v. 使用 n. 用途|make use of / be used to doing / used to do|us（用）+ e
+tell|v.|告诉；分辨；讲述|tell … apart / tell … from … / to tell the truth|单音节词，整体记
+ask|v.|问；请求；要求|ask for / ask sb to do sth|单音节词，整体记
+work|v. 工作；运转；起作用 n. 工作；作品|work out / work on / works of art|单音节词，整体记
+seem|v.|似乎；好像|seem to do / it seems that …|单音节词，整体记
+feel|v.|感觉；摸；认为|feel like doing / feel at home|单音节词，整体记
+try|v. 尝试；努力 n. 尝试|try out / try one's best / have a try|单音节词，整体记
+leave|v.|离开；留下；使处于（某状态）|leave for / leave out / leave sb alone|单音节词，整体记
+call|v. 打电话；称呼；呼唤 n. 电话|call off / call on / call for|单音节词，整体记
+help|v./n. 帮助；有用|help sb with sth / help out / can't help doing|单音节词，整体记
+talk|v./n. 谈话；讲话|talk over / talk sb into doing sth|单音节词，整体记
+turn|v. 转动；翻转；变成 n. 轮次；转折|turn out / turn up / in turn|单音节词，整体记
+start|v./n. 开始；出发|start with / start off / from the start|单音节词，整体记
+show|v. 显示；表明；出示 n. 演出；节目|show off / show up / on show|单音节词，整体记
+hear|v.|听见；听说|hear from / hear of / hear sb do sth|单音节词，整体记
+play|v. 玩；扮演；播放 n. 游戏；戏剧|play a role in / play with / play the piano|单音节词，整体记
+run|v. 跑；经营；运转 n. 一段（连续的时间）|run out of / run into / in the long run|单音节词，整体记
+move|v. 移动；感动 n. 一步|move on / be moved to tears / make a move|mov（动）+ e
+live|v. 居住；生活 adj. 现场直播的；活的|live on / live up to / a live show|liv（活）+ e
+believe|v.|相信；认为|believe in / believe it or not|be（使）+ lieve（信任）→ 交给对方信任
+bring|v.|带来；引起|bring up / bring about / bring out|单音节词，整体记
+happen|v.|发生；碰巧|happen to do sth / sth happens to sb|hap（运气）+ en（动词后缀）→ 碰巧降临
+write|v.|写；写作|write down / write to sb / write out|writ（写）+ e
+provide|v.|提供；供给|provide sb with sth / provide sth for sb|pro（向前）+ vid（看）+ e → 预先看到并备好
+sit|v.|坐；位于；参加（考试）|sit up / sit for an exam / sit in on a class|单音节词，整体记
+stand|v. 站立；忍受；位于 n. 台；摊|stand for / stand out / can't stand doing|单音节词，整体记
+lose|v.|失去；输；迷失|lose heart / lose weight / be lost in|los（失去）+ e
+pay|v. 支付；付出 n. 工资|pay for / pay off / pay attention to|单音节词，整体记
+meet|v.|遇见；满足；开会|meet with / meet the needs of / meet the standard|单音节词，整体记
+learn|v.|学习；得知|learn about / learn from / learn by heart|单音节词，整体记
+lead|v. 带领；导致 n. 领先；主角|lead to / lead a … life / take the lead|单音节词，整体记
+set|v. 放置；设置；调整 n. 一套；装置|set up / set off / set an example|单音节词，整体记
+win|v. 获胜；赢得 n. 胜利|win a prize / win sb over|单音节词，整体记
+teach|v.|教；教导|teach sb a lesson / teach sb to do sth|单音节词，整体记
+offer|v./n. 提供；提议|offer sb sth / offer to do sth|ob（向）+ fer（带）→ 带到面前
+remember|v.|记得；想起|remember to do / remember doing|re（回）+ member（记忆）→ 记忆回来
+consider|v.|考虑；认为；顾及|consider doing / take … into consideration|con（共同）+ sider（星）→ 观星以思考
+encourage|v.|鼓励；促进|encourage sb to do sth|en（使）+ courage（勇气）
+develop|v.|发展；开发；培养；冲洗（胶片）|develop a habit / develop an interest in|de（去除）+ velop（包裹）→ 展开

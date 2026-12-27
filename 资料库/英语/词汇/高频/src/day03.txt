@@ -1,0 +1,51 @@
+# Day 03 · 高频形容词 Top 50
+good|adj.|好的；擅长的；充分的|be good at / do good to / a good many|单音节词，整体记（比较级 better，最高级 best）
+new|adj.|新的；初来乍到的|be new to / brand new / New Year|单音节词，整体记
+first|adj. / adv.|第一的；首次；最初|at first / first of all / for the first time|单音节词，整体记
+last|adj. / adv.|最后的；上一个；终于|last but not least / at last / the last time|单音节词，整体记
+long|adj. / adv.|长的；长期的；长久地|as long as / in the long run / before long|单音节词，整体记
+great|adj.|伟大的；极好的；大量的|a great number of / a great deal of / It's great of you to …|单音节词，整体记
+little|adj.|小的；少的（含否定）|a little / little by little / little more than|单音节词，整体记（比较级 less，最高级 least）
+old|adj.|旧的；年老的；……岁的|the old（老年人）/ an old friend / ten years old|单音节词，整体记
+right|adj. / adv. / n.|正确的；右边的；右边；正好|all right / on the right / right now|单音节词，整体记
+big|adj.|大的；重要的；重大的|a big deal / big changes|单音节词，整体记
+high|adj. / adv.|高的；高级的；高价地|high school / in high spirits / think highly of|单音节词，整体记
+different|adj.|不同的；各种各样的|be different from / different kinds of|dif（分开）+ fer（带）+ ent → 带向不同方向的
+small|adj.|小的；少的；小规模的|small changes / a small number of / small-scale|单音节词，整体记
+large|adj.|大的；大量的；广泛的|a large number of / at large / by and large|单音节词，整体记
+next|adj.|下一个的；紧挨着的|next to / next time / the next day|单音节词，整体记
+early|adj. / adv.|早的；早期的；提早|early on / in the early 1990s / as early as|ear（早）+ ly
+young|adj.|年轻的；初期的|the young（年轻人）/ young people|单音节词，整体记
+important|adj.|重要的；有影响的|It is important to do … / play an important role in|im（进）+ port（搬运）+ ant → 把要紧东西带进来的
+few|adj. / pron.|很少的（含否定）；少数|a few / quite a few / few of them|单音节词，整体记
+public|adj. / n.|公共的；公开的；公众|in public / the public / public opinion|publ（人民）+ ic → 属于人民的
+bad|adj.|坏的；严重的；不舒服的|be bad for / go from bad to worse / not bad|单音节词，整体记（比较级 worse，最高级 worst）
+same|adj.|相同的；同一的|the same … as / all the same / at the same time|单音节词，整体记
+able|adj.|能够的；有能力的|be able to do / an able student|abil（能力）+ e，名词 ability
+own|adj. / v.|自己的；拥有|of one's own / on one's own / own a house|单音节词，整体记
+free|adj.|自由的；免费的；空闲的|for free / be free to do / free of charge|单音节词，整体记
+hard|adj. / adv.|困难的；硬的；努力地|work hard / be hard on / hardly（几乎不）|单音节词，整体记
+real|adj.|真实的；真正的；实际的|in real life / real name / for real|单音节词，整体记（副词 really）
+strong|adj.|强壮的；强烈的；坚固的|strong points / be strong in / a strong wind|单音节词，整体记
+difficult|adj.|困难的；难对付的|It is difficult for sb to do … / have difficulty (in) doing|dif（不）+ ficul（容易）→ 不容易的
+local|adj. / n.|当地的；局部的；本地人|local government / local time|loc（地方）+ al → 属于地方的
+human|adj. / n.|人的；人类的；人|human beings / human rights / human nature|hum（人）+ an（形容词后缀）
+possible|adj.|可能的；合理的|as … as possible / if possible / It is possible that …|poss（能够）+ ible（可……的）→ 可以做到的
+common|adj.|常见的；共同的；普通的|in common / a common mistake / common sense|com（共同）+ mon（义务）→ 共同承担的
+true|adj.|真实的；正确的；忠诚的|come true / be true of / true to one's word|单音节词，整体记
+full|adj.|满的；完全的；饱的|be full of / in full / make full use of|单音节词，整体记
+late|adj. / adv.|迟的；晚期的；已故的|be late for / sooner or later / the late president|单音节词，整体记
+major|adj. / n. / v.|主要的；重大的；专业；主修|major in / a major problem|maj（大）+ or → 较大的
+recent|adj.|近来的；最新的|in recent years / recent studies|re（加强）+ cent（新）→ 刚出现的
+simple|adj.|简单的；朴素的|simple ways / as simple as that|sim（单一）+ ple（折叠）→ 只有一层的
+clear|adj. / v.|清楚的；明显的；晴朗的；清除|make it clear that … / clear up / clear away|单音节词，整体记
+necessary|adj.|必要的；必然的|It is necessary for sb to do … / if necessary|ne（不）+ cess（让步）+ ary → 不能让步的
+proud|adj.|自豪的；骄傲的|be proud of / take pride in|单音节词，整体记（名词 pride）
+popular|adj.|受欢迎的；流行的；大众的|be popular with / popular culture|popul（人民）+ ar → 受人民喜欢的
+happy|adj.|高兴的；满意的；幸运的|be happy with / be happy to do|hap（运气）+ py → 有好运的
+afraid|adj.|害怕的；担心的；恐怕|be afraid of / I'm afraid (that) … / be afraid to do|a（使）+ fraid（惊吓）→ 被吓到的
+alone|adj. / adv.|单独的；独自；只有|leave sb alone / let alone / all alone|al（全部）+ one（一个）→ 独一个
+modern|adj.|现代的；新式的|modern technology / modern history|mod（样式）+ ern → 跟上最新样式的
+main|adj.|主要的；最重要的|the main reason / main course|单音节词，整体记
+rich|adj.|富的；丰富的；浓的|be rich in / the rich（富人）/ rich experience|单音节词，整体记
+famous|adj.|著名的；出名的|be famous for / be famous as|fame（名声）+ ous（多……的）→ 名声大的

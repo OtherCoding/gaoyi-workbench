@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>高一提分工作台</title>
+<meta name="description" content="高一三科提分工作台：今日任务打卡、三科进度、资料入口（物理公式手册、数学通关手册、英语词表）与工具（错题本、周计划、成绩追踪）。">
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#1f2933;--ink2:#52606d;--ink3:#9aa5b1;--line:#e4e8ee;--en:#c96a0c;--ma:#1d6fd8;--ph:#0e8f86;--ok:#1a9a4a;--r:14px;--sh:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 60px}
+header.top{padding:30px 0 18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.kicker{font-size:12px;letter-spacing:.14em;color:var(--ink3);font-weight:600}
+h1{margin:4px 0 6px;font-size:30px;line-height:1.2}
+.lead{color:var(--ink2);margin:0;max-width:62ch}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink2)}
+.badge b{color:var(--ink);font-size:16px}
+h2{font-size:17px;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--ink)}
+h2 .cnt{font-size:13px;color:var(--ink3);font-weight:500}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1.15fr .85fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+@media (min-width:640px) and (max-width:900px){.g3{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0 0 10px;color:var(--ink2)}
+/* 今日任务 */
+.today{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.today .date{font-weight:600}
+.bar{height:8px;border-radius:4px;background:#edf0f4;overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ma),var(--ph));transition:width .3s}
+.task{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0;padding-top:4px}
+.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--ok);flex:none;cursor:pointer}
+.task .t{flex:1;min-width:0}
+.task .t b{font-weight:600}
+.task .t small{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}
+.task.done .t b{text-decoration:line-through;color:var(--ink3)}
+.task .go{flex:none;font-size:13px;font-weight:600;color:var(--ma);padding:5px 10px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+.task.en .go{color:var(--en)}.task.ph .go{color:var(--ph)}
+.streak{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.streak b{color:var(--en)}
+/* 今日一讲 */
+.lesson{display:flex;gap:14px;align-items:center}
+.lesson .num{font-size:34px;font-weight:700;color:var(--ma);line-height:1;min-width:56px}
+.lesson .num small{display:block;font-size:11px;color:var(--ink3);font-weight:600;letter-spacing:.1em;margin-bottom:2px}
+.lesson .t{flex:1}
+.lesson .t b{display:block;font-size:16px}
+.lesson .t span{color:var(--ink3);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn.pri{background:var(--ma);border-color:var(--ma);color:#fff}
+.btn.pri.ph{background:var(--ph);border-color:var(--ph)}
+.btn.pri.en{background:var(--en);border-color:var(--en)}
+.steps{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+.steps li{padding-left:22px;position:relative}
+.steps li::before{content:attr(data-n);position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#e8eefc;color:var(--ma);font-size:11px;font-weight:700;display:grid;place-items:center;line-height:16px;margin-top:3px}
+/* 三科 */
+.subj{border-top:4px solid var(--line)}
+.subj.en{border-top-color:var(--en)}.subj.ma{border-top-color:var(--ma)}.subj.ph{border-top-color:var(--ph)}
+.subj .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.subj .goal{font-size:13px;color:var(--ink3)}
+.metric{display:flex;gap:14px;margin:8px 0 12px;flex-wrap:wrap}
+.metric div{background:#f7f8fa;border-radius:10px;padding:8px 12px;min-width:96px}
+.metric b{display:block;font-size:20px;line-height:1.2}
+.metric span{font-size:12px;color:var(--ink3)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.links a{font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:#f1f3f6;color:var(--ink2)}
+.links a.hot{background:#e8eefc;color:var(--ma)}
+.links a.hotp{background:#e3f4f3;color:var(--ph)}
+.links a.hote{background:#fbeee0;color:var(--en)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--sh);transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile b{display:block;font-size:15px}
+.tile span{display:block;color:var(--ink3);font-size:13px;margin-top:3px}
+.tile .links{margin-top:10px}
+.tile small{display:inline-block;margin-top:8px;font-size:12px;color:var(--ink3)}
+.rules{display:grid;gap:10px}
+.rule{display:flex;gap:12px;align-items:flex-start}
+.rule i{flex:none;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;font-size:13px}
+.rule b{display:block}
+.rule span{color:var(--ink2);font-size:14px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="kicker">高一 · 苏教版数学 · 译林版英语 · 人教版物理</div>
+    <h1>高一提分工作台</h1>
+    <p class="lead">阶段 1 · 期末冲刺：每天雷打不动约 105 分钟，先做题再看解答，错题当周重做。目标（期末）：英语 70 · 数学 90 · 物理 70。</p>
+  </div>
+  <div class="badge" id="countdown">距期末 <b>—</b> 天</div>
+</header>
+
+<div class="grid g2">
+  <section class="card">
+    <div class="today"><span class="date" id="today">今日任务</span><span class="bar"><i id="bar"></i></span><b id="score" style="font-size:14px">0/0</b></div>
+    <div id="tasks"></div>
+    <div class="streak"><span>连续全部完成：<b id="streak">0</b> 天</span><span id="tip">勾选会自动保存在本浏览器，每天零点重置</span></div>
+  </section>
+  <section class="card">
+    <h3 style="color:var(--ma)">数学 · 今日一讲</h3>
+    <div class="lesson"><div class="num"><small>第</small><span id="ln">—</span></div><div class="t"><b id="lt">加载中</b><span id="lm"></span></div></div>
+    <ol class="steps">
+      <li data-n="1">看一数的配套视频（暂停跟算，不要只看不动笔）</li>
+      <li data-n="2">回到手册：遮住答案回答公式下面的问题</li>
+      <li data-n="3">例题先自己做，再展开思路；卡住的点「加入错题本」</li>
+    </ol>
+    <div class="links" style="margin-top:12px"><a class="hot" id="lgo" href="#">打开今日这一讲 →</a><a class="hot" id="lhome" href="#">手册总览</a></div>
+  </section>
+</div>
+
+<h2>三科进度 <span class="cnt" id="updated"></span></h2>
+<div class="grid g3" id="subjects"></div>
+
+<h2>资料入口 <span class="cnt">能直接打开用的</span></h2>
+<div class="tiles" id="tiles"></div>
+
+<h2>怎么用才提分 <span class="cnt">四条规则</span></h2>
+<div class="card"><div class="rules">
+  <div class="rule"><i>1</i><div><b>每天固定动作先做完，再做作业之外的事</b><span>早读 20 分钟词 · 精听 15 分钟 · 数学 4 题限时 30 分钟 · 物理 1 个模型 3 题 30 分钟 · 睡前 10 分钟。完成的唯一标准是打勾，不是「看过了」。</span></div></div>
+  <div class="rule"><i>2</i><div><b>先做题，再看解答</b><span>手册里的例题先遮住答案自己写；公式下面的问题先出声答。答不上来就回看视频对应的那一段，不要从头再看一遍。</span></div></div>
+  <div class="rule"><i>3</i><div><b>错题当天进本，周日重做</b><span>做错或卡住的题当天记进错题本（手册里点「加入错题本」），周日不看答案全部重做，做对了再移除。</span></div></div>
+  <div class="rule"><i>4</i><div><b>家长只盯三样</b><span>今天的任务有没有打勾 · 错题本今天有没有新增 · 周日的 30 分钟复盘有没有做。三样都在，进度自然到。</span></div></div>
+</div></div>
+
+<footer><span id="gen">进度数据由定时任务自动更新</span><span>英语 <span style="color:var(--en)">55→90</span> · 数学 <span style="color:var(--ma)">75→110</span> · 物理 <span style="color:var(--ph)">→90</span>（学期末目标）</span></footer>
+</div>
+
+<script>
+/*PLAN-START*/
+const PLAN = [{"n":20,"title":"7.1 任意角与弧度制","dur":1197,"ready":true},{"n":21,"title":"7.2 三角函数的概念","dur":2658,"ready":true},{"n":22,"title":"7.2 诱导公式","dur":2074,"ready":true},{"n":23,"title":"7.3 三角函数的图象与性质","dur":3218,"ready":true},{"n":24,"title":"7.4 y = Asin(ωx + φ) 的图象","dur":902,"ready":true},{"n":25,"title":"7.4 拓展：整体代换","dur":1761,"ready":true},{"n":11,"title":"4.1 指数","dur":972,"ready":false},{"n":12,"title":"4.2–4.3 对数","dur":2506,"ready":false},{"n":13,"title":"5.1 函数的概念和图象","dur":1473,"ready":false},{"n":14,"title":"5.1 拓展：函数的表示与值域","dur":1426,"ready":false},{"n":15,"title":"5.2 函数的单调性","dur":2632,"ready":false},{"n":16,"title":"5.3 函数的奇偶性","dur":2301,"ready":false},{"n":17,"title":"6.1 幂函数","dur":1175,"ready":false},{"n":18,"title":"6.2 指数函数","dur":1285,"ready":false},{"n":19,"title":"6.3 对数函数","dur":1330,"ready":false},{"n":3,"title":"1.1 集合的概念与表示","dur":1509,"ready":false},{"n":4,"title":"1.2 子集、全集、补集","dur":2390,"ready":false},{"n":5,"title":"1.3 交集、并集","dur":1409,"ready":false},{"n":6,"title":"2.1–2.3 常用逻辑用语","dur":2728,"ready":false},{"n":7,"title":"3.1 不等式的基本性质","dur":1450,"ready":false},{"n":8,"title":"3.2 基本不等式","dur":2260,"ready":false},{"n":10,"title":"3.3 一元二次方程与一元二次不等式","dur":1604,"ready":false},{"n":26,"title":"8.1–8.2 零点与二分法","dur":1915,"ready":false},{"n":1,"title":"初高衔接①：等式变形与因式分解","dur":2082,"ready":false},{"n":2,"title":"初高衔接②：解不等式","dur":1753,"ready":false},{"n":9,"title":"3.2 拓展：基本不等式的进阶题型","dur":3139,"ready":false},{"n":27,"title":"8.3 函数模型及其应用","dur":0,"ready":false},{"n":28,"title":"期末串讲","dur":3108,"ready":false}];
+const MA_HREF = "资料库/数学/必修一通关手册/必修一通关手册.html";
+/*PLAN-END*/
+/*PROGRESS-START*/
+const PROGRESS = {"generated":"12-27 13:01","subjects":[{"k":"en","name":"英语","goal":"期末 70 · 学期末 90","status":"高考高频词已整理 10 天（500 词，目标 30 天）。从 Day 1 开始按顺序背，Anki 复习每天清零；精听与阅读按执行手册的步骤做。","metrics":[["500","已整理词"],["10/30","词表天数"]],"links":[["词表","资料库/英语/词汇/高频/高考高频词1500-词表.md"],["执行手册","01-英语执行手册.html"]]},{"k":"ma","name":"数学","goal":"期末 90 · 学期末 110","status":"必修一通关手册（苏教版 × 一数）：6/28 讲讲义就绪，24 条公式、94 个提问。未就绪的讲先看视频和加餐，例题出来再回来做。","metrics":[["6/28","讲义就绪"],["94","个提问"]],"links":[["通关手册","资料库/数学/必修一通关手册/必修一通关手册.html"],["预习手册（必修二）","资料库/数学/必修二通关手册/必修二通关手册.html"],["执行手册","02-数学执行手册.html"]]},{"k":"ph","name":"物理","goal":"期末 70 · 学期末 90","status":"必修二公式手册：13/62 讲完成，50 条公式、178 个提问。每天 1 个模型 3 题 + 当章公式默写；用「随机一问」自测。","metrics":[["13/62","讲已完成"],["50","条公式"]],"links":[["公式手册","资料库/物理/必修二公式手册/必修二公式手册.html"],["执行手册","03-物理执行手册.html"]]}]};
+/*PROGRESS-END*/
+
+const $ = (s) => document.querySelector(s);
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } } };
+const K = { days: 'wb.days' };
+const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+/* ---------- 今日任务 ---------- */
+const WD = [
+  { s: 'en', t: '30 个新词 + Anki 复习清零，出声读', m: '早读 · 20 分钟', href: '资料库/英语/词汇/高频/高考高频词1500-词表.md', go: '词表' },
+  { s: 'en', t: '精听 1 篇：盲听 → 对原文 → 跟读', m: '午间 / 晚 · 15 分钟', href: '01-英语执行手册.html', go: '精听步骤' },
+  { s: 'ma', t: '3 基础 + 1 中档（限时 25 分钟）→ 对答案 → 错题本', m: '晚 · 30 分钟', href: '资料库/数学/必修一通关手册/必修一通关手册.html', go: '数学手册' },
+  { s: 'ph', t: '1 个模型 3 题 + 当章公式默写', m: '晚 · 30 分钟', href: '资料库/物理/必修二公式手册/必修二公式手册.html', go: '物理手册' },
+  { s: 'en', t: '1 篇阅读 / 1 节语法（隔天轮换）', m: '睡前 · 10 分钟', href: '01-英语执行手册.html', go: '读什么' },
+];
+const WE = [
+  { s: 'en', t: '语法 1 小时 + 写作 1 小时 + 本周词复习', m: '周末 · 2.5 小时', href: '01-英语执行手册.html', go: '语法与写作' },
+  { s: 'ma', t: '章节回炉 + 限时训练一套', m: '周末 · 2 小时', href: '资料库/数学/必修一通关手册/必修一通关手册.html', go: '数学手册' },
+  { s: 'ph', t: '模型专题 + 实验', m: '周末 · 2 小时', href: '资料库/物理/必修二公式手册/必修二公式手册.html', go: '物理手册' },
+  { s: 'ma', t: '错题重做（不看答案）+ 下周计划', m: '周日 · 30 分钟', href: '资料库/管理/错题本模板.html', go: '错题本', sun: true },
+];
+function renderTasks() {
+  const now = new Date();
+  const key = ymd(now);
+  const day = now.getDay();
+  const list = day === 0 || day === 6 ? WE.filter((x) => !x.sun || day === 0) : WD;
+  const days = store.get(K.days, {});
+  const done = new Set(days[key] || []);
+  $('#today').textContent = (day === 0 ? '周日' : day === 6 ? '周六' : '工作日') + ' · ' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
+  $('#tasks').innerHTML = list.map((x, i) => `<label class="task ${x.s}${done.has(i) ? ' done' : ''}"><input type="checkbox" data-i="${i}" ${done.has(i) ? 'checked' : ''}><span class="t"><b>${x.t}</b><small>${x.m}</small></span><a class="go" href="${x.href}">${x.go} →</a></label>`).join('');
+  $('#score').textContent = done.size + '/' + list.length;
+  $('#bar').style.width = Math.round(done.size / list.length * 100) + '%';
+  let streak = 0;
+  const todayFull = done.size >= list.length;
+  for (let back = todayFull ? 0 : 1; back < 400; back++) {          // 今天没做完不算断，从昨天往前数
+    const d = new Date(now); d.setDate(d.getDate() - back);
+    const dd = days[ymd(d)];
+    if (dd && dd.length >= taskCount(d)) streak++; else break;
+  }
+  $('#streak').textContent = streak;
+  $('#tasks').querySelectorAll('input').forEach((el) => el.addEventListener('change', () => {
+    const cur = new Set(store.get(K.days, {})[key] || []);
+    el.checked ? cur.add(+el.dataset.i) : cur.delete(+el.dataset.i);
+    days[key] = [...cur]; store.set(K.days, days); renderTasks();
+  }));
+}
+function taskCount(d) { const w = d.getDay(); return (w === 0) ? WE.length : (w === 6 ? WE.length - 1 : WD.length); }
+/* ---------- 今日一讲 ---------- */
+function renderLesson() {
+  if (!PLAN.length) return;
+  const start = new Date(2026, 11, 27);
+  const idx = Math.max(0, Math.floor((Date.now() - start) / 864e5)) % PLAN.length;
+  const p = PLAN[idx];
+  $('#ln').textContent = p.n; $('#lt').textContent = p.title;
+  $('#lm').textContent = (p.dur ? '配套视频 ' + Math.round(p.dur / 60) + ' 分钟 · ' : '') + (p.ready ? '讲义已就绪' : '讲义整理中，先看视频和加餐');
+  $('#lgo').href = (MA_HREF || '#') + '#L' + p.n; $('#lhome').href = MA_HREF || '#';
+}
+
+/* ---------- 三科进度与资料 ---------- */
+function renderSubjects() {
+  $('#updated').textContent = PROGRESS.generated ? '更新于 ' + PROGRESS.generated : '';
+  $('#gen').textContent = PROGRESS.generated ? '进度数据由定时任务自动更新 · 最近一次 ' + PROGRESS.generated : '进度数据由定时任务自动更新';
+  $('#subjects').innerHTML = PROGRESS.subjects.map((s) => `<div class="card subj ${s.k}"><div class="head"><h3>${s.name}</h3><span class="goal">${s.goal}</span></div><p>${s.status}</p><div class="metric">${(s.metrics || []).map((m) => `<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div><div class="links">${(s.links || []).map((l, i) => `<a class="${i === 0 ? 'hot' : ''}" href="${l[1]}">${l[0]}</a>`).join('')}</div></div>`).join('');
+}
+function renderTiles() {
+  const T = [
+    ['物理 · 必修二公式手册', '公式按物理量着色 · 每条公式配提问 · 可搜索可打印', ['打开手册', '资料库/物理/必修二公式手册/必修二公式手册.html']],
+    ['数学 · 必修一通关手册', '苏教版必修一 × 一数 28 讲 · 视频 + 讲义 + 错题本', ['打开手册', '资料库/数学/必修一通关手册/必修一通关手册.html']],
+    ['数学 · 必修二通关手册（预习）', '平面向量、复数、概率统计，高一下开学前用', ['打开手册', '资料库/数学/必修二通关手册/必修二通关手册.html']],
+    ['英语 · 高考高频词 1500', '每天 30–50 个 · 表格版', ['打开词表', '资料库/英语/词汇/高频/高考高频词1500-词表.md'], ['Anki 导入文件', '资料库/英语/词汇/高频/高考高频词1500.tsv']],
+    ['错题本模板', '做错或卡住的题当天记 · 周日重做', ['打开', '资料库/管理/错题本模板.html'], ['打印版 PDF', '资料库/管理/错题本模板.pdf']],
+    ['周计划表', '每周日填下周的章节与题量', ['打开', '资料库/管理/周计划表.html'], ['打印版 PDF', '资料库/管理/周计划表.pdf']],
+    ['成绩追踪表', '每次月考 / 期末记三科分数与失分点，自动出趋势图', ['下载 xlsx', '资料库/管理/成绩追踪表.xlsx']],
+    ['总说明 README', '目标、路线图、每日固定动作、文件索引', ['阅读', 'README.html']],
+    ['01 英语执行手册', '词汇 / 听力 / 阅读 / 写作四场战役', ['阅读', '01-英语执行手册.html']],
+    ['02 数学执行手册', '苏教版必修一各章的打法与周节奏', ['阅读', '02-数学执行手册.html']],
+    ['03 物理执行手册', '必修二模型清单与实验', ['阅读', '03-物理执行手册.html']],
+    ['04 资源库', '自制资料进度与外部资源', ['阅读', '04-资源库.html']],
+  ];
+  $('#tiles').innerHTML = T.map((t) => `<div class="tile"><b>${t[0]}</b><span>${t[1]}</span><div class="links">${t.slice(2).map((l, i) => `<a class="${i === 0 ? 'hot' : ''}" href="${l[1]}">${l[0]} →</a>`).join('')}</div></div>`).join('');
+}
+function renderCountdown() {
+  const end = new Date(2027, 0, 25);
+  const n = Math.ceil((end - Date.now()) / 864e5);
+  $('#countdown').innerHTML = n > 0 ? `距期末约 <b>${n}</b> 天` : '期末冲刺中';
+}
+renderTasks(); renderLesson(); renderSubjects(); renderTiles(); renderCountdown();
+</script>
+</body>
+</html>
