@@ -16,6 +16,7 @@ afraid
 after all
 again
 air
+alcohol
 almost
 alone
 also
@@ -23,6 +24,7 @@ although
 always
 ancestor
 angry
+anxious
 apply
 architecture
 area
@@ -39,6 +41,7 @@ attractive
 avoid
 bad
 balance
+balanced
 bank
 battery
 beautiful
@@ -124,6 +127,7 @@ creature
 cuisine
 cultural
 culture
+cure
 curious
 custom
 dangerous
@@ -132,6 +136,7 @@ day
 decide
 decision
 deep
+depression
 descendant
 describe
 desert
@@ -140,6 +145,7 @@ despite
 develop
 development
 device
+diet
 difference
 different
 difficult
@@ -149,6 +155,7 @@ disappear
 disaster
 discover
 discovery
+disease
 dishonest
 diverse
 diversity
@@ -157,7 +164,9 @@ donate
 donation
 door
 download
+drink
 drought
+drug
 during
 duty
 early
@@ -173,6 +182,7 @@ electrical
 electronic
 elite
 emission
+emotion
 encourage
 encouragement
 end
@@ -193,6 +203,7 @@ eventually
 exactly
 excellent
 excited
+exercise
 expect
 experiment
 explain
@@ -208,6 +219,7 @@ faith
 family
 famous
 fashion
+fat
 father
 feel
 festival
@@ -218,6 +230,8 @@ find
 find out
 finish
 first
+fit
+fitness
 flood
 floor
 folk
@@ -231,6 +245,7 @@ free
 friend
 friendly
 from
+fruit
 fuel
 full
 function
@@ -267,6 +282,8 @@ great
 greenhouse
 group
 grow
+gym
+habit
 hand
 happen
 happily
@@ -277,6 +294,7 @@ hardware
 harmful
 head
 health
+healthy
 hear
 heavy
 help
@@ -298,6 +316,7 @@ human
 idea
 identity
 if
+illness
 imagination
 immediately
 immigrant
@@ -319,6 +338,7 @@ independent
 informal
 information
 inherit
+injury
 insect
 instead
 intelligent
@@ -330,6 +350,7 @@ inventor
 invitation
 it
 junior
+junk
 just
 keep
 kind
@@ -347,6 +368,7 @@ let
 level
 library
 life
+lifestyle
 light
 like
 line
@@ -379,9 +401,12 @@ man
 marriage
 mean
 meanwhile
+medical
+medicine
 meet
 member
 membership
+mental
 migrant
 migration
 mind
@@ -390,6 +415,7 @@ modern
 moment
 money
 monument
+mood
 moral
 moreover
 mother
@@ -418,6 +444,9 @@ noble
 north
 now
 number
+nutrient
+nutrition
+obesity
 obviously
 ocean
 offer
@@ -435,7 +464,9 @@ operate
 organization
 otherwise
 over
+overweight
 own
+pain
 parent
 park
 part
@@ -468,12 +499,15 @@ poverty
 practical
 pray
 prepare
+pressure
+prevent
 probably
 problem
 produce
 program
 progress
 protect
+protein
 proud
 provide
 public
@@ -504,6 +538,7 @@ regional
 relation
 relationship
 relative
+relax
 religion
 religious
 remember
@@ -513,6 +548,7 @@ research
 reserve
 resource
 responsible
+rest
 result
 reuse
 rich
@@ -528,6 +564,7 @@ run
 rural
 sacred
 safe
+salt
 same
 satellite
 say
@@ -550,15 +587,19 @@ settlement
 share
 short
 show
+sick
 side
 signal
 simple
 simply
 since
 sit
+sleep
 slowly
 small
 smart
+smoke
+snack
 so
 social
 society
@@ -569,6 +610,7 @@ soul
 species
 spend
 spirit
+sport
 stand
 start
 state
@@ -580,11 +622,13 @@ stop
 storm
 story
 street
+stress
 strict
 strong
 student
 successful
 suddenly
+sugar
 suggestion
 sun
 support
@@ -624,9 +668,11 @@ though
 through
 thus
 time
+tired
 too
 tradition
 traditional
+treat
 tree
 tribe
 true
@@ -654,9 +700,11 @@ valuable
 value
 variety
 various
+vegetable
 very
 virtue
 visit
+vitamin
 voice
 walk
 wall
@@ -670,6 +718,7 @@ wealthy
 weather
 wedding
 week
+weight
 welfare
 what
 what's more
@@ -692,6 +741,7 @@ wonderful
 word
 work
 work out
+workout
 world
 worried
 worship
