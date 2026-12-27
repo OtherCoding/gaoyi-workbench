@@ -151,8 +151,54 @@
   function methodHTML(x, i, n) {
     return `<div class="method" id="m-${i + 1}"><h3>${esc(x.name)}${x.src ? `<span class="src">${esc(x.src)}</span>` : ''}</h3>${x.when ? `<div class="when">${md(x.when)}</div>` : ''}${x.steps && x.steps.length ? `<ol>${x.steps.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.note ? `<div class="note">${md(x.note)}</div>` : ''}${tsHTML(x.ts, n)}</div>`;
   }
+  /* ---------- 例题答案重排：先在源串上拆行，再逐段走原来的 md() 编译 ----------
+     「答案」标签独立成行；正文优先按 (1)(2)／（1）（2） 标记拆行（标记保留），
+     没有标记就按全角分号「；」拆行，拆不出 ≥ 2 行保持一段；
+     拆出多行且原文没有 (N) 标记时加 ①②③ 小序号；
+     行内再按全角逗号切成不可分割小块（inline-block），换行只发生在块与块之间，
+     公式链不会被从中间截断；扫描时跳过 $…$，公式内部的分隔符一律不算。 */
+  function answerHTML(src) {
+    if (!src) return '';
+    const s = String(src);
+    /* 记录每个字符是否处在 $…$ 行内公式里（$ 数量由构建校验保证成对） */
+    const inside = new Array(s.length).fill(false);
+    let math = false;
+    for (let i = 0; i < s.length; i++) { if (s[i] === '$') math = !math; inside[i] = math; }
+    /* 在单个片段里按分隔符切分，同样不切进 $…$ */
+    const splitTop = (t, ch) => {
+      const parts = [];
+      let buf = '';
+      let m = false;
+      for (const c of t) { if (c === '$') m = !m; if (c === ch && !m) { parts.push(buf + c); buf = ''; } else buf += c; }
+      parts.push(buf);
+      return parts;
+    };
+    const balanced = (t) => ((t.match(/\$/g) || []).length % 2) === 0;
+    const tidy = (t) => { t = t.trim(); return /；$/.test(t) && balanced(t) ? t.slice(0, -1).trimEnd() : t; };
+    /* 1) 子问题标记：(1)(2)…／（1）（2）…，只认公式外的 */
+    const marks = [];
+    for (const m of s.matchAll(/[（(]\d{1,2}[)）]/g)) if (!inside[m.index]) marks.push(m.index);
+    let lines;
+    if (marks.length >= 2) {
+      lines = [];
+      let prev = 0;
+      for (const end of [...marks, s.length]) { const piece = tidy(s.slice(prev, end)); if (piece) lines.push(piece); prev = end; }
+    } else {
+      lines = [];
+      for (const raw of splitTop(s, '；')) { const piece = tidy(raw); if (piece) lines.push(piece); }
+    }
+    /* 2) 序号：拆出多行、原文没有 (N) 标记、且首行不是自带 ①②③ 时才加 */
+    const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+    const numbered = lines.length >= 2 && marks.length < 2 && !/^[①-⑳]/.test(lines[0]);
+    const body = lines.map((line, li) => {
+      const parts = splitTop(line, '，').filter((p) => p.trim().length);
+      const inner = parts.length >= 2 ? parts.map((p) => `<span class="achunk">${md(p)}</span>`).join(' ') : md(line);
+      return `<p class="aline">${numbered ? `<span class="anum">${CIRCLED[li] || li + 1}</span>` : ''}${inner}</p>`;
+    }).join('');
+    return `<span class="flb">答案</span><div class="alines">${body}</div>`;
+  }
   function exampleHTML(x, i, n) {
-    return `<details class="ex" id="ex-${i + 1}"><summary><span>例 ${i + 1}</span><span class="cv">▶</span></summary>${x.q ? `<div class="q">${md(x.q)}</div>` : ''}${x.keys && x.keys.length ? `<ol class="keys">${x.keys.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.ans ? `<div class="fa"><b>答案</b>${md(x.ans)}</div>` : ''}${tsHTML(x.ts, n)}</details>`;
+    return `<details class="ex" id="ex-${i + 1}"><summary><span>例 ${i + 1}</span><span class="cv">▶</span></summary>${x.q ? `<div class="q">${md(x.q)}</div>` : ''}${x.keys && x.keys.length ? `<ol class="keys">${x.keys.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.ans ? `<div class="fa">${answerHTML(x.ans)}</div>` : ''}${tsHTML(x.ts, n)}</details>`;
   }
 
   /* ---------- 课程页 ---------- */

@@ -343,8 +343,17 @@ body.nav-closed #menu { left: 14px; }
 .ex .q { padding: 0 16px 8px 38px; color: var(--ink); font-size: 15px; }
 .ex .keys { padding: 0 16px 8px 38px; color: var(--ink-2); font-size: 14.5px; }
 .ex .keys li { margin: 3px 0; }
-.ex .fa { margin: 0 16px 12px 38px; padding: 7px 12px; background: color-mix(in srgb, var(--ok) 10%, transparent); color: var(--ink); border-radius: 8px; font-size: 14.5px; }
+.ex .fa { margin: 0 16px 12px 38px; padding: 7px 12px; background: color-mix(in srgb, var(--ok) 10%, transparent); color: var(--ink); border-radius: 8px; font-size: 14.5px; border-left: 3px solid var(--ok); }
 .ex .fa b { color: var(--ok); }
+/* 答案区：标签独立成行，正文按子问题分条；行内小块不可分割，换行只发生在块间 */
+.ex .fa .flb { display: block; color: var(--ok); font-weight: 600; font-size: 12.5px; letter-spacing: 0.08em; margin-bottom: 4px; }
+.ex .fa .alines { line-height: 1.6; }
+.ex .fa .aline { margin: 0; }
+.ex .fa .aline + .aline { margin-top: 8px; }
+.aline:has(> .anum) { padding-left: 1.55em; text-indent: -1.55em; }
+.aline > * { text-indent: 0; }
+.ex .fa .anum { display: inline-block; width: 1.55em; text-indent: 0; color: var(--ink-3); }
+.ex .fa .achunk { display: inline-block; max-width: 100%; vertical-align: top; text-indent: 0; }
 
 /* 易错点 / 时间点 */
 .pits { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 20px 10px; margin: 12px 0; box-shadow: var(--shadow); }

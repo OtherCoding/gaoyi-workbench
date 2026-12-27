@@ -154,6 +154,21 @@ g.markmap-node.markmap-left .markmap-foreign > div {
   gap: 8px;
   margin-right: 4px;
 }
+/* 返回工作台：样式与顶栏按钮一致，放最左侧 */
+#mm-bar #mm-home {
+  font-size: 13px;
+  padding: 3px 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #374151;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#mm-bar #mm-home:hover {
+  border-color: #1d6fd8;
+  color: #1d6fd8;
+}
 #mm-bar .brand b {
   font-size: 17px;
 }
@@ -274,6 +289,11 @@ g.markmap-hit .markmap-foreign > div > div {
   background: #3b82f6;
   border-color: #3b82f6;
   color: #ffffff;
+}
+.markmap-dark #mm-bar #mm-home {
+  background: #27272a;
+  border-color: #52525b;
+  color: #e4e4e7;
 }
 
 </style>
@@ -2290,6 +2310,7 @@ g.markmap-hit .markmap-foreign > div > div {
   const bar = document.createElement('header');
   bar.id = 'mm-bar';
   bar.innerHTML = [
+    '<a id="mm-home" href="../../../index.html" aria-label="返回工作台">← 工作台</a>',
     '<div class="brand"><b>必修二 · 数学 × 物理</b><span>知识导图 · 苏教版数学必修第二册 × 物理必修第二册 · ' + chapters + ' 章 ' + total + ' 个节点</span></div>',
     '<div class="group"><span class="label">展开到</span>',
     '<span id="mm-levels">',

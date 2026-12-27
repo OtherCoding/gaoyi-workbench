@@ -18,7 +18,16 @@ PANDOC="$(command -v pandoc || echo /Users/format/.zcode/preinstalled-tools/prod
 for f in README 01-英语执行手册 02-数学执行手册 03-物理执行手册 04-资源库; do
   if [ -f "$f.md" ]; then
     title="${f#*-}"; [ "$f" = "README" ] && title="总说明"
-    "$PANDOC" -f gfm -t html5 -s --metadata title="$title" --metadata lang=zh-CN -c doc.css -o "$f.html" "$f.md" 2>.cache/pandoc.log
+    # 三份执行手册在左上角固定一个「返回工作台」小链接（样式与链接体分开注入，
+    # 样式走 <head>，链接走 <body> 开头；href 相对本仓库根，指向 index.html）
+    extra=()
+    case "$f" in
+      01-*|02-*|03-*)
+        extra=(--include-in-header tools/back-home-style.html --include-before-body tools/back-home-link.html)
+        ;;
+    esac
+    "$PANDOC" -f gfm -t html5 -s --metadata title="$title" --metadata lang=zh-CN -c doc.css \
+      "${extra[@]+"${extra[@]}"}" -o "$f.html" "$f.md" 2>.cache/pandoc.log
   fi
 done
 

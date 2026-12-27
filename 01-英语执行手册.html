@@ -23,8 +23,38 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="doc.css" />
+  <style>
+  /* pandoc 执行手册页左上角固定「返回工作台」链接（由 publish.sh 经 --include-in-header 注入） */
+  .back-home {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 99;
+    font: 13px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    padding: 4px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #374151;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  .back-home:hover {
+    border-color: #1d6fd8;
+    color: #1d6fd8;
+  }
+  @media (prefers-color-scheme: dark) {
+    .back-home {
+      background: #27272a;
+      border-color: #52525b;
+      color: #e4e4e7;
+    }
+  }
+  </style>
 </head>
 <body>
+<a class="back-home" href="index.html" aria-label="返回工作台">← 工作台</a>
 <header id="title-block-header">
 <h1 class="title">英语执行手册</h1>
 </header>

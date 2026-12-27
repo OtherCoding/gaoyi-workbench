@@ -75,6 +75,7 @@
   const bar = document.createElement('header');
   bar.id = 'mm-bar';
   bar.innerHTML = [
+    '<a id="mm-home" href="../../../index.html" aria-label="返回工作台">← 工作台</a>',
     '<div class="brand"><b>必修二 · 数学 × 物理</b><span>知识导图 · 苏教版数学必修第二册 × 物理必修第二册 · ' + chapters + ' 章 ' + total + ' 个节点</span></div>',
     '<div class="group"><span class="label">展开到</span>',
     '<span id="mm-levels">',

@@ -343,8 +343,17 @@ body.nav-closed #menu { left: 14px; }
 .ex .q { padding: 0 16px 8px 38px; color: var(--ink); font-size: 15px; }
 .ex .keys { padding: 0 16px 8px 38px; color: var(--ink-2); font-size: 14.5px; }
 .ex .keys li { margin: 3px 0; }
-.ex .fa { margin: 0 16px 12px 38px; padding: 7px 12px; background: color-mix(in srgb, var(--ok) 10%, transparent); color: var(--ink); border-radius: 8px; font-size: 14.5px; }
+.ex .fa { margin: 0 16px 12px 38px; padding: 7px 12px; background: color-mix(in srgb, var(--ok) 10%, transparent); color: var(--ink); border-radius: 8px; font-size: 14.5px; border-left: 3px solid var(--ok); }
 .ex .fa b { color: var(--ok); }
+/* 答案区：标签独立成行，正文按子问题分条；行内小块不可分割，换行只发生在块间 */
+.ex .fa .flb { display: block; color: var(--ok); font-weight: 600; font-size: 12.5px; letter-spacing: 0.08em; margin-bottom: 4px; }
+.ex .fa .alines { line-height: 1.6; }
+.ex .fa .aline { margin: 0; }
+.ex .fa .aline + .aline { margin-top: 8px; }
+.aline:has(> .anum) { padding-left: 1.55em; text-indent: -1.55em; }
+.aline > * { text-indent: 0; }
+.ex .fa .anum { display: inline-block; width: 1.55em; text-indent: 0; color: var(--ink-3); }
+.ex .fa .achunk { display: inline-block; max-width: 100%; vertical-align: top; text-indent: 0; }
 .ex .exf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 16px 12px 38px; }
 .ex .exf .hint { font-size: 12.5px; color: var(--ink-3); }
 .wr.on { color: #c2185b; border-color: #c2185b; }
@@ -479,6 +488,7 @@ body.nav-closed #menu { left: 14px; }
 <button class="tbtn" id="menu" aria-label="显示或收起左侧目录" aria-expanded="true" title="显示或收起左侧目录（快捷键 M）">☰ <span class="mt">目录</span></button>
 <div id="layout">
   <div id="topbar"><div class="inner">
+    <a class="tbtn" href="../../../index.html" aria-label="返回工作台">← 工作台</a>
     <span id="where"></span>
     <button class="tbtn" data-act="expand" title="展开或收起本课所有问题的答案">展开全部答案</button>
     <button class="tbtn" data-act="rand" id="rand" title="快捷键 R">🎲 随机一问</button>
@@ -984,8 +994,54 @@ window.COURSE = {"author":"北大学长跳跳","course":"高中物理必修2系�
   function methodHTML(x, i, n) {
     return `<div class="method" id="m-${i + 1}"><h3>${esc(x.name)}${x.src ? `<span class="src">${esc(x.src)}</span>` : ''}</h3>${x.when ? `<div class="when">${md(x.when)}</div>` : ''}${x.steps && x.steps.length ? `<ol>${x.steps.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.note ? `<div class="note">${md(x.note)}</div>` : ''}${tsHTML(x.ts, n)}</div>`;
   }
+  /* ---------- 例题答案重排：先在源串上拆行，再逐段走原来的 md() 编译 ----------
+     「答案」标签独立成行；正文优先按 (1)(2)／（1）（2） 标记拆行（标记保留），
+     没有标记就按全角分号「；」拆行，拆不出 ≥ 2 行保持一段；
+     拆出多行且原文没有 (N) 标记时加 ①②③ 小序号；
+     行内再按全角逗号切成不可分割小块（inline-block），换行只发生在块与块之间，
+     公式链不会被从中间截断；扫描时跳过 $…$，公式内部的分隔符一律不算。 */
+  function answerHTML(src) {
+    if (!src) return '';
+    const s = String(src);
+    /* 记录每个字符是否处在 $…$ 行内公式里（$ 数量由构建校验保证成对） */
+    const inside = new Array(s.length).fill(false);
+    let math = false;
+    for (let i = 0; i < s.length; i++) { if (s[i] === '$') math = !math; inside[i] = math; }
+    /* 在单个片段里按分隔符切分，同样不切进 $…$ */
+    const splitTop = (t, ch) => {
+      const parts = [];
+      let buf = '';
+      let m = false;
+      for (const c of t) { if (c === '$') m = !m; if (c === ch && !m) { parts.push(buf + c); buf = ''; } else buf += c; }
+      parts.push(buf);
+      return parts;
+    };
+    const balanced = (t) => ((t.match(/\$/g) || []).length % 2) === 0;
+    const tidy = (t) => { t = t.trim(); return /；$/.test(t) && balanced(t) ? t.slice(0, -1).trimEnd() : t; };
+    /* 1) 子问题标记：(1)(2)…／（1）（2）…，只认公式外的 */
+    const marks = [];
+    for (const m of s.matchAll(/[（(]\d{1,2}[)）]/g)) if (!inside[m.index]) marks.push(m.index);
+    let lines;
+    if (marks.length >= 2) {
+      lines = [];
+      let prev = 0;
+      for (const end of [...marks, s.length]) { const piece = tidy(s.slice(prev, end)); if (piece) lines.push(piece); prev = end; }
+    } else {
+      lines = [];
+      for (const raw of splitTop(s, '；')) { const piece = tidy(raw); if (piece) lines.push(piece); }
+    }
+    /* 2) 序号：拆出多行、原文没有 (N) 标记、且首行不是自带 ①②③ 时才加 */
+    const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+    const numbered = lines.length >= 2 && marks.length < 2 && !/^[①-⑳]/.test(lines[0]);
+    const body = lines.map((line, li) => {
+      const parts = splitTop(line, '，').filter((p) => p.trim().length);
+      const inner = parts.length >= 2 ? parts.map((p) => `<span class="achunk">${md(p)}</span>`).join(' ') : md(line);
+      return `<p class="aline">${numbered ? `<span class="anum">${CIRCLED[li] || li + 1}</span>` : ''}${inner}</p>`;
+    }).join('');
+    return `<span class="flb">答案</span><div class="alines">${body}</div>`;
+  }
   function exampleHTML(x, i, n) {
-    return `<details class="ex" id="ex-${i + 1}"><summary><span>例 ${i + 1}</span><span class="cv">▶</span></summary>${x.q ? `<div class="q">${md(x.q)}</div>` : ''}${x.keys && x.keys.length ? `<ol class="keys">${x.keys.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.ans ? `<div class="fa"><b>答案</b>${md(x.ans)}</div>` : ''}${tsHTML(x.ts, n)}<div class="exf"><button class="tbtn wr${state.wrong.has(n + '-' + i) ? ' on' : ''}" data-act="wrong" data-n="${n}" data-i="${i}">${state.wrong.has(n + '-' + i) ? '★ 已在错题本' : '☆ 加入错题本'}</button><span class="hint">做错或卡住就加进来，周末在总览页重做</span></div></details>`;
+    return `<details class="ex" id="ex-${i + 1}"><summary><span>例 ${i + 1}</span><span class="cv">▶</span></summary>${x.q ? `<div class="q">${md(x.q)}</div>` : ''}${x.keys && x.keys.length ? `<ol class="keys">${x.keys.map((s) => `<li>${md(s)}</li>`).join('')}</ol>` : ''}${x.ans ? `<div class="fa">${answerHTML(x.ans)}</div>` : ''}${tsHTML(x.ts, n)}<div class="exf"><button class="tbtn wr${state.wrong.has(n + '-' + i) ? ' on' : ''}" data-act="wrong" data-n="${n}" data-i="${i}">${state.wrong.has(n + '-' + i) ? '★ 已在错题本' : '☆ 加入错题本'}</button><span class="hint">做错或卡住就加进来，周末在总览页重做</span></div></details>`;
   }
 
   /* ---------- 课程页 ---------- */
