@@ -1,0 +1,212 @@
+html,
+body {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f6f7f9;
+}
+#mindmap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: auto;
+}
+
+/* 字体与配色：覆盖 markmap 的默认变量；链接沿用提分工程的科目配色（数学蓝、物理青） */
+#mindmap {
+  --markmap-font: 400 15px/21.5px -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --markmap-text-color: #1f2933;
+  --markmap-circle-open-bg: #ffffff;
+  --markmap-a-color: #1d6fd8;
+  --markmap-a-hover-color: #174ea3;
+}
+g.markmap-node[data-depth="1"] .markmap-foreign {
+  font-size: 24px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 1px;
+}
+g.markmap-node[data-depth="2"] .markmap-foreign {
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #111827;
+}
+g.markmap-node[data-depth="3"] .markmap-foreign {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+g.markmap-node[data-depth="5"] .markmap-foreign {
+  font-size: 14px;
+  color: #374151;
+}
+/* 左侧节点的文字贴近左侧分支，多行时右对齐（容器宽度由布局脚本按内容收缩） */
+g.markmap-node.markmap-left .markmap-foreign > div {
+  text-align: right;
+}
+
+/* 节点里的讲义链接：数学蓝、物理青，虚线下划线区分正文 */
+#mindmap .markmap-foreign a {
+  color: #1d6fd8;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(29, 111, 216, 0.6);
+  white-space: nowrap;
+}
+#mindmap .markmap-foreign a:hover {
+  color: #174ea3;
+  border-bottom-style: solid;
+}
+#mindmap .markmap-foreign a.mm-physics {
+  color: #0e8f86;
+  border-bottom-color: rgba(14, 143, 134, 0.6);
+}
+#mindmap .markmap-foreign a.mm-physics:hover {
+  color: #0a6b64;
+}
+
+/* 顶栏 */
+#mm-bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  padding: 10px 18px 8px;
+  background: #ffffff;
+  border-bottom: 1px solid #e4e8ee;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  color: #1f2933;
+}
+#mm-bar .brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-right: 4px;
+}
+#mm-bar .brand b {
+  font-size: 17px;
+}
+#mm-bar .brand span {
+  color: #52606d;
+  font-size: 13px;
+}
+#mm-bar .group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#mm-bar .label {
+  color: #52606d;
+  font-size: 13px;
+}
+#mm-bar button {
+  font: inherit;
+  font-size: 13px;
+  padding: 3px 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #374151;
+  cursor: pointer;
+}
+#mm-bar button:hover {
+  border-color: #1d6fd8;
+  color: #1d6fd8;
+}
+#mm-bar button.active {
+  background: #1d6fd8;
+  border-color: #1d6fd8;
+  color: #ffffff;
+}
+#mm-bar select,
+#mm-bar input {
+  font: inherit;
+  font-size: 13px;
+  padding: 3px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2933;
+}
+#mm-bar input {
+  width: 210px;
+}
+#mm-bar select:focus,
+#mm-bar input:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: #1d6fd8;
+}
+#mm-count {
+  min-width: 48px;
+  color: #1d6fd8;
+}
+#mm-bar .legend {
+  display: flex;
+  gap: 12px;
+  color: #52606d;
+  font-size: 13px;
+}
+#mm-hint {
+  flex-basis: 100%;
+  color: #9ca3af;
+  font-size: 12px;
+}
+/* 库自带的工具栏放进顶栏右侧 */
+#mm-bar .mm-toolbar {
+  margin-left: auto;
+  flex: none;
+}
+
+/* 搜索命中 */
+g.markmap-hit .markmap-foreign > div > div {
+  background: #fde68a;
+  box-shadow: 0 0 0 4px #fde68a;
+  border-radius: 3px;
+}
+
+/* 深色（顶栏右侧工具栏可切换） */
+.markmap-dark body {
+  background: #27272a;
+}
+.markmap-dark #mindmap {
+  --markmap-text-color: #d4d4d8;
+  --markmap-circle-open-bg: #3f3f46;
+}
+.markmap-dark g.markmap-node[data-depth="1"] .markmap-foreign,
+.markmap-dark g.markmap-node[data-depth="2"] .markmap-foreign {
+  color: #ffffff;
+}
+.markmap-dark g.markmap-node[data-depth="5"] .markmap-foreign {
+  color: #c4c4c8;
+}
+.markmap-dark #mindmap .markmap-foreign a {
+  color: #93c5fd;
+  border-bottom-color: rgba(147, 197, 253, 0.6);
+}
+.markmap-dark #mindmap .markmap-foreign a.mm-physics {
+  color: #5eead4;
+  border-bottom-color: rgba(94, 234, 212, 0.6);
+}
+.markmap-dark #mm-bar {
+  background: #18181b;
+  border-color: #3f3f46;
+  color: #e4e4e7;
+}
+.markmap-dark #mm-bar button,
+.markmap-dark #mm-bar select,
+.markmap-dark #mm-bar input {
+  background: #27272a;
+  border-color: #52525b;
+  color: #e4e4e7;
+}
+.markmap-dark #mm-bar button.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}

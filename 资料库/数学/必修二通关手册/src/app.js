@@ -56,6 +56,9 @@
   const byN = {};
   META.forEach((m) => { byN[m.n] = m; });
   const chapOf = (n) => CHAPTERS.find((c) => n >= c.from && n <= c.to) || CHAPTERS[0];
+  // 知识导图入口：按所在章跳到导图的对应分支（mmjump 是导图一级分支的序号，写在 course.json 的 chapters 里）
+  const MM_HREF = '../必修二知识导图/必修二知识导图.html';
+  const mmHref = (n) => (n ? MM_HREF + '#jump=' + (chapOf(n).mmjump != null ? chapOf(n).mmjump : 1) : MM_HREF + '#level=3');
   const fmtTime = (sec) => { sec = Math.max(0, Math.floor(sec || 0)); const m = Math.floor(sec / 60); const s = sec % 60; return `${m}:${String(s).padStart(2, '0')}`; };
   const fmtDur = (sec) => { const m = Math.round((sec || 0) / 60); return `${Math.floor(m / 60) ? Math.floor(m / 60) + ' 小时 ' : ''}${m % 60} 分钟`; };
   const videoURL = (bvid, t) => `https://www.bilibili.com/video/${bvid}/${t ? '?t=' + Math.floor(t) : ''}`;
@@ -244,6 +247,7 @@
     layout.style.setProperty('--chc', `var(--ch${cI + 1})`);
     main.innerHTML = state.n ? lessonHTML(state.n) : overviewHTML();
     $('#where').textContent = state.n ? `第 ${state.n} 讲 · ${byN[state.n].title}` : '知识总览';
+    const mml = $('#mmlink'); if (mml) mml.href = mmHref(state.n);
     $('#rand').hidden = !INDEX.some((x) => x.kind === '公式');
     renderNav();
     renderProgress();
@@ -285,7 +289,9 @@
     let timer = 0;
     $('#q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => { state.query = e.target.value; renderNav(); }, 120); });
     $('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; state.query = ''; renderNav(); e.target.blur(); } });
-    $('#main').addEventListener('click', (e) => {
+    // 顶栏、侧栏、弹窗都在 #main 之外：监听整个文档，这些区域的 [data-act] 按钮才会生效
+    document.addEventListener('click', (e) => {
+      if (!(e.target instanceof Element)) return;
       const b = e.target.closest('[data-act]');
       if (b) {
         const act = b.dataset.act;

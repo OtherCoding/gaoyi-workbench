@@ -176,6 +176,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); border-radius: 9px; padding: 5px 11px;
   font-size: 13px; cursor: pointer; line-height: 1.5; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
 }
+a.tbtn { text-decoration: none; }
 .tbtn:hover { color: var(--accent); border-color: var(--accent); }
 .tbtn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
 .tbtn.primary:hover { filter: brightness(1.08); text-decoration: none; }

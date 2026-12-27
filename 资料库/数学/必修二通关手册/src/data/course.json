@@ -8,32 +8,38 @@
   {
    "name": "第9章 平面向量",
    "from": 1,
-   "to": 4
+   "to": 4,
+   "mmjump": 1
   },
   {
    "name": "第10章 三角恒等变换",
    "from": 5,
-   "to": 6
+   "to": 6,
+   "mmjump": 2
   },
   {
    "name": "第11章 解三角形",
    "from": 7,
-   "to": 8
+   "to": 8,
+   "mmjump": 3
   },
   {
    "name": "第12章 复数",
    "from": 9,
-   "to": 11
+   "to": 11,
+   "mmjump": 4
   },
   {
    "name": "第13章 概率",
    "from": 12,
-   "to": 14
+   "to": 14,
+   "mmjump": 7
   },
   {
    "name": "第14章 统计",
    "from": 15,
-   "to": 17
+   "to": 17,
+   "mmjump": 6
   }
  ],
  "lessons": [

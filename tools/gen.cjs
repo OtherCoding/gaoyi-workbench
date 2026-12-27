@@ -25,6 +25,7 @@ function handbook(dir) {
 
 const MA = '资料库/数学/必修一通关手册';
 const MA2 = '资料库/数学/必修二通关手册';
+const MA2MAP = '资料库/数学/必修二知识导图';
 const PH = '资料库/物理/必修二公式手册';
 const ma = handbook(MA);
 const ph = handbook(PH);
@@ -51,9 +52,9 @@ const PROGRESS = {
       metrics: [[String(words), '已整理词'], [days + '/30', '词表天数']],
       links: [['词表', '资料库/英语/词汇/高频/高考高频词1500-词表.md'], ['执行手册', '01-英语执行手册.html']] },
     { k: 'ma', name: '数学', goal: '期末 90 · 学期末 110',
-      status: `必修一通关手册（苏教版 × 一数）：${ma.ready.length}/${ma.total} 讲讲义就绪，${ma.formulas} 条公式、${ma.ask} 个提问。未就绪的讲先看视频和加餐，例题出来再回来做。`,
+      status: `必修一通关手册（苏教版 × 一数）：${ma.ready.length}/${ma.total} 讲讲义就绪，${ma.formulas} 条公式、${ma.ask} 个提问。未就绪的讲先看视频和加餐，例题出来再回来做。必修二知识导图（数学 × 物理）已上线，预习必修二前先看导图。`,
       metrics: [[ma.ready.length + '/' + ma.total, '讲义就绪'], [String(ma.ask), '个提问']],
-      links: [['通关手册', MA + '/必修一通关手册.html'], ['预习手册（必修二）', MA2 + '/必修二通关手册.html'], ['执行手册', '02-数学执行手册.html']] },
+      links: [['通关手册', MA + '/必修一通关手册.html'], ['预习手册（必修二）', MA2 + '/必修二通关手册.html'], ['必修二知识导图', MA2MAP + '/必修二知识导图.html'], ['执行手册', '02-数学执行手册.html']] },
     { k: 'ph', name: '物理', goal: '期末 70 · 学期末 90',
       status: `必修二公式手册：${ph.ready.length}/${ph.total} 讲完成，${ph.formulas} 条公式、${ph.ask} 个提问。每天 1 个模型 3 题 + 当章公式默写；用「随机一问」自测。`,
       metrics: [[ph.ready.length + '/' + ph.total, '讲已完成'], [String(ph.formulas), '条公式']],
