@@ -1,0 +1,100 @@
+{
+  "passages": [
+    {
+      "day": 31,
+      "lvl": "L3",
+      "theme": "城市建设与交通",
+      "title": "Rebuilding Faster, Greener Cities",
+      "en": "Every morning, millions of {{urban}} workers face heavy traffic {{congestion}} as they {{commute}} downtown. To help every {{local}} {{resident}} save time, city planners are upgrading public {{infrastructure}} across each busy {{region}}. New subway lines and bike lanes now link schools with every major sports {{facility}}. Checking a clear digital {{schedule}} helps travelers pick the smartest {{route}} before stepping outside. Cleaner transit makes daily life smoother while giving crowded neighborhoods fresher air and quieter streets.",
+      "zh": "每天早晨，数百万城市上班族在通勤前往市中心时都会遭遇严重的交通拥堵。为了帮每位当地居民节省时间，城市规划者正在各繁忙区域升级公共基础设施。新地铁线和自行车道如今把学校与每处主要体育设施连接起来。出门前查看清晰的数字时刻表，能帮出行者选出最聪明的路线。更清洁的公共交通让日常生活更顺畅，也让拥挤街区拥有更清新的空气和更安静的街道。"
+    },
+    {
+      "day": 32,
+      "lvl": "L3",
+      "theme": "文化遗产与保护",
+      "title": "Keeping Ancient Voices Alive",
+      "en": "Stepping inside a {{historic}} {{museum}} feels like opening a living window into {{ancient}} {{civilization}}. Delicate pottery and every tiny {{artifact}} teach visitors how early builders shaped remarkable {{architecture}}. Protecting cultural {{heritage}} is never easy, yet skilled experts work patiently to {{preserve}} fading paintings and {{restore}} cracked stone bridges. Each carved dragon or wooden gate serves as a lasting {{symbol}} of memory, reminding young generations where their stories began and why beauty deserves care.",
+      "zh": "走进一座历史悠久的博物馆，仿佛推开一扇通往古代文明的鲜活之窗。精美的陶器与每一件小巧的文物，都在告诉游客先辈工匠如何造就非凡的建筑。保护文化遗产从来不易，但技艺精湛的专家们耐心工作，保存褪色的画作，修复开裂的石桥。每一条雕龙或每一扇木门都是记忆的永恒象征，提醒着年轻一代他们的故事从何而来，以及美为何值得守护。"
+    },
+    {
+      "day": 33,
+      "lvl": "L3",
+      "theme": "媒体信息与辨伪",
+      "title": "Thinking Clearly in a Fast Media World",
+      "en": "Social {{media}} lets breaking news {{spread}} across continents within seconds, shaping what millions discuss every morning. While bright {{visual}} clips quickly catch the latest {{trend}}, a hurried {{broadcast}} can sometimes {{mislead}} careless readers. Before typing an angry {{comment}}, always check whether the {{content}} comes from a {{reliable}} reporter rather than rumor. Just as importantly, teenagers must guard their online {{privacy}} by pausing before sharing photos or personal details with strangers online.",
+      "zh": "社交媒体让突发新闻在几秒内传遍各大洲。虽然鲜亮的视觉短视频很快就能抓住最新潮流，但仓促的播报有时会误导粗心的读者。在敲下愤怒的评论之前，务必先核查内容是否来自可靠的记者而非谣言。同样重要的是，青少年必须保护自己的网络隐私，在向陌生人分享照片或个人信息前先停下来想想。"
+    },
+    {
+      "day": 34,
+      "lvl": "L3",
+      "theme": "经济消费与市场",
+      "title": "Smart Choices in a Changing Economy",
+      "en": "Learning basic {{finance}} early helps teenagers manage pocket money inside a realistic {{budget}}. Whenever holiday {{demand}} rises faster than factory {{supply}}, prices across the local {{economy}} climb quickly. Before making any big {{purchase}}, a careful {{consumer}} compares quality, repair {{service}}, and long-term value. Meanwhile, wise small shops {{invest}} extra {{profit}} back into better tools rather than chasing short-lived hype. Thoughtful habits keep both households and neighborhoods steady during unpredictable years.",
+      "zh": "尽早学习基础财务知识，能帮青少年在切实可行的预算内打理零花钱。每当节日需求增长快于工厂供应时，当地经济中的物价就会迅速上涨。在进行任何大额购买前，精明的消费者会比较质量、维修服务和长期价值。与此同时，聪明的小店会把额外利润重新投入到更好的工具中，而不是追逐短暂的热潮。审慎的习惯能让家庭和社区在难料的年份里保持稳定。"
+    },
+    {
+      "day": 35,
+      "lvl": "L3",
+      "theme": "健康饮食与医学",
+      "title": "Daily Habits That Guard Your Health",
+      "en": "Balanced {{nutrition}}, outdoor sunlight, and a {{regular}} sleep {{habit}} build a strong {{immune}} shield against seasonal illness. Doctors remind patients not to ignore an early warning {{symptom}}, because an accurate {{diagnosis}} always guides safer {{treatment}}. Today, modern {{medical}} care pairs gentle {{physical}} exercise with calming {{therapy}} to speed recovery. Prevention costs far less effort than curing sickness—so what you eat, move, and rest every single week quietly writes your future health story.",
+      "zh": "均衡的营养、户外阳光以及规律的睡眠习惯，能筑起抵御季节性疾病的强大免疫屏障。医生提醒患者不要忽视早期预警症状，因为准确的诊断总会引导更安全的治疗。如今，现代医疗把温和的体育锻炼与舒缓疗法结合起来，以加速康复。预防花的力气远比治病少得多——所以你每周吃什么、怎么动、如何休息，都在悄悄书写未来的健康故事。"
+    }
+  ],
+  "words": [
+    { "id": "w301", "w": "urban", "ipa": "/ˈɜːrbən/", "pos": "adj.", "kind": "词源分块", "lvl": "L3", "day": 31, "chunks": [["urb","r","urb 城市 ← urbs"],["an","s","-an 形容词尾"]], "zh": "城市的；都市的；城镇的", "usage": "urban areas 市区 · 反义 rural(乡村的)", "note": "高考常考对照词对：urban(城市) vs rural(农村)；同根 suburb(郊区)。" },
+    { "id": "w302", "w": "commute", "ipa": "/kəˈmjuːt/", "pos": "v./n.", "kind": "词源分块", "lvl": "L3", "day": 31, "chunks": [["com","p","com- 共同/交互"],["mute","r","mute 改变/交换 ← mutare"]], "zh": "通勤；上下班往返；通勤路程", "usage": "commute to work/school 通勤上班/上学 · commuter 通勤者", "note": "每日在家和公司间往返交换位置→通勤；同根 mutual(相互的)。" },
+    { "id": "w303", "w": "congestion", "ipa": "/kənˈdʒestʃən/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 31, "chunks": [["con","p","con- 一起"],["gest","r","gest 堆运 ← gerere"],["ion","s","-ion 名词尾"]], "zh": "拥堵；拥挤；充血；鼻塞", "usage": "traffic congestion 交通拥堵 · ease congestion 缓解拥堵", "note": "车全堆(gest)到一起→拥堵；同义词 traffic jam / gridlock。" },
+    { "id": "w304", "w": "facility", "ipa": "/fəˈsɪləti/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 31, "chunks": [["fac","r","fac 做 ← facere"],["il","s","-il 易于……"],["ity","s","-ity 名词尾"]], "zh": "设施；设备；场所；天赋", "usage": "sports/public facilities 体育/公共设施(常以复数出现!)", "note": "让做事变容易的东西→设施/便利；同根 facilitate(促进/使便利)。" },
+    { "id": "w305", "w": "infrastructure", "ipa": "/ˈɪnfrəstrʌktʃər/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 31, "chunks": [["infra","p","infra- 在下方/基础"],["struct","r","struct 建造"],["ure","s","-ure 名词尾"]], "zh": "基础设施；基础建设", "usage": "public/transport infrastructure 公共/交通基础设施(不可数)", "note": "infra(底层)+struct(建造)→垫在底下的建造物→基建! 长词秒拆。" },
+    { "id": "w306", "w": "resident", "ipa": "/ˈrezɪdənt/", "pos": "n./adj.", "kind": "构词分块", "lvl": "L3", "day": 31, "chunks": [["re","p","re- 停留"],["sid","r","sid 坐 ← sedere"],["ent","s","-ent 人/形容词尾"]], "zh": "居民；住户；居住的", "usage": "local residents 当地居民 · residential 住宅的", "note": "坐下来常住的人→居民；同源 reside(居住) / president(总统，坐在最前面的人)。" },
+    { "id": "w307", "w": "schedule", "ipa": "/ˈskedʒuːl/", "pos": "n./v.", "kind": "读音分块", "lvl": "L3", "day": 31, "chunks": [["sche","p",""],["dule","r",""]], "zh": "时间表；日程安排；安排", "usage": "ahead of/on/behind schedule 提前/按时/滞后 · be scheduled to do 预定做", "note": "美音 /ˈskedʒuːl/，英音 /ˈʃedjuːl/；应用文通知高频词。" },
+    { "id": "w308", "w": "route", "ipa": "/ruːt/", "pos": "n.", "kind": "整体·拼读", "lvl": "L3", "day": 31, "chunks": [["r","p","/r/"],["ou","r","/uː/"],["te","s","/t/"]], "zh": "路线；航线；途径", "usage": "bus/trade route 公交/贸易路线 · en route 在途中", "note": "易混词：route(路线 /ruːt/) vs routine(日常惯例 /ruːˈtiːn/) vs root(树根)。" },
+    { "id": "w309", "w": "region", "ipa": "/ˈriːdʒən/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 31, "chunks": [["reg","r","reg 管辖/规则 ← regere"],["ion","s","-ion 名词尾"]], "zh": "地区；区域；范围", "usage": "rural/coastal region 乡村/沿海地区 · regional 地区的", "note": "归同一管辖范围的地方→区域；同根 regular / reign(统治)。" },
+    { "id": "w310", "w": "local", "ipa": "/ˈloʊkl/", "pos": "adj./n.", "kind": "构词分块", "lvl": "L3", "day": 31, "chunks": [["loc","r","loc 地方 ← locus"],["al","s","-al 形容词尾"]], "zh": "当地的；本地的；当地人", "usage": "local culture/customs 当地文化/习俗 · locals 当地居民", "note": "与 location(位置) / locate(定位) 同根；作文介绍家乡必用词。" },
+
+    { "id": "w311", "w": "heritage", "ipa": "/ˈherɪtɪdʒ/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 32, "chunks": [["herit","r","herit 继承 ← heres"],["age","s","-age 名词尾"]], "zh": "遗产；文化传承", "usage": "cultural/world heritage 文化/世界遗产(不可数)", "note": "祖先留下来继承(inherit)的东西→遗产；区别于具体的遗物。" },
+    { "id": "w312", "w": "ancient", "ipa": "/ˈeɪnʃənt/", "pos": "adj.", "kind": "词源分块", "lvl": "L3", "day": 32, "chunks": [["anci","r","anci 在前 ← ante"],["ent","s","-ent 形容词尾"]], "zh": "古代的；古老的；陈旧的", "usage": "ancient civilization/times 古代文明/古代", "note": "ante-(在前)→很久以前→古代的；反义 modern(现代的)。" },
+    { "id": "w313", "w": "architecture", "ipa": "/ˈɑːrkɪtektʃər/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 32, "chunks": [["arch","p","arch- 首席/主"],["i","p","连接"],["tect","r","tect 建造者 ← tekton"],["ure","s","-ure 名词尾"]], "zh": "建筑学；建筑风格；结构", "usage": "traditional architecture 传统建筑 · architect 建筑师", "note": "总建造师(arch+tect)的作品→建筑艺术；ch 发硬音 /k/。" },
+    { "id": "w314", "w": "artifact", "ipa": "/ˈɑːrtɪfækt/", "pos": "n.", "kind": "复合词", "lvl": "L3", "day": 32, "chunks": [["arti","p","art 技艺/人工"],["fact","r","fact 制造 ← facere"]], "zh": "手工艺品；文物；人工制品", "usage": "ancient artifacts 古代文物 · 亦作 artefact(英式)", "note": "art+fact = 人手做出来的东西→文物/手工艺品；博物馆主题必考词。" },
+    { "id": "w315", "w": "museum", "ipa": "/mjuˈziːəm/", "pos": "n.", "kind": "读音分块", "lvl": "L3", "day": 32, "chunks": [["mu","p",""],["se","r",""],["um","s",""]], "zh": "博物馆；博物院", "usage": "science/history museum 科学/历史博物馆", "note": "源自希腊神话掌管文艺的“缪斯女神”(Muses)神庙→博物馆。" },
+    { "id": "w316", "w": "preserve", "ipa": "/prɪˈzɜːrv/", "pos": "v.", "kind": "词源分块", "lvl": "L3", "day": 32, "chunks": [["pre","p","pre- 预先"],["serve","r","serve 守护/保存"]], "zh": "保护；保存；腌制；维持", "usage": "preserve cultural heritage 保护文化遗产 · preservation 保护", "note": "辨析：preserve(完好保存防变质) vs reserve(预订/保留备用) vs conserve(节约能源)。" },
+    { "id": "w317", "w": "restore", "ipa": "/rɪˈstɔːr/", "pos": "v.", "kind": "词源分块", "lvl": "L3", "day": 32, "chunks": [["re","p","re- 重新"],["store","r","store 放置/建立"]], "zh": "修复；恢复；归还", "usage": "restore old buildings 修复古建筑 · restore confidence 恢复信心", "note": "重新建立复原→修复/恢复；名词 restoration。" },
+    { "id": "w318", "w": "symbol", "ipa": "/ˈsɪmbl/", "pos": "n.", "kind": "词源分块", "lvl": "L3", "day": 32, "chunks": [["sym","p","sym- 共同"],["bol","r","bol 投掷/合符 ← ballein"]], "zh": "象征；符号；标志", "usage": "a symbol of ……的象征 · symbolize 象征(v.)", "note": "古人掰开陶片合对信物→符号/象征；同源 symbolic(象征性的)。" },
+    { "id": "w319", "w": "civilization", "ipa": "/ˌsɪvələˈzeɪʃn/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 32, "chunks": [["civil","r","civil 公民的/文明的"],["iz","s","-ize 动词尾"],["ation","s","-ation 名词尾"]], "zh": "文明；开化；文明社会", "usage": "ancient civilization 古文明 · civilize 开化/使文明", "note": "英式 civilisation；词根 civ(公民)，同源 citizen / civic。" },
+    { "id": "w320", "w": "historic", "ipa": "/hɪˈstɔːrɪk/", "pos": "adj.", "kind": "构词分块", "lvl": "L3", "day": 32, "chunks": [["histor","r","history 历史"],["ic","s","-ic 形容词尾"]], "zh": "历史上著名的；有历史意义的", "usage": "historic moment/building 历史性时刻/古建筑", "note": "易混必分：historic(有历史意义的重大事件) vs historical(与历史学科/过去相关的)!" },
+
+    { "id": "w321", "w": "media", "ipa": "/ˈmiːdiə/", "pos": "n.", "kind": "读音分块", "lvl": "L3", "day": 33, "chunks": [["me","p",""],["di","r",""],["a","s",""]], "zh": "媒体；传播媒介", "usage": "social/mass media 社交/大众媒体 · 单数形是 medium(媒介/中等的)", "note": "注意源自拉丁复数，现代英语中作“媒体界”常看作整体用单数或复数均可。" },
+    { "id": "w322", "w": "broadcast", "ipa": "/ˈbrɔːdkæst/", "pos": "v./n.", "kind": "复合词", "lvl": "L3", "day": 33, "chunks": [["broad","p","broad 广泛地"],["cast","r","cast 抛撒/投送"]], "zh": "广播；播送；节目", "usage": "live broadcast 现场直播 · 过去式/分词同形：broadcast!", "note": "广撒出去→广播；高考改错陷阱：没有 broadcasted，原形即可!" },
+    { "id": "w323", "w": "comment", "ipa": "/ˈkɑːment/", "pos": "n./v.", "kind": "词源分块", "lvl": "L3", "day": 33, "chunks": [["com","p","com- 加强"],["ment","r","ment 思考/心智 ← mens"]], "zh": "评论；意见；发表评论", "usage": "make a comment on 对……发表评论 · no comment 无可奉告", "note": "搭配介词 on；同源 mention / mental。" },
+    { "id": "w324", "w": "content", "ipa": "/ˈkɑːntent/", "pos": "n./adj./v.", "kind": "词源分块", "lvl": "L3", "day": 33, "chunks": [["con","p","con- 共同"],["tent","r","tent 容纳/握住 ← tenere"]], "zh": "内容；目录；满足的；使满意", "usage": "be content with 对……满足 · table of contents 目录", "note": "一词多义+读音双变：n.内容 /ˈkɑːntent/；adj.满足的 /kənˈtent/!" },
+    { "id": "w325", "w": "privacy", "ipa": "/ˈpraɪvəsi/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 33, "chunks": [["priv","r","priv 私人的/单独"],["acy","s","-acy 名词尾"]], "zh": "隐私；私密；独处", "usage": "protect personal privacy 保护个人隐私 · private 私人的(adj.)", "note": "科技伦理与网络阅读常客；注意重音美音 /ˈpraɪvəsi/、英音 /ˈprɪvəsi/。" },
+    { "id": "w326", "w": "reliable", "ipa": "/rɪˈlaɪəbl/", "pos": "adj.", "kind": "构词分块", "lvl": "L3", "day": 33, "chunks": [["re","p","re- 再次/回"],["li","r","li 靠/绑 ← rely(y变i)"],["able","s","-able 可……的"]], "zh": "可靠的；可信赖的", "usage": "a reliable source/friend 可靠的来源/朋友 · 反义 unreliable", "note": "动词 rely on(依赖/信赖) 把 y 变 i 加 -able；名词 reliability。" },
+    { "id": "w327", "w": "spread", "ipa": "/spred/", "pos": "v./n.", "kind": "整体·拼读", "lvl": "L3", "day": 33, "chunks": [["spr","p","/spr/"],["ea","r","/e/"],["d","s","/d/"]], "zh": "传播；蔓延；展开；涂抹", "usage": "spread quickly 迅速传播 · 过去式/分词同形：spread!", "note": "读音注意 ea 发短音 /e/ 不发 /iː/；记不住就想 bread(面包)!" },
+    { "id": "w328", "w": "mislead", "ipa": "/ˌmɪsˈliːd/", "pos": "v.", "kind": "复合词", "lvl": "L3", "day": 33, "chunks": [["mis","p","mis- 错误地"],["lead","r","lead 引导"]], "zh": "误导；带偏", "usage": "mislead readers 误导读者 · misleading 误导性的(adj.)", "note": "mis(错)+lead(领)→领错路→误导；过去式/分词 misled。" },
+    { "id": "w329", "w": "visual", "ipa": "/ˈvɪʒuəl/", "pos": "adj./n.", "kind": "构词分块", "lvl": "L3", "day": 33, "chunks": [["vis","r","vis 看 ← videre"],["ual","s","-ual 形容词尾"]], "zh": "视觉的；视力的；画面", "usage": "visual aids 视觉教具 · visual impact 视觉冲击", "note": "词根 vis(看)，同源 visible(可见的) / vision(视力/愿景) / visit。" },
+    { "id": "w330", "w": "trend", "ipa": "/trend/", "pos": "n./v.", "kind": "整体·拼读", "lvl": "L3", "day": 33, "chunks": [["tr","p","/tr/"],["e","r","/e/"],["nd","s","/nd/"]], "zh": "趋势；潮流；动向", "usage": "set/follow a trend 引领/追随潮流 · a growing trend 上升趋势", "note": "图表作文与新闻评论高频词；形容词 trendy(时髦的)。" },
+
+    { "id": "w331", "w": "budget", "ipa": "/ˈbʌdʒɪt/", "pos": "n./v.", "kind": "读音分块", "lvl": "L3", "day": 34, "chunks": [["bud","p",""],["get","r",""]], "zh": "预算；开支计划；安排预算", "usage": "on a tight budget 预算紧张 · within budget 在预算内", "note": "古法语 bougette(皮钱包)→装钱计划→预算；旅游应用文高频。" },
+    { "id": "w332", "w": "consumer", "ipa": "/kənˈsuːmər/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 34, "chunks": [["con","p","con- 彻底"],["sum","r","sum 拿/消费"],["er","s","-er 人"]], "zh": "消费者；顾客；用户", "usage": "consumer behavior/rights 消费行为/消费者权益", "note": "与 consume(消费) 同源；区别 customer(门店顾客，偏重购买关系)。" },
+    { "id": "w333", "w": "demand", "ipa": "/dɪˈmænd/", "pos": "n./v.", "kind": "词源分块", "lvl": "L3", "day": 34, "chunks": [["de","p","de- 彻底/加强"],["mand","r","mand 命令/交付 ← mandare"]], "zh": "需求；要求；需要", "usage": "in great demand 需求极大 · demand that (should) do 虚拟语气!", "note": "形容词 demanding(要求高的/费力的)；高频考点：demand 后宾从用虚拟语气。" },
+    { "id": "w334", "w": "supply", "ipa": "/səˈplaɪ/", "pos": "n./v.", "kind": "词源分块", "lvl": "L3", "day": 34, "chunks": [["sup","p","sup- 在下/补充 ← sub-"],["ply","r","ply 填满 ← plere"]], "zh": "供应；供给；补给品", "usage": "supply and demand 供需 · supply sb with sth / sth to sb", "note": "对比：provide sb with sth / offer sb sth / supply sb with sth。" },
+    { "id": "w335", "w": "economy", "ipa": "/ɪˈkɑːnəmi/", "pos": "n.", "kind": "词源分块", "lvl": "L3", "day": 34, "chunks": [["eco","p","eco- 家/生态"],["nom","r","nom 管理/规则 ← nomos"],["y","s","-y 名词尾"]], "zh": "经济；节约；经济体", "usage": "local/global economy 当地/全球经济 · economic 经济的 · economical 节俭的", "note": "必考区分：economic(与经济有关的) vs economical(省钱划算的)!" },
+    { "id": "w336", "w": "finance", "ipa": "/ˈfaɪnæns/", "pos": "n./v.", "kind": "词源分块", "lvl": "L3", "day": 34, "chunks": [["fin","r","fin 结束/结清 ← finis"],["ance","s","-ance 名词尾"]], "zh": "财政；金融；财务；资助", "usage": "personal finance 个人理财 · financial 金融的/财政的", "note": "把账款结清(fin)→财政/金融；同源 finish / final。" },
+    { "id": "w337", "w": "invest", "ipa": "/ɪnˈvest/", "pos": "v.", "kind": "词源分块", "lvl": "L3", "day": 34, "chunks": [["in","p","in- 进入"],["vest","r","vest 穿衣/赋予 ← vestis"]], "zh": "投资；投入(时间/精力)", "usage": "invest in 投资于 · invest time in 在……上花时间 · investment 投资", "note": "把钱或时间“披穿”进项目里→投资；写作引申义“投入精力”。" },
+    { "id": "w338", "w": "profit", "ipa": "/ˈprɑːfɪt/", "pos": "n./v.", "kind": "词源分块", "lvl": "L3", "day": 34, "chunks": [["pro","p","pro- 向前"],["fit","r","fit 做/收益 ← facere"]], "zh": "利润；收益；好处；获益", "usage": "make a profit 获利 · non-profit 非营利的 · profit from 从中受益", "note": "易混：profit(利润) vs prophet(先知)；名词 profitable(有利可图的)。" },
+    { "id": "w339", "w": "purchase", "ipa": "/ˈpɜːrtʃəs/", "pos": "v./n.", "kind": "词源分块", "lvl": "L3", "day": 34, "chunks": [["pur","p","pur- 向前 ← pro-"],["chase","r","chase 追寻/获取"]], "zh": "购买；采购；买到的东西", "usage": "make a purchase 购物 · 正式版 buy，阅读理解与广告题常客!", "note": "追寻到手→购买；比 buy 更正式，常见于商业说明书与新闻。" },
+    { "id": "w340", "w": "service", "ipa": "/ˈsɜːrvɪs/", "pos": "n./v.", "kind": "构词分块", "lvl": "L3", "day": 34, "chunks": [["serv","r","serv 服务/服侍"],["ice","s","-ice 名词尾"]], "zh": "服务；公用事业；维修；服役", "usage": "at your service 效劳 · public service 公共服务 · customer service 客服", "note": "动词 serve(端上/服务/充当)；熟词生义：car service(汽车保养)。" },
+
+    { "id": "w341", "w": "nutrition", "ipa": "/nuˈtrɪʃn/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 35, "chunks": [["nutr","r","nutr 滋养 ← nutrire"],["it","p","连接"],["ion","s","-ion 名词尾"]], "zh": "营养；营养学", "usage": "balanced nutrition 均衡营养 · nutritious 有营养的(adj.)", "note": "同源 nurse(护士/抚育) / nutrient(营养素)；健康类阅读常客。" },
+    { "id": "w342", "w": "immune", "ipa": "/ɪˈmjuːn/", "pos": "adj.", "kind": "词源分块", "lvl": "L3", "day": 35, "chunks": [["im","p","im- 不/免除"],["mune","r","mune 负担/义务 ← munus"]], "zh": "免疫的；免受影响的", "usage": "immune system 免疫系统 · be immune to 对……免疫/不受影响", "note": "免除病毒侵袭负担→免疫的；名词 immunity(免疫力)。" },
+    { "id": "w343", "w": "symptom", "ipa": "/ˈsɪmptəm/", "pos": "n.", "kind": "词源分块", "lvl": "L3", "day": 35, "chunks": [["sym","p","sym- 共同/一起"],["ptom","r","ptom 落下/出现 ← piptein"]], "zh": "症状；征兆；迹象", "usage": "early symptom 早期症状 · show symptoms 出现症状", "note": "同时降临显现的征兆→症状；常引申为社会问题的“迹象”。" },
+    { "id": "w344", "w": "treatment", "ipa": "/ˈtriːtmənt/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 35, "chunks": [["treat","r","treat 对待/治疗"],["ment","s","-ment 名词尾"]], "zh": "治疗；疗法；对待；待遇", "usage": "medical treatment 医疗救治 · under treatment 治疗中 · fair treatment 公平待遇", "note": "双义均高频：动词 treat 可指“对待/治疗/请客(treat sb to)”。" },
+    { "id": "w345", "w": "therapy", "ipa": "/ˈθerəpi/", "pos": "n.", "kind": "读音分块", "lvl": "L3", "day": 35, "chunks": [["the","p",""],["ra","r",""],["py","s",""]], "zh": "疗法；治疗；心理咨询", "usage": "music/physical therapy 音乐/物理疗法 · therapist 治疗师", "note": "希腊 therapeia(照护/治愈)；现代阅读中常指心理或康复疗法。" },
+    { "id": "w346", "w": "medical", "ipa": "/ˈmedɪkl/", "pos": "adj.", "kind": "构词分块", "lvl": "L3", "day": 35, "chunks": [["med","r","med 治疗 ← mederi"],["ic","s","-ic"],["al","s","-al 形容词尾"]], "zh": "医学的；医疗的", "usage": "medical care/school/report 医疗护理/医学院/体检报告", "note": "同源 medicine(药/医学) / remedy(补救措施/药物)。" },
+    { "id": "w347", "w": "physical", "ipa": "/ˈfɪzɪkl/", "pos": "adj.", "kind": "构词分块", "lvl": "L3", "day": 35, "chunks": [["phys","r","phys 自然/身体 ← physis"],["ic","s","-ic"],["al","s","-al 形容词尾"]], "zh": "身体的；物理的；物质的", "usage": "physical exercise 体育锻炼 · PE = physical education", "note": "三大词义：1.身体的(相对 mental)；2.物理的；3.实体的(相对 digital)。" },
+    { "id": "w348", "w": "regular", "ipa": "/ˈreɡjələr/", "pos": "adj.", "kind": "构词分块", "lvl": "L3", "day": 35, "chunks": [["reg","r","reg 规则 ← regula"],["ul","p","连接"],["ar","s","-ar 形容词尾"]], "zh": "规律的；定期的；普通的", "usage": "regular exercise/customer 规律运动/常客 · regularly 定期地", "note": "反义 irregular(不规则的)；同根 regulation(规章制度)。" },
+    { "id": "w349", "w": "habit", "ipa": "/ˈhæbɪt/", "pos": "n.", "kind": "读音分块", "lvl": "L3", "day": 35, "chunks": [["ha","p",""],["bit","r",""]], "zh": "习惯；习性", "usage": "form/develop a habit 养成习惯 · break/kick a habit 改掉习惯", "note": "注意区分：habit(个人日常习惯) vs custom(社会传统风俗)!" },
+    { "id": "w350", "w": "diagnosis", "ipa": "/ˌdaɪəɡˈnoʊsɪs/", "pos": "n.", "kind": "词源分块", "lvl": "L3", "day": 35, "chunks": [["dia","p","dia- 穿透/彻底"],["gnos","r","gnos 认识/知道"],["is","s","-is 名词尾"]], "zh": "诊断；判断", "usage": "make an accurate diagnosis 作出准确诊断 · 动词 diagnose", "note": "dia(透彻)+gnos(知道，同 recognize)→彻底看穿病因→诊断!" }
+  ]
+}

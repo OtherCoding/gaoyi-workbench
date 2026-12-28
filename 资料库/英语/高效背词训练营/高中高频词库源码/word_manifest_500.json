@@ -1,0 +1,302 @@
+[
+  {
+    "day": 1,
+    "lvl": "L1",
+    "theme": "校园习惯与自律",
+    "words": ["afford", "available", "avoid", "benefit", "challenge", "compare", "consider", "create", "develop", "effect"]
+  },
+  {
+    "day": 2,
+    "lvl": "L1",
+    "theme": "坚持努力与成长",
+    "words": ["effort", "encourage", "experience", "focus", "improve", "include", "increase", "influence", "instead", "manage"]
+  },
+  {
+    "day": 3,
+    "lvl": "L1",
+    "theme": "同伴互助与备考",
+    "words": ["matter", "mention", "offer", "opportunity", "organize", "patient", "positive", "prepare", "pressure", "provide"]
+  },
+  {
+    "day": 4,
+    "lvl": "L1",
+    "theme": "责任担当与行动",
+    "words": ["realize", "reason", "receive", "recognize", "require", "research", "respect", "responsible", "result", "share"]
+  },
+  {
+    "day": 5,
+    "lvl": "L1",
+    "theme": "面对困境与选择",
+    "words": ["similar", "situation", "solve", "suggest", "support", "survive", "value", "various", "whether", "worth"]
+  },
+  {
+    "day": 6,
+    "lvl": "L1",
+    "theme": "目标设定与达成",
+    "words": ["achieve", "allow", "appear", "believe", "chance", "choose", "common", "control", "decide", "depend"]
+  },
+  {
+    "day": 7,
+    "lvl": "L1",
+    "theme": "沟通表达与理解",
+    "words": ["describe", "different", "discuss", "expect", "explain", "express", "follow", "forget", "future", "guess"]
+  },
+  {
+    "day": 8,
+    "lvl": "L1",
+    "theme": "阅读思考与发现",
+    "words": ["happen", "helpful", "important", "information", "interest", "knowledge", "learn", "limit", "meaning", "memory"]
+  },
+  {
+    "day": 9,
+    "lvl": "L1",
+    "theme": "问题判断与应对",
+    "words": ["method", "mistake", "normal", "notice", "opinion", "possible", "practice", "problem", "process", "promise"]
+  },
+  {
+    "day": 10,
+    "lvl": "L1",
+    "theme": "坚持前行与收获",
+    "words": ["protect", "purpose", "question", "remain", "remember", "report", "return", "review", "sense", "success"]
+  },
+  {
+    "day": 11,
+    "lvl": "L2",
+    "theme": "高效学习与方法",
+    "words": ["actually", "brief", "familiar", "factor", "attach", "frequently", "enable", "aid", "prefer", "creative"]
+  },
+  {
+    "day": 12,
+    "lvl": "L2",
+    "theme": "课堂视角与复习",
+    "words": ["approach", "angle", "revise", "ensure", "lecture", "justice", "award", "audience", "perform", "location"]
+  },
+  {
+    "day": 13,
+    "lvl": "L2",
+    "theme": "适应变化与突破",
+    "words": ["adapt", "regard", "solution", "eventually", "typical", "recommend", "despite", "major", "assume", "tend"]
+  },
+  {
+    "day": 14,
+    "lvl": "L2",
+    "theme": "健康生活与运动",
+    "words": ["disease", "moreover", "reduce", "routine", "stretch", "range", "energy", "average", "throughout", "injury"]
+  },
+  {
+    "day": 15,
+    "lvl": "L2",
+    "theme": "自律锻炼与心态",
+    "words": ["prevent", "equipment", "lack", "maintain", "announce", "update", "replace", "position", "hesitate", "admit"]
+  },
+  {
+    "day": 16,
+    "lvl": "L2",
+    "theme": "节日装饰与传承",
+    "words": ["inspire", "explore", "master", "satisfaction", "exist", "decorate", "formal", "tradition", "custom", "impression"]
+  },
+  {
+    "day": 17,
+    "lvl": "L2",
+    "theme": "社区活动与生活",
+    "words": ["entrance", "ordinary", "occasion", "current", "annual", "vehicle", "earn", "hunt", "income", "promote"]
+  },
+  {
+    "day": 18,
+    "lvl": "L2",
+    "theme": "规则敬意与记忆",
+    "words": ["observe", "honour", "generation", "source", "identity", "previous", "duty", "precious", "sort", "select"]
+  },
+  {
+    "day": 19,
+    "lvl": "L2",
+    "theme": "专注投入与志向",
+    "words": ["settle", "convenient", "represent", "fortune", "devote", "appeal", "determine", "significant", "description", "sensitive"]
+  },
+  {
+    "day": 20,
+    "lvl": "L2",
+    "theme": "读书思考与表达",
+    "words": ["reflect", "capable", "launch", "contain", "element", "universal", "summary", "feature", "therefore", "issue"]
+  },
+  {
+    "day": 21,
+    "lvl": "L2",
+    "theme": "语境积累与进步",
+    "words": ["gap", "context", "specific", "particular", "collection", "section", "transport", "stage", "extremely", "destroy"]
+  },
+  {
+    "day": 22,
+    "lvl": "L2",
+    "theme": "逆境勇气与视野",
+    "words": ["defeat", "attempt", "confused", "flash", "balance", "confirm", "respond", "steady", "target", "unique"]
+  },
+  {
+    "day": 23,
+    "lvl": "L3",
+    "theme": "科技与人工智能",
+    "words": ["artificial", "intelligence", "digital", "device", "network", "system", "virtual", "automatic", "access", "connect"]
+  },
+  {
+    "day": 24,
+    "lvl": "L3",
+    "theme": "创新与工程研发",
+    "words": ["efficient", "function", "generate", "innovate", "platform", "software", "accurate", "advance", "apply", "analyze"]
+  },
+  {
+    "day": 25,
+    "lvl": "L3",
+    "theme": "生态保护与气候",
+    "words": ["climate", "carbon", "emission", "consume", "conserve", "recycle", "renewable", "plastic", "pollution", "global"]
+  },
+  {
+    "day": 26,
+    "lvl": "L3",
+    "theme": "自然物种与栖息地",
+    "words": ["species", "habitat", "wildlife", "endanger", "biodiversity", "ecosystem", "forest", "drought", "resource", "sustainable"]
+  },
+  {
+    "day": 27,
+    "lvl": "L3",
+    "theme": "心理健康与情绪",
+    "words": ["anxiety", "emotion", "mental", "depression", "relief", "comfort", "confident", "mood", "recover", "relax"]
+  },
+  {
+    "day": 28,
+    "lvl": "L3",
+    "theme": "人际沟通与共情",
+    "words": ["attitude", "behavior", "compromise", "empathy", "gratitude", "harmony", "interaction", "lonely", "mutual", "trust"]
+  },
+  {
+    "day": 29,
+    "lvl": "L3",
+    "theme": "科学实验与研究",
+    "words": ["evidence", "experiment", "finding", "theory", "publish", "survey", "hypothesis", "investigate", "reveal", "measure"]
+  },
+  {
+    "day": 30,
+    "lvl": "L3",
+    "theme": "学习策略与认知",
+    "words": ["strategy", "academic", "concentrate", "comprehend", "critical", "effective", "flexible", "absorb", "assign", "evaluate"]
+  },
+  {
+    "day": 31,
+    "lvl": "L3",
+    "theme": "城市建设与交通",
+    "words": ["urban", "commute", "congestion", "facility", "infrastructure", "resident", "schedule", "route", "region", "local"]
+  },
+  {
+    "day": 32,
+    "lvl": "L3",
+    "theme": "文化遗产与保护",
+    "words": ["heritage", "ancient", "architecture", "artifact", "museum", "preserve", "restore", "symbol", "civilization", "historic"]
+  },
+  {
+    "day": 33,
+    "lvl": "L3",
+    "theme": "媒体信息与辨伪",
+    "words": ["media", "broadcast", "comment", "content", "privacy", "reliable", "spread", "mislead", "visual", "trend"]
+  },
+  {
+    "day": 34,
+    "lvl": "L3",
+    "theme": "经济消费与市场",
+    "words": ["budget", "consumer", "demand", "supply", "economy", "finance", "invest", "profit", "purchase", "service"]
+  },
+  {
+    "day": 35,
+    "lvl": "L3",
+    "theme": "健康饮食与医学",
+    "words": ["nutrition", "immune", "symptom", "treatment", "therapy", "medical", "physical", "regular", "habit", "diagnosis"]
+  },
+  {
+    "day": 36,
+    "lvl": "L3",
+    "theme": "宇宙探索与物理",
+    "words": ["astronomy", "gravity", "orbit", "planet", "satellite", "solar", "telescope", "atmosphere", "distant", "mission"]
+  },
+  {
+    "day": 37,
+    "lvl": "L3",
+    "theme": "教育公平与职业",
+    "words": ["career", "education", "degree", "graduate", "interview", "potential", "profession", "qualify", "skill", "talent"]
+  },
+  {
+    "day": 38,
+    "lvl": "L3",
+    "theme": "社会协作与公益",
+    "words": ["community", "volunteer", "charity", "donate", "citizen", "contribute", "cooperate", "equality", "poverty", "welfare"]
+  },
+  {
+    "day": 39,
+    "lvl": "L4",
+    "theme": "完形情绪：惊慌与宽慰",
+    "words": ["anxious", "astonish", "awkward", "desperate", "eager", "embarrass", "fascinate", "frighten", "grateful", "relieve"]
+  },
+  {
+    "day": 40,
+    "lvl": "L4",
+    "theme": "完形情绪：愧疚与坚毅",
+    "words": ["guilty", "jealous", "nervous", "panic", "proud", "regret", "scare", "shame", "stubborn", "thrill"]
+  },
+  {
+    "day": 41,
+    "lvl": "L4",
+    "theme": "完形动作：突发与应对",
+    "words": ["bounce", "burst", "collapse", "drag", "escape", "gasp", "glance", "grab", "hurry", "leap"]
+  },
+  {
+    "day": 42,
+    "lvl": "L4",
+    "theme": "完形动作：精细与互动",
+    "words": ["nod", "pause", "pour", "rescue", "rush", "scream", "shake", "sigh", "slip", "whisper"]
+  },
+  {
+    "day": 43,
+    "lvl": "L4",
+    "theme": "完形逻辑：转折与递进",
+    "words": ["altogether", "apparently", "barely", "consequently", "contrary", "gradually", "however", "meanwhile", "nevertheless", "otherwise"]
+  },
+  {
+    "day": 44,
+    "lvl": "L4",
+    "theme": "完形逻辑：程度与判断",
+    "words": ["merely", "narrowly", "occasionally", "originally", "precisely", "rarely", "roughly", "scarcely", "slightly", "surprisingly"]
+  },
+  {
+    "day": 45,
+    "lvl": "L4",
+    "theme": "阅读推理与态度",
+    "words": ["abandon", "acknowledge", "advocate", "assess", "attribute", "bias", "claim", "conclude", "controversial", "contrast"]
+  },
+  {
+    "day": 46,
+    "lvl": "L4",
+    "theme": "议论文论证与观点",
+    "words": ["debate", "decline", "defend", "demonstrate", "dismiss", "distinguish", "dominate", "emphasize", "expose", "indicate"]
+  },
+  {
+    "day": 47,
+    "lvl": "L4",
+    "theme": "因果关联与转变",
+    "words": ["inevitable", "justify", "neglect", "oppose", "overcome", "predict", "priority", "prohibit", "pursue", "reject"]
+  },
+  {
+    "day": 48,
+    "lvl": "L4",
+    "theme": "深度理解与评价",
+    "words": ["resolve", "restrict", "retain", "sacrifice", "shift", "strengthen", "submit", "sustain", "transform", "trigger"]
+  },
+  {
+    "day": 49,
+    "lvl": "L4",
+    "theme": "品质修养与升华",
+    "words": ["ambition", "courage", "dignity", "generous", "humble", "integrity", "mercy", "modest", "persist", "sympathy"]
+  },
+  {
+    "day": 50,
+    "lvl": "L4",
+    "theme": "成长蜕变与远景",
+    "words": ["accomplish", "adaptable", "breakthrough", "commit", "dedicate", "endure", "flourish", "horizon", "perseverance", "triumph"]
+  }
+]

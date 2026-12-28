@@ -1,0 +1,100 @@
+{
+  "passages": [
+    {
+      "day": 36,
+      "lvl": "L3",
+      "theme": "宇宙探索与物理",
+      "title": "Looking Beyond Our Blue Sky",
+      "en": "For centuries, {{astronomy}} has drawn curious eyes toward each bright {{planet}} across the night sky. Today, a powerful space {{telescope}} allows scientists to study a {{distant}} star far outside our {{solar}} neighborhood. Once a rocket escapes Earth's thick {{atmosphere}} and heavy {{gravity}}, engineers steer every {{satellite}} smoothly into a stable {{orbit}}. Each brave space {{mission}} does more than chase records—it helps humanity understand climate, communication, and our tiny place in the universe.",
+      "zh": "几个世纪以来，天文学一直吸引着好奇的目光望向夜空中每一颗明亮的行星。如今，一台强大的太空望远镜让科学家得以研究远在太阳系邻域之外的遥远恒星。一旦火箭冲出地球厚厚的大气层和强大的引力，工程师们就会把每颗卫星平稳送入稳定轨道。每一次勇敢的太空任务都不只是追逐纪录——它帮人类理解气候、通信以及我们在宇宙中的微小位置。"
+    },
+    {
+      "day": 37,
+      "lvl": "L3",
+      "theme": "教育公平与职业",
+      "title": "Turning Potential Into a Calling",
+      "en": "Quality {{education}} does more than prepare teenagers to earn a college {{degree}}; it helps them uncover hidden {{potential}} and shape a meaningful {{career}}. Soon after students {{graduate}}, they step into their first job {{interview}} hoping to show both practical {{skill}} and natural {{talent}}. Today, nearly every modern {{profession}} asks young workers to keep learning in order to {{qualify}} for changing roles. Staying curious opens doors long after graduation day fades.",
+      "zh": "优质的教育不只是帮助青少年拿到大学学位，更帮他们发掘隐藏潜力、塑造有意义的职业生涯。学生毕业后不久，便会走进第一次求职面试，希望同时展现扎实技能与天然才华。如今几乎每个现代行业都要求年轻从业者持续学习，才能胜任不断变化的岗位。保持好奇心，会在毕业日褪色很久之后依然为你敞开大门。"
+    },
+    {
+      "day": 38,
+      "lvl": "L3",
+      "theme": "社会协作与公益",
+      "title": "Small Hands Lifting One Community",
+      "en": "Last weekend, our high school {{community}} joined a local {{charity}} drive to improve public {{welfare}}. More than sixty students signed up to {{volunteer}}, eager to {{donate}} winter coats and warm scarves to families facing {{poverty}}. When every {{citizen}} agrees to {{cooperate}} across differences, even modest efforts {{contribute}} real hope. Together, small acts of kindness move society a little closer to fairness and {{equality}}—proving nobody is too young to help.",
+      "zh": "上周末，我们高中社区加入了一场旨在改善公共福利的当地公益行动。六十多名学生报名做志愿者，热心地把冬衣和暖围巾捐赠给陷入贫困的家庭。当每位公民都愿意求同存异、携手合作时，哪怕微小的努力也能贡献真实的希望。点滴善举汇聚在一起，推动社会向公平与平等更近一步——证明谁都不会因为年轻而无力助人。"
+    },
+    {
+      "day": 39,
+      "lvl": "L4",
+      "theme": "完形情绪：惊慌与宽慰",
+      "title": "From Panic to Warm Gratitude",
+      "en": "Before her first stage speech, Mia felt terribly {{anxious}} and slightly {{awkward}} beneath the bright lights. A sudden loud crash backstage seemed to {{frighten}} the crowd and would {{embarrass}} anyone who forgot a line. Feeling {{desperate}}, Mia almost quit, yet her teacher's calm nod made her {{eager}} to finish. Her honest voice began to {{fascinate}} every listener and soon managed to {{astonish}} even strict judges. When applause echoed, a wave of joy helped {{relieve}} her tension, leaving her deeply {{grateful}}.",
+      "zh": "第一次登台演讲前，米娅在明亮的灯光下感到十分焦虑，略显局促。后台突然传来一声巨响，似乎吓坏了观众，也会让任何忘词的人尴尬不已。绝望之中米娅差点放弃，但老师平静的点头让她渴望讲完。她真诚的声音开始吸引每位听众，很快甚至让严厉的评委也大为惊讶。掌声响起时，一阵喜悦缓解了她的紧张，让她内心充满感激。"
+    },
+    {
+      "day": 40,
+      "lvl": "L4",
+      "theme": "完形情绪：愧疚与坚毅",
+      "title": "Braver Than Our Secret Fears",
+      "en": "When Sam lost his classmate's sketchbook, he felt too {{guilty}} and filled with {{shame}} to speak immediately. For one sleepless night, dark thoughts threatened to {{scare}} him into {{panic}}, and his voice grew {{nervous}} at breakfast. Instead of staying {{stubborn}} and hiding the truth, he admitted his error and voiced sincere {{regret}}. To his surprise, his friend wasn't {{jealous}} or bitter at all; forgiving quickly gave both boys a genuine {{thrill}} of relief. Facing honesty head-on made Sam quietly {{proud}}.",
+      "zh": "山姆弄丢同学的速写本时，内心充满愧疚与羞愧，不敢立刻开口。在失眠的那一夜，糟糕的念头几乎把他吓到恐慌，吃早饭时他的声音都发紧了。他没有固执地隐瞒真相，而是承认了错误并表达真诚的懊悔。令他惊讶的是，朋友一点也没有嫉妒或怨恨；痛快的原谅让两个男孩都一阵如释重负的激动。直面诚实让山姆心里悄悄感到自豪。"
+    }
+  ],
+  "words": [
+    { "id": "w351", "w": "astronomy", "ipa": "/əˈstrɑːnəmi/", "pos": "n.", "kind": "词源分块", "lvl": "L3", "day": 36, "chunks": [["astro","p","astro- 星星 ← astron"],["nom","r","nom 规律 ← nomos"],["y","s","-y 名词尾"]], "zh": "天文学", "usage": "study astronomy 学天文学 · astronomer 天文学家", "note": "astro(星)+nomy(规律学科)→研究星星运行规律的学科→天文学；同源 astronaut(宇航员)。" },
+    { "id": "w352", "w": "gravity", "ipa": "/ˈɡrævəti/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 36, "chunks": [["grav","r","grav 重/严肃 ← gravis"],["ity","s","-ity 名词尾"]], "zh": "重力；引力；严重性；庄重", "usage": "zero gravity 零重力 · the gravity of the problem 问题的严重性", "note": "拉丁 gravis(沉重)→引力/严重性；同源 grave(严肃的/坟墓)。" },
+    { "id": "w353", "w": "orbit", "ipa": "/ˈɔːrbɪt/", "pos": "n./v.", "kind": "词源分块", "lvl": "L3", "day": 36, "chunks": [["orb","r","orb 圆球/环 ← orbis"],["it","s","-it 名词尾"]], "zh": "轨道；绕轨道运行", "usage": "in orbit 在轨 · orbit the Earth 绕地球运行", "note": "圆环跑道→星球轨道；航天科普新闻必背词。" },
+    { "id": "w354", "w": "planet", "ipa": "/ˈplænɪt/", "pos": "n.", "kind": "读音分块", "lvl": "L3", "day": 36, "chunks": [["pla","p",""],["net","r",""]], "zh": "行星", "usage": "the blue planet 蓝色星球(地球) · protect the planet 保护地球", "note": "易混词警示：planet(行星) vs plant(植物/工厂) vs plane(飞机)!" },
+    { "id": "w355", "w": "satellite", "ipa": "/ˈsætəlaɪt/", "pos": "n.", "kind": "读音分块", "lvl": "L3", "day": 36, "chunks": [["sa","p",""],["tel","r",""],["lite","s",""]], "zh": "人造卫星；卫星", "usage": "weather/communication satellite 气象/通信卫星", "note": "注意双写 l 与单写 t：s-a-t-e-l-l-i-t-e。" },
+    { "id": "w356", "w": "solar", "ipa": "/ˈsoʊlər/", "pos": "adj.", "kind": "构词分块", "lvl": "L3", "day": 36, "chunks": [["sol","r","sol 太阳 ← sol"],["ar","s","-ar 形容词尾"]], "zh": "太阳的；太阳能的", "usage": "solar system 太阳系 · solar energy/panel 太阳能/太阳能板", "note": "对比 lunar(月球的，如 lunar calendar 农历)!" },
+    { "id": "w357", "w": "telescope", "ipa": "/ˈtelɪskoʊp/", "pos": "n.", "kind": "词源分块", "lvl": "L3", "day": 36, "chunks": [["tele","p","tele- 远"],["scope","r","scope 看 ← skopein"]], "zh": "望远镜", "usage": "space telescope 太空望远镜 · 对比 microscope(显微镜)", "note": "tele(远)+scope(看)→看远方的镜子→望远镜；同源 telephone / television。" },
+    { "id": "w358", "w": "atmosphere", "ipa": "/ˈætməsfɪr/", "pos": "n.", "kind": "词源分块", "lvl": "L3", "day": 36, "chunks": [["atmo","p","atmo- 蒸汽/气体"],["sphere","r","sphere 球体/圈层"]], "zh": "大气层；气氛；氛围", "usage": "warm atmosphere 温暖氛围 · Earth's atmosphere 地球大气层", "note": "双义均超高频：科普指“大气层”，记叙/读后续写指“气氛/氛围”!" },
+    { "id": "w359", "w": "distant", "ipa": "/ˈdɪstənt/", "pos": "adj.", "kind": "构词分块", "lvl": "L3", "day": 36, "chunks": [["di","p","di- 分开 ← dis-"],["st","r","st 站立 ← stare"],["ant","s","-ant 形容词尾"]], "zh": "遥远的；疏远的；冷淡的", "usage": "distant star/future 遥远的星辰/未来 · 名词 distance(距离)", "note": "站得很开→遥远/冷淡；短语 in the distance(在远处)。" },
+    { "id": "w360", "w": "mission", "ipa": "/ˈmɪʃn/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 36, "chunks": [["miss","r","miss 派遣/送 ← mittere"],["ion","s","-ion 名词尾"]], "zh": "任务；使命；太空飞行任务", "usage": "space/rescue mission 太空/救援任务 · on a mission 执行任务", "note": "派出去要完成的事→使命/任务；同源 emit / transmit。" },
+
+    { "id": "w361", "w": "career", "ipa": "/kəˈrɪr/", "pos": "n.", "kind": "读音分块", "lvl": "L3", "day": 37, "chunks": [["ca","p",""],["reer","r",""]], "zh": "职业生涯；事业", "usage": "pursue a career 从事某种事业 · career path 职业道路", "note": "辨析：career(一生的职业生涯) vs job(具体某份工作) vs profession(需要学历的专业行业)。" },
+    { "id": "w362", "w": "education", "ipa": "/ˌedʒuˈkeɪʃn/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 37, "chunks": [["e","p","e- 向外"],["duc","r","duc 引导 ← ducere"],["ation","s","-ation 名词尾"]], "zh": "教育；培养；教育背景", "usage": "higher education 高等教育 · educator 教育家 · educational 有教育意义的", "note": "把内在潜能引导(duc)出来→教育! 这个词源超有启发。" },
+    { "id": "w363", "w": "degree", "ipa": "/dɪˈɡriː/", "pos": "n.", "kind": "词源分块", "lvl": "L3", "day": 37, "chunks": [["de","p","de- 向下/逐级"],["gree","r","gree 台阶 ← gradus"]], "zh": "程度；学位；度数", "usage": "to some degree 在某种程度上 · bachelor's degree 学士学位", "note": "熟词生义三合一：1.学位；2.温度/角度度数；3.程度(to a large degree)。" },
+    { "id": "w364", "w": "graduate", "ipa": "/ˈɡrædʒueɪt/", "pos": "v./n.", "kind": "构词分块", "lvl": "L3", "day": 37, "chunks": [["gradu","r","gradu 步/级 ← gradus"],["ate","s","-ate 动词/名词尾"]], "zh": "毕业；逐渐发展；毕业生", "usage": "graduate from 从……毕业 · 名词 graduation(毕业/毕业典礼)", "note": "迈完所有学业台阶→毕业；动词读 /-eɪt/，名词读 /-ət/。" },
+    { "id": "w365", "w": "interview", "ipa": "/ˈɪntərvjuː/", "pos": "n./v.", "kind": "复合词", "lvl": "L3", "day": 37, "chunks": [["inter","p","inter- 互相"],["view","r","view 看/会面"]], "zh": "面试；采访；面谈", "usage": "job interview 求职面试 · interview sb about 就……采访某人", "note": "互相见面观察→面试/采访；interviewer(面试官) / interviewee(应聘者)。" },
+    { "id": "w366", "w": "potential", "ipa": "/pəˈtenʃl/", "pos": "n./adj.", "kind": "构词分块", "lvl": "L3", "day": 37, "chunks": [["pot","r","pot 力量/能够 ← posse"],["ent","p","ent 存在"],["ial","s","-ial 形容词/名词尾"]], "zh": "潜力；潜能；潜在的", "usage": "have/realize the potential to do 有潜力/发挥潜力 · potential risk 潜在风险", "note": "内在藏着的能力→潜力；作文高分鼓励词汇。" },
+    { "id": "w367", "w": "profession", "ipa": "/prəˈfeʃn/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 37, "chunks": [["pro","p","pro- 公开/向前"],["fess","r","fess 宣称 ← fateri"],["ion","s","-ion 名词尾"]], "zh": "职业；行业(偏专业性)", "usage": "the medical/teaching profession 医疗/教育界 · professional 专业的", "note": "同源 professor(教授)；professional 可作名词指“专业人士”。" },
+    { "id": "w368", "w": "qualify", "ipa": "/ˈkwɑːlɪfaɪ/", "pos": "v.", "kind": "构词分块", "lvl": "L3", "day": 37, "chunks": [["qual","r","qual 品质/资格 ← qualis"],["i","p","连接"],["fy","s","-fy 使成为"]], "zh": "使具备资格；达标；限定", "usage": "qualify for 有资格获得 · qualified 有资格的/胜任的 · qualification 资格", "note": "赋予足够品质→达标有资格；同根 quality(质量)。" },
+    { "id": "w369", "w": "skill", "ipa": "/skɪl/", "pos": "n.", "kind": "整体·拼读", "lvl": "L3", "day": 37, "chunks": [["sk","p","/sk/"],["i","r","/ɪ/"],["ll","s","/l/"]], "zh": "技能；技巧；技艺", "usage": "communication/practical skills 沟通/实用技能 · skillful 熟练的", "note": "派生 skilled(有技能的，常指受过训练)；可数名词。" },
+    { "id": "w370", "w": "talent", "ipa": "/ˈtælənt/", "pos": "n.", "kind": "读音分块", "lvl": "L3", "day": 37, "chunks": [["ta","p",""],["lent","r",""]], "zh": "天赋；才华；人才", "usage": "have a talent for 对……有天赋 · talented 有才华的(同义 gifted)", "note": "出自《圣经》喻言中的古代银币名 talent→比喻上天赋予的才干。" },
+
+    { "id": "w371", "w": "community", "ipa": "/kəˈmjuːnəti/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 38, "chunks": [["com","p","com- 共同"],["mun","r","mun 义务/共享 ← munus"],["ity","s","-ity 名词尾"]], "zh": "社区；群体；共同体", "usage": "local community 当地社区 · community service 社区志愿服务", "note": "共同分担义务的一群人→社区；同源 common(共同的) / communicate。" },
+    { "id": "w372", "w": "volunteer", "ipa": "/ˌvɑːlənˈtɪr/", "pos": "n./v.", "kind": "构词分块", "lvl": "L3", "day": 38, "chunks": [["volunt","r","volunt 意愿 ← velle"],["eer","s","-eer 从事……的人"]], "zh": "志愿者；自愿做；主动提供", "usage": "volunteer to do 自愿做 · voluntary 自愿的(adj.)", "note": "应用文社会实践与活动报道高频词；词根 volunt(意愿)。" },
+    { "id": "w373", "w": "charity", "ipa": "/ˈtʃærəti/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 38, "chunks": [["char","r","char 爱/珍贵 ← carus"],["ity","s","-ity 名词尾"]], "zh": "慈善；慈善机构；仁爱", "usage": "raise money for charity 为慈善筹款 · charity event 公益活动", "note": "出于珍爱之心去帮人→慈善；常见复数 charities 指多家公益组织。" },
+    { "id": "w374", "w": "donate", "ipa": "/ˈdoʊneɪt/", "pos": "v.", "kind": "构词分块", "lvl": "L3", "day": 38, "chunks": [["don","r","don 给予/礼物 ← donum"],["ate","s","-ate 动词尾"]], "zh": "捐赠；捐献；献(血)", "usage": "donate A to B 把A捐给B · donation 捐赠物/捐款 · donor 捐赠者", "note": "拉丁 donum(礼物)→无偿赠送→捐赠；同源 pardon(宽恕)。" },
+    { "id": "w375", "w": "citizen", "ipa": "/ˈsɪtɪzn/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 38, "chunks": [["cit","r","cit 城市/邦 ← civis"],["izen","s","-izen 居民尾"]], "zh": "公民；市民；居民", "usage": "senior citizens 老年人(委婉高频表达!) · citizenship 公民身份", "note": "阅读中常把“老人”写作 senior citizens，既礼貌又地道!" },
+    { "id": "w376", "w": "contribute", "ipa": "/kənˈtrɪbjuːt/", "pos": "v.", "kind": "词源分块", "lvl": "L3", "day": 38, "chunks": [["con","p","con- 共同"],["tribute","r","tribute 给予/贡赋"]], "zh": "贡献；促成；捐献；投稿", "usage": "contribute to 促成/有助于/投稿给(to是介词!) · contribution 贡献", "note": "高考超级高频考点：contribute to 意为“有助于/导致”，后接名词或 doing!" },
+    { "id": "w377", "w": "cooperate", "ipa": "/koʊˈɑːpəreɪt/", "pos": "v.", "kind": "构词分块", "lvl": "L3", "day": 38, "chunks": [["co","p","co- 共同"],["oper","r","oper 工作 ← opera"],["ate","s","-ate 动词尾"]], "zh": "合作；协作；配合", "usage": "cooperate with 与……合作 · cooperation 合作 · cooperative 合作的", "note": "co(共同)+oper(做工)→一起干活→合作；同源 operate(操作/做手术)。" },
+    { "id": "w378", "w": "equality", "ipa": "/ɪˈkwɑːləti/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 38, "chunks": [["equ","r","equ 相等 ← aequus"],["al","s","-al"],["ity","s","-ity 名词尾"]], "zh": "平等；均等", "usage": "gender/social equality 性别/社会平等 · 反义 inequality(不平等)", "note": "词根 equ(平/等)，同源 equal(相等的) / equation(方程)。" },
+    { "id": "w379", "w": "poverty", "ipa": "/ˈpɑːvərti/", "pos": "n.", "kind": "构词分块", "lvl": "L3", "day": 38, "chunks": [["pover","r","pover 贫穷 ← pauper"],["ty","s","-ty 名词尾"]], "zh": "贫穷；贫困；缺乏", "usage": "live in poverty 生活在贫困中 · lift people out of poverty 脱贫", "note": "形容词 poor；阅读高频表达：fight/reduce poverty(减贫)。" },
+    { "id": "w380", "w": "welfare", "ipa": "/ˈwelfer/", "pos": "n.", "kind": "复合词", "lvl": "L3", "day": 38, "chunks": [["wel","p","well 好/安康"],["fare","r","fare 前行/过日子"]], "zh": "福利；幸福；安康", "usage": "public/social welfare 公共/社会福利 · animal welfare 动物福利", "note": "well(好)+fare(过日子)→日子过得好→福利/安康；对照 farewell(告别/走好)。" },
+
+    { "id": "w381", "w": "anxious", "ipa": "/ˈæŋkʃəs/", "pos": "adj.", "kind": "构词分块", "lvl": "L4", "day": 39, "chunks": [["anx","r","anx 紧压/焦急"],["ious","s","-ious 形容词尾"]], "zh": "焦虑的；担心的；渴望的", "usage": "be anxious about 担心 · be anxious to do 渴望做 · anxiously 焦急地", "note": "读后续写开篇黄金情绪词；名词 anxiety。" },
+    { "id": "w382", "w": "astonish", "ipa": "/əˈstɑːnɪʃ/", "pos": "v.", "kind": "词源分块", "lvl": "L4", "day": 39, "chunks": [["a","p","a- 加强"],["ston","r","ston 雷击/震撼 ← tonare"],["ish","s","-ish 动词尾"]], "zh": "使惊讶；使大吃一惊", "usage": "astonished 感到惊讶的 · astonishing 令人惊叹的 · astonishment 惊讶", "note": "像被雷劈到一样惊住→震惊! 比 surprise 更有画面张力。" },
+    { "id": "w383", "w": "awkward", "ipa": "/ˈɔːkwərd/", "pos": "adj.", "kind": "构词分块", "lvl": "L4", "day": 39, "chunks": [["awk","r","awk 反向/别扭"],["ward","s","-ward 方向尾"]], "zh": "尴尬的；笨拙的；别扭的", "usage": "an awkward silence/moment 尴尬的沉默/时刻 · feel awkward", "note": "完形与读后续写超高频：方向拧着来→别扭/尴尬。" },
+    { "id": "w384", "w": "desperate", "ipa": "/ˈdespərət/", "pos": "adj.", "kind": "构词分块", "lvl": "L4", "day": 39, "chunks": [["de","p","de- 失去/没有"],["sper","r","sper 希望 ← sperare"],["ate","s","-ate 形容词尾"]], "zh": "绝望的；拼命的；极渴望的", "usage": "be desperate for/to do 极渴望…… · desperately 绝望地/拼命地", "note": "de(没有)+sper(希望)→绝望的；一词多义“不顾一切极渴望”。" },
+    { "id": "w385", "w": "eager", "ipa": "/ˈiːɡər/", "pos": "adj.", "kind": "读音分块", "lvl": "L4", "day": 39, "chunks": [["ea","p",""],["ger","r",""]], "zh": "热切的；渴望的；急切的", "usage": "be eager to do 渴望做 · eagerness 热切/渴望", "note": "完形高频情绪区分：eager(积极热情的渴望) vs anxious(夹杂担心的急切)。" },
+    { "id": "w386", "w": "embarrass", "ipa": "/ɪmˈbærəs/", "pos": "v.", "kind": "词源分块", "lvl": "L4", "day": 39, "chunks": [["em","p","em- 使陷入"],["barrass","r","barrass 障碍/束缚 ← bar"]], "zh": "使尴尬；使局促不安", "usage": "embarrassed 尴尬的 · embarrassing 令人尴尬的 · embarrassment 尴尬", "note": "拼写必查双写：两个 r 两个 s (em-ba-rr-a-ss)!" },
+    { "id": "w387", "w": "fascinate", "ipa": "/ˈfæsɪneɪt/", "pos": "v.", "kind": "构词分块", "lvl": "L4", "day": 39, "chunks": [["fascin","r","fascin 施魔力/迷住"],["ate","s","-ate 动词尾"]], "zh": "深深吸引；迷住", "usage": "be fascinated by 被……迷住 · fascinating 迷人的(升级 interesting!)", "note": "记住 sc 中 c 不发音；作文替换 very interesting 的王牌词。" },
+    { "id": "w388", "w": "frighten", "ipa": "/ˈfraɪtn/", "pos": "v.", "kind": "构词分块", "lvl": "L4", "day": 39, "chunks": [["fright","r","fright 恐惧/惊吓"],["en","s","-en 使成为动词尾"]], "zh": "使惊吓；吓唬", "usage": "frightened 感到害怕的 · frightening 令人恐惧的 · frighten away 吓跑", "note": "fright(惊恐)+en→使害怕；搭配 be frightened to death(吓个半死)。" },
+    { "id": "w389", "w": "grateful", "ipa": "/ˈɡreɪtfl/", "pos": "adj.", "kind": "构词分块", "lvl": "L4", "day": 39, "chunks": [["grate","r","grate 感激 ← gratus"],["ful","s","-ful 充满……的"]], "zh": "感激的；感谢的", "usage": "be grateful to sb for sth 因某事感激某人 · 副词 gratefully", "note": "感谢信核心模板句：I would be grateful if you could..." },
+    { "id": "w390", "w": "relieve", "ipa": "/rɪˈliːv/", "pos": "v.", "kind": "词源分块", "lvl": "L4", "day": 39, "chunks": [["re","p","re- 再次/解除"],["lieve","r","lieve 举起/减轻 ← levare"]], "zh": "缓解；减轻；解除；使宽慰", "usage": "relieve stress/pain 缓解压力/疼痛 · relieved 感到宽慰的", "note": "对应名词 relief；续写情感转折金句：relieved, I breathed deeply." },
+
+    { "id": "w391", "w": "guilty", "ipa": "/ˈɡɪlti/", "pos": "adj.", "kind": "构词分块", "lvl": "L4", "day": 40, "chunks": [["guilt","r","guilt 罪过/愧疚"],["y","s","-y 形容词尾"]], "zh": "内疚的；愧疚的；有罪的", "usage": "feel guilty about 对……内疚 · be guilty of 犯有……罪", "note": "读后续写“犯错后的内疚心理”必背词；u 不发音只保硬音 /ɡ/。" },
+    { "id": "w392", "w": "jealous", "ipa": "/ˈdʒeləs/", "pos": "adj.", "kind": "构词分块", "lvl": "L4", "day": 40, "chunks": [["jeal","r","jeal 嫉妒/热衷 ← zeal"],["ous","s","-ous 形容词尾"]], "zh": "嫉妒的；妒忌的", "usage": "be jealous of 嫉妒…… · 名词 jealousy", "note": "完形情感线索高频词；近义 envious(羡慕嫉妒的)。" },
+    { "id": "w393", "w": "nervous", "ipa": "/ˈnɜːrvəs/", "pos": "adj.", "kind": "构词分块", "lvl": "L4", "day": 40, "chunks": [["nerv","r","nerv 神经 ← nervus"],["ous","s","-ous 形容词尾"]], "zh": "紧张的；焦虑的；神经质的", "usage": "be/feel nervous about 对……紧张 · nervously 紧张地", "note": "神经(nerve)绷紧→紧张的；读后续写动作配合 trembling hands。" },
+    { "id": "w394", "w": "panic", "ipa": "/ˈpænɪk/", "pos": "n./v.", "kind": "读音分块", "lvl": "L4", "day": 40, "chunks": [["pa","p",""],["nic","r",""]], "zh": "惊慌；恐慌；惊慌失措", "usage": "in panic 惊慌地 · don't panic 别慌 · 过去式/分词加 k：panicked!", "note": "拼写必考考点：变 -ed/-ing 时加 k (panicked / panicking)!" },
+    { "id": "w395", "w": "proud", "ipa": "/praʊd/", "pos": "adj.", "kind": "整体·拼读", "lvl": "L4", "day": 40, "chunks": [["pr","p","/pr/"],["ou","r","/aʊ/"],["d","s","/d/"]], "zh": "骄傲的；自豪的；傲慢的", "usage": "be proud of 为……自豪（= take pride in）· proudly 自豪地", "note": "注意词义随语境变褒贬：为努力骄傲(褒) vs 过于傲慢(贬)；名词 pride。" },
+    { "id": "w396", "w": "regret", "ipa": "/rɪˈɡret/", "pos": "v./n.", "kind": "词源分块", "lvl": "L4", "day": 40, "chunks": [["re","p","re- 向回"],["gret","r","gret 悲叹/哭 ← gretan"]], "zh": "后悔；懊悔；遗憾", "usage": "regret doing 后悔做过 · regret to do 遗憾地要去做(如告知坏消息)", "note": "过去式双写 t：regretted；形容词 regretful(懊悔的) / regrettable(令人遗憾的)。" },
+    { "id": "w397", "w": "scare", "ipa": "/sker/", "pos": "v./n.", "kind": "整体·拼读", "lvl": "L4", "day": 40, "chunks": [["sc","p","/sk/"],["are","r","/er/"]], "zh": "吓唬；使恐惧；惊吓", "usage": "be scared of 害怕 · be scared to death 吓死 · scary 吓人的(adj.)", "note": "辨析：scared(人感到害怕) vs scary(东西吓人)；读后续写常见口语化动词。" },
+    { "id": "w398", "w": "shame", "ipa": "/ʃeɪm/", "pos": "n./v.", "kind": "整体·拼读", "lvl": "L4", "day": 40, "chunks": [["sh","p","/ʃ/"],["a","r","/eɪ/"],["me","s","/m/"]], "zh": "羞愧；耻辱；可惜/遗憾的事", "usage": "What a shame! 真可惜! · ashamed 羞愧的 · shameful 可耻的", "note": "双义必记：既表“羞愧”，口语 What a shame/pity! 表“真遗憾”!" },
+    { "id": "w399", "w": "stubborn", "ipa": "/ˈstʌbərn/", "pos": "adj.", "kind": "读音分块", "lvl": "L4", "day": 40, "chunks": [["stub","p",""],["born","r",""]], "zh": "固执的；倔强的；顽固的", "usage": "as stubborn as a mule 倔得像头驴 · stubbornly 固执地", "note": "像树桩(stub)一样生来(born)不动→固执的! 完形人物性格高频词。" },
+    { "id": "w400", "w": "thrill", "ipa": "/θrɪl/", "pos": "n./v.", "kind": "整体·拼读", "lvl": "L4", "day": 40, "chunks": [["thr","p","/θr/"],["i","r","/ɪ/"],["ll","s","/l/"]], "zh": "激动；兴奋；震颤；使激动", "usage": "thrilled 极其激动的 · thrilling 惊险刺激的 · thriller 惊悚片", "note": "比 excited 程度更强，读后续写高潮情绪加分好词。" }
+  ]
+}

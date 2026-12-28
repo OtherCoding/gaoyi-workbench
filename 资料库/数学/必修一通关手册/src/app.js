@@ -13,7 +13,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
   };
-  const K = { done: 'sx1.done', theme: 'sx1.theme', closed: 'sx1.closed', wrong: 'sx1.wrong', nav: 'sx1.nav' };
+  const K = { done: 'sx1.done', theme: 'sx1.theme', closed: 'sx1.closed', wrong: 'sx1.wrong', nav: 'sx1.nav', sbw: 'handbook.sbw' };
 
   const state = {
     n: 0, // 0 = 总览
@@ -26,6 +26,16 @@
   /* 目录显隐：窄屏是抽屉（nav-open），桌面是折叠（nav-closed，存 localStorage） */
   const isNarrow = () => window.matchMedia('(max-width: 980px)').matches;
   const syncMenuBtn = () => { const m = $('#menu'); if (m) m.setAttribute('aria-expanded', String(isNarrow() ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-closed'))); };
+  const SB_DEF = 292, SB_MIN = 220;
+  const sbMax = () => Math.max(SB_MIN, Math.min(480, Math.round(window.innerWidth * 0.45)));
+  function applySbw(w, save) {
+    const v = Math.round(Math.min(sbMax(), Math.max(SB_MIN, Number(w) || SB_DEF)));
+    document.documentElement.style.setProperty('--sidebar-w', v + 'px');
+    const h = $('#sb-resize');
+    if (h) h.setAttribute('aria-valuenow', String(v));
+    if (save) store.set(K.sbw, v);
+    return v;
+  }
 
   /* ---------- 文本 → HTML：$...$ 行内公式、**粗体** ---------- */
   function md(text, tf) {
@@ -71,15 +81,17 @@
   }
 
   /* ---------- 侧栏 ---------- */
+  const HOME_IC = '<svg class="nav-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h4a2 2 0 0 1 1.5.7 2 2 0 0 1 1.5-.7h4v9h-4a1.5 1.5 0 0 0-1.5 1.1A1.5 1.5 0 0 0 6.5 12.5h-4z"/><path d="M8 4.2v9.4"/></svg>';
+  const CARET_IC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.2 8 9.8l3.5-3.6"/></svg>';
   function renderNav() {
     const q = state.query.trim().toLowerCase();
     const nav = $('#nav');
     if (q) { nav.innerHTML = resultsHTML(q); return; }
-    nav.innerHTML = `<div class="nav-home${state.n ? '' : ' active'}" data-go="home">${C.contentMissing ? '📖' : '📖'} 知识总览</div>` + CHAPTERS.map((c, ci) => {
+    nav.innerHTML = `<div class="nav-home${state.n ? '' : ' active'}" data-go="home">${HOME_IC}<span>知识总览</span></div>` + CHAPTERS.map((c, ci) => {
       const items = META.filter((m) => m.n >= c.from && m.n <= c.to);
       const done = items.filter((m) => state.done.has(m.n)).length;
       return `<div class="chap${state.closed.has(ci) ? ' closed' : ''}" style="--chc:var(--ch${ci + 1})">
-        <button class="chead" data-chap="${ci}"><span class="caret">▼</span><span>${esc(c.name)}</span><span class="cc">${done}/${items.length}</span></button>
+        <button class="chead" data-chap="${ci}"><span class="caret" aria-hidden="true">${CARET_IC}</span><span class="ctitle">${esc(c.name)}</span><span class="cc">${done}/${items.length}</span></button>
         <div class="items">${items.map((m) => `<div class="litem${state.n === m.n ? ' active' : ''}${state.done.has(m.n) ? ' done' : ''}" data-n="${m.n}" title="${esc(m.title)}${m.sub ? ' · ' + esc(m.sub) : ''}"><span class="no">${m.n}</span><span class="tt">${esc(m.title)}</span><span class="dn">${state.done.has(m.n) ? '✓' : ''}</span></div>`).join('')}</div>
       </div>`;
     }).join('');
@@ -131,7 +143,7 @@
       const pos = snip.toLowerCase().indexOf(words[0]);
       if (pos > 40) snip = '…' + snip.slice(pos - 20);
       snip = snip.slice(0, 110) + (snip.length > 110 ? '…' : '');
-      return `<div class="res" data-n="${it.n}" data-anchor="${it.anchor}" style="--chc:var(--ch${CHAPTERS.indexOf(c) + 1})"><div class="rt"><em>${it.n}</em>${hl(it.title.slice(0, 40), q)}<span class="kind">${it.kind}</span></div><div class="rs">${hl(snip, q)}</div></div>`;
+      return `<div class="res" data-n="${it.n}" data-anchor="${it.anchor}" style="--chc:var(--ch${CHAPTERS.indexOf(c) + 1})"><div class="rt"><em>${it.n}</em><span class="rtt">${hl(it.title.slice(0, 40), q)}</span><span class="kind">${it.kind}</span></div><div class="rs">${hl(snip, q)}</div></div>`;
     }).join('')}</div>`;
   }
 
@@ -420,6 +432,46 @@
     };
     $('#menu').addEventListener('click', toggleNav);
     $('#scrim').addEventListener('click', () => { document.body.classList.remove('nav-open'); syncMenuBtn(); });
+    const sbHandle = $('#sb-resize');
+    if (sbHandle) {
+      let dragging = false, curW = SB_DEF;
+      sbHandle.addEventListener('pointerdown', (e) => {
+        if (window.innerWidth <= 980 || e.button !== 0) return;
+        e.preventDefault();
+        dragging = true;
+        try { sbHandle.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+        document.body.classList.add('sb-resizing');
+        curW = applySbw(e.clientX, false);
+      });
+      const moveDrag = (e) => {
+        if (!dragging) return;
+        curW = applySbw(e.clientX, false);
+      };
+      const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try { if (sbHandle.hasPointerCapture && sbHandle.hasPointerCapture(e.pointerId)) sbHandle.releasePointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+        document.body.classList.remove('sb-resizing');
+        applySbw(curW, true);
+      };
+      window.addEventListener('pointermove', moveDrag);
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      sbHandle.addEventListener('dblclick', () => applySbw(SB_DEF, true));
+      sbHandle.addEventListener('keydown', (e) => {
+        if (window.innerWidth <= 980) return;
+        const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sidebar-w')) || SB_DEF;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); applySbw(cur - 16, true); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); applySbw(cur + 16, true); }
+        else if (e.key === 'Home') { e.preventDefault(); e.stopPropagation(); applySbw(SB_DEF, true); }
+      });
+    }
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980) {
+        const saved = store.get(K.sbw, null);
+        if (saved != null) applySbw(saved, false);
+      }
+    }, { passive: true });
     window.addEventListener('hashchange', render);
     window.addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', window.scrollY > 4), { passive: true });
     window.addEventListener('keydown', (e) => {
@@ -442,6 +494,8 @@
     const dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     if (dark) document.documentElement.dataset.theme = 'dark';
     $('#theme').textContent = dark ? '☀ 浅色' : '☾ 深色';
+    const sbw = store.get(K.sbw, null);
+    if (sbw != null) applySbw(sbw, false);
     if (store.get(K.nav, null) === 'closed') document.body.classList.add('nav-closed');
     syncMenuBtn();
     render();
